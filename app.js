@@ -162,7 +162,7 @@ ar: {
   nameEn: 'الاسم بالإنجليزية', titleEnL: 'المسمى بالإنجليزية', nameEnPh: 'Noura Alabdullah', titleEnPh: 'Data Analyst',
   shareHead: 'انشر بطاقتك على LinkedIn', shareSub: 'ضغطة واحدة تجهّز كل شيء.', shareGo: 'انشر على LinkedIn',
   flow: ['حفظ صورة البطاقة على جهازك', 'نسخ نص المنشور', 'فتح LinkedIn: الصق النص وأرفق الصورة وانشر', 'أضف رابط المبادرة في أول تعليق'], flowDone: 'في LinkedIn الصق النص (Ctrl+V أو ضغطة مطولة)، وأرفق الصورة من التنزيلات، وانشر. بعدها انسخ التعليق الأول من هنا وضعه تحت منشورك؛ هذا يحافظ على وصول منشورك.', firstBtn: 'انسخ التعليق الأول', firstText: 'اصنع بطاقتك المهنية في دقيقتين، مجانًا: https://beyond.thameralshehri.sa',
-  editText: 'عدّل نص المنشور', styles: ['قصة', 'هوية', 'همة'], finishBtn: 'أتممت مشاركتي', saveOnly: 'حفظ الصورة فقط',
+  editText: 'عدّل نص المنشور', styles: ['قصة', 'هوية', 'همة'], finishBtn: 'أتممت مشاركتي', saveOnly: 'حفظ الصورة فقط', phoneBtn: 'احفظ بطاقة الجوال مع QR', phoneScanMe: 'امسح الرمز لتتعرّف عليّ', phoneScanJoin: 'امسح الرمز واصنع بطاقتك', phoneHint: 'في الآيفون: اضغط مطولًا على الصورة ثم «إضافة إلى الصور». في أندرويد: تحفظ تلقائيًا في التنزيلات. أظهرها في أي لقاء ليمسح الرمز من أمامك.',
   doneHi: 'شكرًا', quoteBy: 'صاحب السمو الملكي الأمير محمد بن سلمان، ولي العهد', quoteSrc: 'مبادرة مستقبل الاستثمار، الرياض 2018',
   quote: 'لدى السعوديين همم مثل جبل طويق، لن تنكسر، إلا إذا انهد هذا الجبل وتساوى بالأرض',
   doneMsg: { talent: 'ما صنعته اليوم ليس بطاقة، بل إعلان عن قيمتك. الوطن يبني مستقبله بأبنائه وبناته، وأنت جزء من هذا البناء. امضِ بثقة؛ فالكفاءة السعودية لا تُقاس بما تملكه اليوم، بل بما تستطيع أن تصنعه غدًا.',
@@ -239,7 +239,7 @@ en: {
   nameEn: 'Name in English', titleEnL: 'Title in English', nameEnPh: 'Noura Alabdullah', titleEnPh: 'Data Analyst',
   shareHead: 'Share your card on LinkedIn', shareSub: 'One tap gets everything ready.', shareGo: 'Share on LinkedIn',
   flow: ['Save the card image to your device', 'Copy the post text', 'Open LinkedIn: paste, attach the image, post', 'Add the initiative link as the first comment'], flowDone: 'In LinkedIn, paste the text (Ctrl+V or long-press), attach the image from your downloads and post. Then copy the first comment here and add it under your post — this protects your reach.', firstBtn: 'Copy first comment', firstText: 'Create your professional card in two minutes, free: https://beyond.thameralshehri.sa',
-  editText: 'Edit post text', styles: ['Story', 'Identity', 'Resolve'], finishBtn: 'I’ve shared my card', saveOnly: 'Save image only',
+  editText: 'Edit post text', styles: ['Story', 'Identity', 'Resolve'], finishBtn: 'I’ve shared my card', saveOnly: 'Save image only', phoneBtn: 'Save phone card with QR', phoneScanMe: 'Scan to meet me', phoneScanJoin: 'Scan to create your card', phoneHint: 'On iPhone: long-press the image, then “Add to Photos”. On Android it saves to Downloads. Show it at any meeting so people can scan it.',
   doneHi: 'Thank you', quoteBy: 'HRH Crown Prince Mohammed bin Salman', quoteSrc: 'Future Investment Initiative, Riyadh 2018',
   quote: 'Saudis have a determination like Mount Tuwaiq; it will not break unless this mountain is crushed and levelled to the ground',
   doneMsg: { talent: 'What you made today is not just a card — it is a statement of your value. The nation builds its future with its sons and daughters, and you are part of that. Go forward with confidence: Saudi talent is measured not by what it holds today, but by what it can build tomorrow.',
@@ -597,6 +597,25 @@ function shareTexts() {
   };
   return P[card.track].map(x => x.replace(/\n{3,}/g, '\n\n').trim());
 }
+
+/* ---------- Phone card (save to photos, with QR) ---------- */
+async function phoneCardBlob(qrUrl, label) {
+  await fontsReady; await loadPhoto(card.photo);
+  const W = 1080, H = 1920, cv = document.createElement('canvas'); cv.width = W; cv.height = H; const ctx = cv.getContext('2d');
+  ctx.fillStyle = '#0A2E24'; ctx.fillRect(0, 0, W, H);
+  ['#C8A46A', '#A8874F', '#1B6A52', '#135441', '#0E4536'].forEach((c, i) => { const y = 1680 + i * 50; ctx.fillStyle = c; ctx.beginPath(); ctx.moveTo(0, H); ctx.lineTo(0, y + 70); ctx.lineTo(170, y); ctx.quadraticCurveTo(600, y + 26, W, y + 120); ctx.lineTo(W, H); ctx.closePath(); ctx.fill(); });
+  drawMark(ctx, W / 2 - 46, 120, 92, '#FFFFFF', '#C8A46A', '#0A2E24');
+  ctx.textAlign = 'center'; ctx.fillStyle = '#FFFFFF'; ctx.font = fnt('display', 46); ctx.fillText('Beyond', W / 2, 270);
+  const cc = document.createElement('canvas'); renderCard(cc, card, Object.assign({}, view, { qr: false }), .56);
+  const cw = cc.width, ch = cc.height, cx = (W - cw) / 2, cy = 340;
+  ctx.save(); ctx.shadowColor = 'rgba(0,0,0,.5)'; ctx.shadowBlur = 50; ctx.shadowOffsetY = 24; ctx.beginPath(); ctx.roundRect ? ctx.roundRect(cx, cy, cw, ch, 26) : ctx.rect(cx, cy, cw, ch); ctx.fillStyle = '#000'; ctx.fill(); ctx.restore();
+  ctx.save(); ctx.beginPath(); ctx.roundRect ? ctx.roundRect(cx, cy, cw, ch, 26) : ctx.rect(cx, cy, cw, ch); ctx.clip(); ctx.drawImage(cc, cx, cy); ctx.restore();
+  const qs = 440, qx = (W - qs) / 2, qy = cy + ch + 80;
+  drawQR(ctx, qrUrl, qx, qy, qs);
+  ctx.textAlign = 'center'; ctx.direction = lang === 'en' ? 'ltr' : 'rtl'; ctx.fillStyle = '#C8A46A'; ctx.font = fnt('display', 40); ctx.fillText(label, W / 2, qy + qs + 78);
+  ctx.fillStyle = '#B9C8C0'; ctx.font = fnt('500', 30); ctx.direction = 'ltr'; ctx.fillText(CONFIG.domain, W / 2, qy + qs + 128);
+  return new Promise(r => cv.toBlob(r, 'image/png'));
+}
 let shareIdx = 0;
 const liIcon = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect width="24" height="24" rx="4" fill="currentColor"/><path d="M6.5 9.5h2.6V18H6.5zM7.8 5.6a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zM10.8 9.5h2.5v1.2c.4-.7 1.3-1.4 2.6-1.4 2.7 0 3.2 1.8 3.2 4.1V18h-2.6v-4c0-1 0-2.2-1.4-2.2s-1.6 1.1-1.6 2.1V18h-2.6z" fill="#0a66c2"/></svg>';
 async function cardBlob() { const out = document.createElement('canvas'); await paint(out, card, view, view.hd ? 2 : 1); return new Promise(r => out.toBlob(r, 'image/png')); }
@@ -623,7 +642,7 @@ function pageResult(el) {
       <div class="opts"><div><b>${esc(t('design'))}</b>${seg('theme', Object.entries(t('themes')).map(([k, l]) => [k, l, THEMES[k].panel === '#0b3b2e' ? '#f6f1e7' : THEMES[k].bg]))}</div>
       <div><b>${esc(t('cardLang'))}</b>${seg('clang', [['ar', t('lAr')], ['en', t('lEn')], ['bi', t('lBi')]])}</div>
       <div class="row2"><label class="check"><input type="checkbox" id="qr" ${view.qr ? 'checked' : ''}><span>${esc(t('qr'))}</span></label><label class="check"><input type="checkbox" id="hd" ${view.hd ? 'checked' : ''}><span>${esc(t('hd'))}</span></label></div>
-      <div class="acts"><a class="btn" href="#${card.track}" id="ed">${esc(t('edit'))}</a><button class="btn" id="dl">${esc(t('saveOnly'))}</button></div></div></div>
+      <div class="acts"><a class="btn" href="#${card.track}" id="ed">${esc(t('edit'))}</a><button class="btn" id="dl">${esc(t('saveOnly'))}</button><button class="btn" id="ph2">${esc(t('phoneBtn'))}</button></div></div></div>
     <aside class="result-side"><h1>${esc(t('resTitle'))}</h1>
       <div class="share-card"><div class="sh-h"><span class="li-b">${liIcon}</span><div><b>${esc(t('shareHead'))}</b><span>${esc(t('shareSub'))}</span></div></div>
       <ol class="flow">${t('flow').map((f, i) => `<li data-i="${i}">${esc(f)}</li>`).join('')}</ol>
@@ -647,6 +666,17 @@ function pageResult(el) {
   $('#ed', el).onclick = () => { stepIdx = 1; };
   $('#cp', el).onclick = () => copy(st.value, st);
   $('#fc', el).onclick = () => { copy(t('firstText')); el.querySelector('.flow li[data-i="3"]').classList.add('ok'); };
+  $('#ph2', el).onclick = async () => {
+    const pub = card.pubId && mine.get().find(m => m.id === card.pubId);
+    const url = pub ? cardUrl(pub.id) : validLi(card.linkedin) ? normLi(card.linkedin) : CONFIG.url;
+    const label = pub || validLi(card.linkedin) ? t('phoneScanMe') : t('phoneScanJoin');
+    trackEv('download', card.track); const b = await phoneCardBlob(url, label); if (!b) return;
+    const u = URL.createObjectURL(b); try { const a = document.createElement('a'); a.href = u; a.download = 'beyond-phone-card.png'; document.body.append(a); a.click(); a.remove(); } catch (e) {}
+    const m = document.createElement('div'); m.className = 'modal'; m.setAttribute('role', 'dialog'); m.setAttribute('aria-modal', 'true');
+    m.innerHTML = `<div class="box" style="max-width:380px"><img alt=""><p class="small">${esc(t('phoneHint'))}</p><button class="btn pri" style="width:100%">${esc(t('close'))}</button></div>`;
+    $('img', m).src = u; const close = () => { m.remove(); URL.revokeObjectURL(u); }; $('button', m).onclick = close; m.onclick = e => { if (e.target === m) close(); };
+    document.body.append(m); $('button', m).focus();
+  };
   $('#dl', el).onclick = async () => { trackEv('download', card.track); const b = await cardBlob(); if (b) saveBlob(b, true); };
   go.onclick = () => {
     // navigation to LinkedIn happens natively via the link (user gesture); we copy + save alongside it
