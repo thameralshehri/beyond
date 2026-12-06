@@ -198,6 +198,7 @@ details textarea.inp{min-height:180px;margin-top:8px}
 .done{background:var(--night);color:#fff;min-height:calc(100vh - 68px);position:relative;overflow:hidden;display:grid;place-items:center;padding:64px var(--gut) 250px}
 .done .tw{position:absolute;inset:auto 0 0 0;width:100%;height:240px}
 [dir=ltr] .done .tw{transform:scaleX(-1)}
+.m-only2{display:none}@media(max-width:900px){.m-only2{display:flex}.stage .sv{min-height:54px;font-size:17px}}
 .done-in{position:relative;max-width:900px;text-align:center;display:grid;gap:28px;justify-items:center}
 .done .mk{width:88px;height:88px}
 .done blockquote{margin:0}.done blockquote p{font-family:Display,Body,sans-serif;font-size:clamp(30px,4vw,54px);line-height:1.4;margin:0;text-wrap:balance}
