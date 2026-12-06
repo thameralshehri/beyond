@@ -161,7 +161,7 @@ ar: {
   langs: [['ar', 'عربية', 'تصميم عربي كامل من اليمين إلى اليسار'], ['en', 'English', 'تصميم إنجليزي كامل، وتُترجم الخيارات الجاهزة تلقائيًا'], ['bi', 'ثنائية اللغة', 'العربية أولًا، مع اسمك ومسماك بالإنجليزية']],
   nameEn: 'الاسم بالإنجليزية', titleEnL: 'المسمى بالإنجليزية', nameEnPh: 'Noura Alabdullah', titleEnPh: 'Data Analyst',
   shareHead: 'انشر بطاقتك على LinkedIn', shareSub: 'ضغطة واحدة تجهّز كل شيء.', shareGo: 'انشر على LinkedIn',
-  flow: ['اضغط «انشر على LinkedIn» واختر LinkedIn', 'يفتح منشور جديد وبطاقتك مرفقة فيه', 'اضغط مطولًا واختر «لصق» ثم «نشر»'], flowDone: 'النص مع الرابط منسوخ: في LinkedIn اضغط مطولًا في خانة الكتابة، اختر «لصق»، ثم «نشر».', saveStep: '١ احفظ البطاقة في الصور', pasteToast: 'النص منسوخ، الصقه في LinkedIn', flowDoneDesk: 'فتحنا LinkedIn ونزّلنا صورة بطاقتك. أرفق الصورة من التنزيلات، والنص جاهز في المنشور (وإن لم يظهر فهو منسوخ، الصقه بـ Ctrl+V).', firstBtn: 'انسخ التعليق الأول', firstText: 'اصنع بطاقتك المهنية في دقيقتين، مجانًا: https://beyond.thameralshehri.sa',
+  flow: ['احفظ بطاقتك أولًا من زر «حفظ الصورة فقط» (في الآيفون: اضغط مطولًا عليها ثم «إضافة إلى الصور»)', 'اضغط «انشر على LinkedIn» فيفتح التطبيق مباشرة', 'ابدأ منشورًا، الصق النص، أضف صورة البطاقة، وانشر'], flowDone: 'النص مع الرابط منسوخ: في LinkedIn ابدأ منشورًا، اضغط مطولًا واختر «لصق»، أضف صورة البطاقة، ثم «نشر».', saveStep: '١ احفظ البطاقة في الصور', pasteToast: 'النص منسوخ، الصقه في LinkedIn', flowDoneDesk: 'فتحنا LinkedIn ونزّلنا صورة بطاقتك. أرفق الصورة من التنزيلات، والنص جاهز في المنشور (وإن لم يظهر فهو منسوخ، الصقه بـ Ctrl+V).', firstBtn: 'انسخ التعليق الأول', firstText: 'اصنع بطاقتك المهنية في دقيقتين، مجانًا: https://beyond.thameralshehri.sa',
   editText: 'عدّل نص المنشور', styles: ['قصة', 'هوية', 'همة'], finishBtn: 'أتممت مشاركتي', saveOnly: 'حفظ الصورة فقط', phoneBtn: 'احفظ بطاقة الجوال مع QR', phoneScanMe: 'امسح الرمز لتتعرّف عليّ', phoneScanJoin: 'امسح الرمز واصنع بطاقتك', phoneHint: 'في الآيفون: اضغط مطولًا على الصورة ثم «إضافة إلى الصور». في أندرويد: تحفظ تلقائيًا في التنزيلات. أظهرها في أي لقاء ليمسح الرمز من أمامك.',
   doneHi: 'شكرًا', quoteBy: 'صاحب السمو الملكي الأمير محمد بن سلمان، ولي العهد', quoteSrc: 'مبادرة مستقبل الاستثمار، الرياض 2018',
   quote: 'لدى السعوديين همم مثل جبل طويق، لن تنكسر، إلا إذا انهد هذا الجبل وتساوى بالأرض',
@@ -684,11 +684,11 @@ function pageResult(el) {
   go.onclick = e => {
     trackEv('linkedin_click', card.track); trackEv('download', card.track);
     const text = st.value; navigator.clipboard?.writeText(text).catch(() => {});
-    if (mobile && shareFile && navigator.canShare && navigator.canShare({ files: [shareFile] })) {
-      // one tap: LinkedIn opens with the card attached; text is on the clipboard (Android also receives it directly)
-      e.preventDefault(); mark(0); toast(t('pasteToast'));
-      const ios = /iPhone|iPad|iPod/i.test(navigator.userAgent);
-      navigator.share(ios ? { files: [shareFile] } : { files: [shareFile], text }).then(() => { mark(1); mark(2); done(t('flowDone')); }).catch(() => done(t('flowDone')));
+    if (mobile) {
+      // direct: open the LinkedIn app (universal link) with the text copied; Android also saves the card to the gallery first
+      e.preventDefault(); mark(0); mark(1); mark(2); toast(t('pasteToast')); done(t('flowDone'));
+      if (/Android/i.test(navigator.userAgent)) cardBlob().then(b => { if (b) saveBlob(b, false); });
+      setTimeout(() => { location.href = 'https://www.linkedin.com/feed/?shareActive=true&text=' + encodeURIComponent(text); }, 350);
       return;
     }
     // desktop (or no share sheet): the link opens LinkedIn with the text; we download the image alongside
