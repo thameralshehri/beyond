@@ -44,7 +44,11 @@ const FIELDS = [
   L('energy', 'الطاقة والصناعة', 'Energy & Industry'), L('tour', 'السياحة والضيافة', 'Tourism & Hospitality'),
   L('design', 'التصميم والإبداع', 'Design & Creative'), L('ops', 'الإدارة والعمليات', 'Management & Operations'),
   L('consult', 'الاستشارات', 'Consulting'), L('ent', 'ريادة الأعمال', 'Entrepreneurship'),
-  L('media', 'الإعلام وصناعة المحتوى', 'Media & Content'), L('gov', 'السياسات والقطاع غير الربحي', 'Policy & Non-profit')
+  L('media', 'الإعلام وصناعة المحتوى', 'Media & Content'), L('gov', 'السياسات والقطاع غير الربحي', 'Policy & Non-profit'),
+  L('pr', 'العلاقات العامة', 'Public Relations'), L('proc', 'المشتريات والعقود', 'Procurement & Contracts'), L('qa', 'الجودة والتميز المؤسسي', 'Quality & Excellence'), L('nurse', 'التمريض', 'Nursing'), L('pharma', 'الصيدلة', 'Pharmacy'),
+  L('arch', 'العمارة والتصميم الداخلي', 'Architecture & Interiors'), L('realestate', 'العقار والإنشاءات', 'Real Estate & Construction'), L('aviation', 'الطيران', 'Aviation'), L('sport', 'الرياضة', 'Sports'), L('agri', 'الزراعة والبيئة', 'Agriculture & Environment'),
+  L('gaming', 'الألعاب والرياضات الإلكترونية', 'Gaming & Esports'), L('cs', 'خدمة العملاء', 'Customer Service'), L('lang', 'الترجمة واللغات', 'Translation & Languages'), L('research', 'البحث العلمي', 'Scientific Research'), L('admin', 'الإدارة المكتبية', 'Office Administration'),
+  L('security', 'الأمن والسلامة', 'Safety & Security'), L('arts', 'الفنون والثقافة', 'Arts & Culture')
 ];
 const STAGES = [
   L('student', 'طالب', 'Student'), L('grad', 'حديث التخرج', 'Recent Graduate'), L('early', 'بداية المسار المهني', 'Early Career'),
@@ -89,7 +93,7 @@ ar: {
   heroLead: 'بطاقة مهنية تليق بك، تصنعها في دقيقتين وتشاركها على LinkedIn. مجانًا، ودون حساب، وبياناتك لا تغادر جهازك.',
   heroCta: 'أنشئ بطاقتك الآن', heroCta2: 'كيف تعمل؟', samples: 'أمثلة تجريبية بأسماء افتراضية — ليست لأشخاص حقيقيين',
   doorsTitle: 'اختر طريقتك في المشاركة', doorsSub: 'ثلاثة مسارات، وكل مسار يصنع بطاقة مختلفة.',
-  tTalent: 'أنا كفاءة سعودية', tTalentD: 'لكل سعودي وسعودية، من الطالب إلى القيادي. عبّر عن قدراتك وطموحك.',
+  tTalent: 'أنا كفاءة سعودية', tTalentD: 'لكل سعودي وسعودية، من الطالب إلى القيادي. اعتزاز بما تقدمه في مكانك اليوم، ومشاركتك لا تعني أنك تبحث عن وظيفة.',
   tSupport: 'أنا أدعم الكفاءات السعودية', tSupportD: 'للقيادات وأصحاب الأعمال وكل من يؤمن بالمواهب الوطنية.',
   tDiscover: 'أنا أبحث عن الكفاءات السعودية', tDiscoverD: 'لمختصي الاستقطاب والموارد البشرية ومديري التوظيف.',
   go: 'ابدأ', howTitle: 'من الفكرة إلى منشورك في دقيقتين',
@@ -106,7 +110,7 @@ ar: {
   // talent steps
   s1: 'لنبدأ بك', s1q: 'الاسم الذي تريد أن يعرفك به الناس مهنيًا.', name: 'الاسم المهني', namePh: 'مثال: نورة العبدالله',
   photo: 'الصورة الشخصية', photoHint: 'اختيارية. تُعالج داخل جهازك ولا تُرفع إلى أي خادم.', photoBtn: 'اختر صورة', photoRm: 'إزالة الصورة',
-  s2: 'أين تصنع أثرك؟', s2q: 'مجالك ومسماك ومرحلتك المهنية.', field: 'المجال', fieldOther: 'مجال آخر', fieldOtherPh: 'اكتب مجالك',
+  s2: 'أين تصنع أثرك؟', s2q: 'مجالك ومسماك ومرحلتك المهنية.', field: 'المجال', fieldOther: 'مجالك', fieldOtherPh: 'اكتب مجالك', fieldOtherOpt: '✎ مجالي غير موجود، سأكتبه', fieldPick: 'اختر مجالك',
   title: 'المسمى الحالي أو المستهدف', titlePh: 'مثال: محللة بيانات، طالب هندسة برمجيات، مدير موارد بشرية', stage: 'المرحلة المهنية', city: 'المدينة', cityNone: 'لا أريد إظهار المدينة',
   s3: 'ما الذي تجيده؟', s3q: 'اختر حتى خمس مهارات تستخدمها باستمرار، وأضف مهارتك الخاصة.', skills: 'أبرز المهارات', addSkill: 'أضف مهارة', addSkillPh: 'مثال: Power BI',
   problems: 'ما نوع المشكلات التي تستمتع بحلها؟', problemsHint: 'اختر حتى ثلاثة. سنقترح لك هوية مهنية منها.',
@@ -116,7 +120,7 @@ ar: {
   ach: 'أبرز إنجاز أو مشروع', achPh: 'مثال: قدت مشروع تخرج لأتمتة جدولة المختبرات', amb: 'الطموح المهني: أين تريد أن تصنع أثرًا؟', ambPh: 'مثال: أن أسهم في بناء منتجات رقمية سعودية عالمية',
   noFab: 'اكتب ما يمثلك فعلًا، ولا تضف أرقامًا أو إنجازات غير دقيقة.',
   s5: 'هويتك المهنية', s5q: 'اقترحنا هوية بناءً على اختياراتك. اختر ما يمثلك أكثر.', archNote: 'هوية تعبيرية للبطاقة فقط، وليست اختبارًا نفسيًا أو تقييمًا للكفاءة، ولا تُستخدم في ترتيب أو تقييم أحد.',
-  suggested: 'مقترحة لك', ready: 'حالة الاستعداد للفرص', readyNone: 'لا أريد إظهارها', linkedin: 'رابط LinkedIn', linkedinHint: 'اختياري الآن، ومطلوب عند الانضمام إلى الدليل لاحقًا.',
+  suggested: 'مقترحة لك', ready: 'حالة الاستعداد للفرص', readyNone: 'لا أريد إظهارها', readyHint: 'اختيارية ومخفية افتراضيًا. البطاقة إعلان اعتزاز بقدراتك، لا إعلان بحث عن عمل.', linkedin: 'رابط LinkedIn', linkedinHint: 'اختياري الآن، ومطلوب عند الانضمام إلى الدليل لاحقًا.',
   declare: 'أقرّ بأنني مواطن سعودي، وأن المعلومات في بطاقتي صحيحة وتمثلني.',
   // support
   sp1: 'من يدعم؟', sp1q: 'اسمك كما تريد أن يظهر في بطاقة الدعم.', titleOpt: 'المسمى المهني', fieldOpt: 'المجال المهني', none: 'بدون',
@@ -173,7 +177,7 @@ en: {
   heroLead: 'A professional card worthy of you — made in two minutes, ready for LinkedIn. Free, no account, and your data never leaves your device.',
   heroCta: 'Create your card', heroCta2: 'How it works', samples: 'Sample cards with fictional names — not real people',
   doorsTitle: 'Choose how you take part', doorsSub: 'Three paths, each with its own card.',
-  tTalent: 'I Am Saudi Talent', tTalentD: 'For every Saudi, from student to executive. Show what you bring.',
+  tTalent: 'I Am Saudi Talent', tTalentD: 'For every Saudi, from student to executive. Pride in what you bring where you are today; taking part does not mean you are job hunting.',
   tSupport: 'I Support Saudi Talent', tSupportD: 'For leaders, business owners and everyone who believes in national talent.',
   tDiscover: 'I Discover Saudi Talent', tDiscoverD: 'For talent acquisition, HR and hiring managers.',
   go: 'Start', howTitle: 'From idea to post in two minutes',
@@ -189,7 +193,7 @@ en: {
   livePreview: 'Live preview', localOnly: 'Rendered on your device only',
   s1: 'Let’s start with you', s1q: 'The name you want to be known by professionally.', name: 'Professional name', namePh: 'e.g. Noura Alabdullah',
   photo: 'Profile photo', photoHint: 'Optional. Processed on your device and never uploaded.', photoBtn: 'Choose photo', photoRm: 'Remove photo',
-  s2: 'Where do you make an impact?', s2q: 'Your field, title and career stage.', field: 'Field', fieldOther: 'Other field', fieldOtherPh: 'Type your field',
+  s2: 'Where do you make an impact?', s2q: 'Your field, title and career stage.', field: 'Field', fieldOther: 'Your field', fieldOtherPh: 'Type your field', fieldOtherOpt: '✎ My field isn’t listed, I’ll type it', fieldPick: 'Choose your field',
   title: 'Current or target title', titlePh: 'e.g. Data Analyst, Software Engineering Student, HR Manager', stage: 'Career stage', city: 'City', cityNone: 'Don’t show my city',
   s3: 'What are you good at?', s3q: 'Pick up to five skills you use all the time, or add your own.', skills: 'Top skills', addSkill: 'Add skill', addSkillPh: 'e.g. Power BI',
   problems: 'What kind of problems do you enjoy solving?', problemsHint: 'Pick up to three. We’ll suggest a professional identity from them.',
@@ -199,7 +203,7 @@ en: {
   ach: 'Top achievement or project', achPh: 'e.g. Led a graduation project automating lab scheduling', amb: 'Ambition: where do you want to make an impact?', ambPh: 'e.g. Helping build world-class Saudi digital products',
   noFab: 'Write what truly represents you. Don’t add inaccurate numbers or achievements.',
   s5: 'Your professional identity', s5q: 'We suggested an identity from your choices. Pick the one that fits you best.', archNote: 'An expressive identity for your card only — not a personality test or a competence assessment, and never used to rank anyone.',
-  suggested: 'Suggested', ready: 'Openness to opportunities', readyNone: 'Don’t show', linkedin: 'LinkedIn profile URL', linkedinHint: 'Optional now; required if you later join the directory.',
+  suggested: 'Suggested', ready: 'Openness to opportunities', readyNone: 'Don’t show', readyHint: 'Optional and hidden by default. Your card shows pride in your abilities, not a job search.', linkedin: 'LinkedIn profile URL', linkedinHint: 'Optional now; required if you later join the directory.',
   declare: 'I confirm that I am a Saudi citizen and that the information on my card is accurate and represents me.',
   sp1: 'Who is supporting?', sp1q: 'Your name as it should appear on your support card.', titleOpt: 'Professional title', fieldOpt: 'Professional field', none: 'None',
   sp2: 'How will you support talent?', sp2q: 'Pick one or more (up to four). A support card never implies a commitment to hire or provide a service.',
@@ -481,13 +485,13 @@ const STEPS = {
   talent: [
     LANG_STEP,
     { h: 's1', q: 's1q', body: () => txt('name', t('name'), card.name, view.clang === 'en' ? t('nameEnPh') : t('namePh'), 48) + enName() + photoField(), ok: () => clean(card.name, 48).length >= 2 || 'eName' },
-    { h: 's2', q: 's2q', body: () => `<div class="row2"><div class="fld"><label for="field">${esc(t('field'))}</label>${fieldSelect('field', card.field, FIELDS.concat([L('other', t('fieldOther'), t('fieldOther'))]), '—')}</div><div class="fld"><label for="city">${esc(t('city'))} <span class="muted small">(${esc(t('optional'))})</span></label>${fieldSelect('city', card.city, CITIES, t('cityNone'))}</div></div><div id="otherBox" ${card.field === 'other' ? '' : 'hidden'}>${txt('fieldOther', t('fieldOther'), card.fieldOther, t('fieldOtherPh'), 40)}</div>` + txt('title', t('title'), card.title, t('titlePh'), 70) + enTitle() + `<div class="fld"><span class="lbl">${esc(t('stage'))}</span><div class="chips">${chipBtns(STAGES, [card.stage], 'stage')}</div></div>`,
+    { h: 's2', q: 's2q', body: () => `<div class="row2"><div class="fld"><label for="field">${esc(t('field'))}</label>${fieldSelect('field', card.field, [L('other', t('fieldOtherOpt'), t('fieldOtherOpt'))].concat(FIELDS), t('fieldPick'))}</div><div class="fld"><label for="city">${esc(t('city'))} <span class="muted small">(${esc(t('optional'))})</span></label>${fieldSelect('city', card.city, CITIES, t('cityNone'))}</div></div><div id="otherBox" ${card.field === 'other' ? '' : 'hidden'}>${txt('fieldOther', t('fieldOther'), card.fieldOther, t('fieldOtherPh'), 40)}</div>` + txt('title', t('title'), card.title, t('titlePh'), 70) + enTitle() + `<div class="fld"><span class="lbl">${esc(t('stage'))}</span><div class="chips">${chipBtns(STAGES, [card.stage], 'stage')}</div></div>`,
       ok: () => (!card.field || (card.field === 'other' && !clean(card.fieldOther, 40))) ? 'eField' : clean(card.title, 70).length < 2 ? 'eTitle' : !card.stage ? 'eStage' : true },
     { h: 's3', q: 's3q', body: () => `<div class="fld"><span class="lbl">${esc(t('skills'))}</span><div class="chips">${chipBtns(SKILLS, card.skills, 'skills')}${card.customSkills.map((s, i) => `<button type="button" class="chip" aria-pressed="true" data-g="cskill" data-v="${i}">${esc(s)} ×</button>`).join('')}</div></div><div class="fld"><label for="cs">${esc(t('addSkill'))}</label><div style="display:flex;gap:8px"><input class="inp" id="cs" maxlength="30" placeholder="${esc(t('addSkillPh'))}"><button type="button" class="btn" id="csb">+</button></div></div><div class="fld"><span class="lbl">${esc(t('problems'))}</span><span class="hint">${esc(t('problemsHint'))}</span><div class="chips">${chipBtns(PROBLEMS, card.problems, 'problems')}</div></div>`,
       ok: () => card.skills.length + card.customSkills.length > 0 || 'eSkills' },
     { h: 's4', q: 's4q', body: () => `<ul class="muted small" style="margin:0 0 8px;padding-inline-start:20px">${t('helpers').map(h => `<li>${esc(h)}</li>`).join('')}</ul>${txt('value', t('value'), card.value, t('valuePh'), 200, false, true)}<button type="button" class="btn" id="sug">${esc(t('suggest'))}</button>${txt('achievement', t('ach'), card.achievement, t('achPh'), 120, true)}${txt('ambition', t('amb'), card.ambition, t('ambPh'), 100, true)}<p class="note small">${esc(t('noFab'))}</p>`,
       ok: () => clean(card.value, 200).length >= 15 || 'eValue' },
-    { h: 's5', q: 's5q', body: () => { const sug = card.problems.map(p => ARCH[p]?.id).filter(Boolean); if (!card.archetype) card.archetype = sug[0] || 'achiever'; return `<div class="arch">${ARCH_ALL.map(a => `<button type="button" data-g="arch" data-v="${a.id}" aria-pressed="${card.archetype === a.id}"><b>${esc(a.ar)}</b><small lang="en">${esc(a.en)}</small>${sug.includes(a.id) ? `<span class="sg">${esc(t('suggested'))}</span>` : ''}</button>`).join('')}</div><p class="muted small">${esc(t('archNote'))}</p><div class="row2"><div class="fld"><label for="readiness">${esc(t('ready'))} <span class="muted small">(${esc(t('optional'))})</span></label>${fieldSelect('readiness', card.readiness, READY, t('readyNone'))}</div><div class="fld"><label for="linkedin">${esc(t('linkedin'))} <span class="muted small">(${esc(t('optional'))})</span></label><input class="inp" id="linkedin" type="url" inputmode="url" dir="ltr" maxlength="120" value="${esc(card.linkedin)}" placeholder="https://www.linkedin.com/in/..."></div></div><p class="hint small muted" style="margin-top:-8px">${esc(t('linkedinHint'))}</p><label class="check"><input type="checkbox" id="declared" ${card.declared ? 'checked' : ''}><span>${esc(t('declare'))}</span></label>`; },
+    { h: 's5', q: 's5q', body: () => { const sug = card.problems.map(p => ARCH[p]?.id).filter(Boolean); if (!card.archetype) card.archetype = sug[0] || 'achiever'; return `<div class="arch">${ARCH_ALL.map(a => `<button type="button" data-g="arch" data-v="${a.id}" aria-pressed="${card.archetype === a.id}"><b>${esc(a.ar)}</b><small lang="en">${esc(a.en)}</small>${sug.includes(a.id) ? `<span class="sg">${esc(t('suggested'))}</span>` : ''}</button>`).join('')}</div><p class="muted small">${esc(t('archNote'))}</p><div class="row2"><div class="fld"><label for="readiness">${esc(t('ready'))} <span class="muted small">(${esc(t('optional'))})</span></label>${fieldSelect('readiness', card.readiness, READY, t('readyNone'))}<span class="hint">${esc(t('readyHint'))}</span></div><div class="fld"><label for="linkedin">${esc(t('linkedin'))} <span class="muted small">(${esc(t('optional'))})</span></label><input class="inp" id="linkedin" type="url" inputmode="url" dir="ltr" maxlength="400" value="${esc(card.linkedin)}" placeholder="https://www.linkedin.com/in/..."></div></div><p class="hint small muted" style="margin-top:-8px">${esc(t('linkedinHint'))}</p><label class="check"><input type="checkbox" id="declared" ${card.declared ? 'checked' : ''}><span>${esc(t('declare'))}</span></label>`; },
       ok: () => (card.linkedin && !validLi(card.linkedin)) ? 'eLi' : card.declared || 'eDeclare' }
   ],
   support: [
@@ -498,14 +502,16 @@ const STEPS = {
   ],
   discover: [
     LANG_STEP,
-    { h: 'dc1', q: 'dc1q', body: () => txt('name', t('name'), card.name, t('namePh'), 48) + enName() + txt('title', t('title'), card.title, 'Talent Acquisition Specialist', 70) + enTitle() + `<div class="fld"><label for="linkedin">${esc(t('linkedin'))} <span class="muted small">(${esc(t('optional'))})</span></label><input class="inp" id="linkedin" type="url" dir="ltr" maxlength="120" value="${esc(card.linkedin)}" placeholder="https://www.linkedin.com/in/..."></div>` + photoField(),
+    { h: 'dc1', q: 'dc1q', body: () => txt('name', t('name'), card.name, t('namePh'), 48) + enName() + txt('title', t('title'), card.title, 'Talent Acquisition Specialist', 70) + enTitle() + `<div class="fld"><label for="linkedin">${esc(t('linkedin'))} <span class="muted small">(${esc(t('optional'))})</span></label><input class="inp" id="linkedin" type="url" dir="ltr" maxlength="400" value="${esc(card.linkedin)}" placeholder="https://www.linkedin.com/in/..."></div>` + photoField(),
       ok: () => clean(card.name, 48).length < 2 ? 'eName' : clean(card.title, 70).length < 2 ? 'eTitle' : (card.linkedin && !validLi(card.linkedin)) ? 'eLi' : true },
     { h: 'dc2', q: 'dc2q', body: () => `<div class="chips">${chipBtns(FIELDS, card.interests, 'interests')}</div>`, ok: () => card.interests.length > 0 || 'eInterests' },
     { h: 'dc3', q: 'sp3q', body: () => msgPicker(t('discoverMsgs')), ok: () => (card.msgIdx !== -1 || clean(card.msgOwn, 220).length >= 10) || 'eMsg' }
   ]
 };
 const LIMITS = { skills: 5, problems: 3, ways: 4, interests: 5 };
-const validLi = u => /^https:\/\/([a-z]{2,3}\.)?linkedin\.com\/in\/[A-Za-z0-9\-_%.]{2,100}\/?$/i.test(String(u).trim());
+const normLi = u => { let v = String(u || '').trim().replace(/\s+/g, ''); if (!v) return ''; if (!/^https?:\/\//i.test(v)) v = 'https://' + v; v = v.replace(/^http:/i, 'https:').split(/[?#]/)[0];
+  const m = v.match(/^https:\/\/(?:[a-z]{2,3}\.|www\.)?linkedin\.com\/in\/([^\/]+)\/?/i); if (!m) return v; let slug = m[1]; try { slug = encodeURIComponent(decodeURIComponent(slug)); } catch (e) {} return 'https://www.linkedin.com/in/' + slug; };
+const validLi = u => /^https:\/\/www\.linkedin\.com\/in\/[A-Za-z0-9\-_%.]{2,100}$/.test(normLi(u));
 function suggestValue() {
   const ar = lang === 'ar', P = card.problems.map(p => byId(PROBLEMS, p)).filter(Boolean), S = card.skills.map(s => byId(SKILLS, s)).filter(Boolean).map(s => lbl(s)).concat(card.customSkills).slice(0, 2);
   const f = byId(FIELDS, card.field), fl = f ? lbl(f) : clean(card.fieldOther, 40);
@@ -526,7 +532,7 @@ async function pageWizard(el, track) {
   const cv = $('#cv', el); let pt; const refresh = () => { clearTimeout(pt); pt = setTimeout(() => { paint(cv, card, view, .42); saveDraft(); }, 60); };
   refresh();
   const bindTxt = (id, key, max) => { const i = $('#' + id, el); if (i) i.addEventListener('input', () => { card[key] = i.value.slice(0, max); refresh(); }); };
-  bindTxt('name', 'name', 48); bindTxt('nameEn', 'nameEn', 48); bindTxt('titleEn', 'titleEn', 70); bindTxt('title', 'title', 70); bindTxt('fieldOther', 'fieldOther', 40); bindTxt('value', 'value', 200); bindTxt('achievement', 'achievement', 120); bindTxt('ambition', 'ambition', 100); bindTxt('linkedin', 'linkedin', 120); bindTxt('msgOwn', 'msgOwn', 220);
+  bindTxt('name', 'name', 48); bindTxt('nameEn', 'nameEn', 48); bindTxt('titleEn', 'titleEn', 70); bindTxt('title', 'title', 70); bindTxt('fieldOther', 'fieldOther', 40); bindTxt('value', 'value', 200); bindTxt('achievement', 'achievement', 120); bindTxt('ambition', 'ambition', 100); bindTxt('linkedin', 'linkedin', 400); { const li = $('#linkedin', el); if (li) li.addEventListener('blur', () => { if (li.value.trim()) { li.value = normLi(li.value); card.linkedin = li.value; saveDraft(); } }); } bindTxt('msgOwn', 'msgOwn', 220);
   for (const id of ['field', 'city', 'readiness']) { const i = $('#' + id, el); if (i) i.addEventListener('change', () => { card[id] = i.value; if (id === 'field') { const ob = $('#otherBox', el); if (ob) ob.hidden = i.value !== 'other'; } refresh(); }); }
   const dc = $('#declared', el); if (dc) dc.onchange = () => { card.declared = dc.checked; saveDraft(); };
   el.onclick = e => {
@@ -613,6 +619,7 @@ function pageResult(el) {
   const liUrl = () => 'https://www.linkedin.com/feed/?shareActive=true&text=' + encodeURIComponent($('#st', el).value);
   el.innerHTML = `<section class="result-wrap">
     <div class="stage">${strataSvg('', 200)}<canvas id="cv" role="img" aria-label="${esc(t('resTitle'))}"></canvas>
+      <a class="btn li m-only" id="go2" href="#" target="_blank" rel="noopener">${liIcon}${esc(t('shareGo'))}</a>
       <div class="opts"><div><b>${esc(t('design'))}</b>${seg('theme', Object.entries(t('themes')).map(([k, l]) => [k, l, THEMES[k].panel === '#0b3b2e' ? '#f6f1e7' : THEMES[k].bg]))}</div>
       <div><b>${esc(t('cardLang'))}</b>${seg('clang', [['ar', t('lAr')], ['en', t('lEn')], ['bi', t('lBi')]])}</div>
       <div class="row2"><label class="check"><input type="checkbox" id="qr" ${view.qr ? 'checked' : ''}><span>${esc(t('qr'))}</span></label><label class="check"><input type="checkbox" id="hd" ${view.hd ? 'checked' : ''}><span>${esc(t('hd'))}</span></label></div>
@@ -629,10 +636,10 @@ function pageResult(el) {
             <div class="next">${nxt.map(([h, a, b]) => `<a href="#${h}"><b>${esc(t(a))}</b><span class="muted small">${esc(t(b))}</span></a>`).join('')}</div>
     </aside></section>`;
   const cv = $('#cv', el), st = $('#st', el), go = $('#go', el);
-  const setText = () => { st.value = shareTexts()[shareIdx % 3]; go.href = liUrl(); };
+  const go2 = $('#go2', el); const setText = () => { st.value = shareTexts()[shareIdx % 3]; go.href = go2.href = liUrl(); };
   const redraw = () => { paint(cv, card, view, .5); saveDraft(); };
   setText(); redraw(); renderPub($('#pub', el)); trackEv('card_created', card.track);
-  st.oninput = () => { go.href = liUrl(); };
+  st.oninput = () => { go.href = go2.href = liUrl(); };
   el.querySelectorAll('[data-k]').forEach(b => b.onclick = () => { view[b.dataset.k] = b.dataset.v; el.querySelectorAll(`[data-k=${b.dataset.k}]`).forEach(x => x.setAttribute('aria-pressed', x === b)); if (b.dataset.k === 'clang') setText(); redraw(); });
   el.querySelectorAll('[data-s]').forEach(b => b.onclick = () => { shareIdx = +b.dataset.s; el.querySelectorAll('[data-s]').forEach(x => x.setAttribute('aria-pressed', x === b)); setText(); });
   $('#qr', el).onchange = e => { view.qr = e.target.checked; redraw(); };
@@ -648,7 +655,8 @@ function pageResult(el) {
     navigator.clipboard?.writeText(st.value).then(() => mark(1), () => {});
     cardBlob().then(b => { if (b) { saveBlob(b, false); mark(0); } });
     mark(2); $('#fd', el).hidden = false; $('.finish', el).classList.add('pulse');
-  };
+  }
+  go2.onclick = e => { go.onclick(e); setTimeout(() => $('#fd', el).scrollIntoView({ block: 'center', behavior: 'smooth' }), 60); };;
 }
 function pageDone(el) {
   const name = clean(lang === 'en' && card.nameEn ? card.nameEn : card.name, 48);
@@ -699,7 +707,7 @@ function payload(consent, showCity, showReady) {
   const hay = [card.name, card.nameEn, card.title, card.titleEn, card.value, card.fieldOther, fi?.ar, fi?.en, ...sk.flatMap(s => [s.ar, s.en]), ...card.customSkills, showCity && ci ? ci.ar + ' ' + ci.en : '', ...card.ways.map(i => byId(WAYS, i)).flatMap(x => x ? [x.ar, x.en] : [])].join(' ');
   return { track: card.track, consent, declared: card.declared, clang: view.clang, theme: view.theme, name: card.name, name_en: card.nameEn, title: card.title, title_en: card.titleEn, field: card.field === 'other' ? '' : card.field, field_other: card.fieldOther,
     stage: card.stage, city: showCity ? card.city : '', skills: card.skills, custom_skills: card.customSkills, archetype: card.archetype, value: card.value, achievement: card.achievement, readiness: showReady ? card.readiness : '',
-    ways: card.ways, interests: card.interests, msg_idx: card.msgIdx, msg_own: card.msgOwn, linkedin: (card.linkedin || '').trim(), search_text: norm(hay).slice(0, 2000), title_norm: norm([card.title, card.titleEn].join(' ')).slice(0, 300) };
+    ways: card.ways, interests: card.interests, msg_idx: card.msgIdx, msg_own: card.msgOwn, linkedin: normLi(card.linkedin), search_text: norm(hay).slice(0, 2000), title_norm: norm([card.title, card.titleEn].join(' ')).slice(0, 300) };
 }
 function renderPub(box) {
   const pub = card.pubId && mine.get().find(m => m.id === card.pubId);
@@ -720,7 +728,7 @@ function renderPub(box) {
     <label class="check"><input type="checkbox" id="pcons"><span>${esc(p('consent'))}</span></label><p class="err" id="perr" role="alert"></p><button class="btn pri" id="pgo">${esc(p('pubBtn'))}</button>`;
   $('#pgo', box).onclick = async () => {
     const err = $('#perr', box), li = $('#pli', box);
-    if (li) card.linkedin = li.value.trim();
+    if (li) card.linkedin = normLi(li.value);
     if (card.track === 'talent' && !validLi(card.linkedin)) { err.textContent = p('eLiReq'); return; }
     if (card.linkedin && !validLi(card.linkedin)) { err.textContent = t('eLi'); return; }
     if (!$('#pcons', box).checked) { err.textContent = p('eConsent'); return; }

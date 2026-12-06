@@ -26,7 +26,7 @@ create table if not exists public.cards (
   interests text[] not null default '{}' check (cardinality(interests) <= 5),
   msg_idx int not null default 0 check (msg_idx between -1 and 10),
   msg_own text check (char_length(msg_own) <= 220),
-  linkedin_url text check (linkedin_url ~* '^https://([a-z]{2,3}\.)?linkedin\.com/in/[A-Za-z0-9_%.-]{2,100}/?$'),
+  linkedin_url text check (linkedin_url ~* '^https://([a-z]{2,3}\.)?linkedin\.com/in/[A-Za-z0-9_%.-]{2,300}/?$'),
   search_text text not null default '' check (char_length(search_text) <= 2000),
   title_norm text not null default '' check (char_length(title_norm) <= 300),
   declared boolean not null default false,
@@ -111,7 +111,7 @@ begin
   c.achievement := public._clean(p->>'achievement', 120); c.readiness := public._clean(p->>'readiness', 10);
   c.ways := public._arr(p->'ways', 4, 12); c.interests := public._arr(p->'interests', 5, 12);
   c.msg_idx := greatest(-1, least(10, coalesce((p->>'msg_idx')::int, 0))); c.msg_own := public._clean(p->>'msg_own', 220);
-  c.linkedin_url := public._clean(p->>'linkedin', 140);
+  c.linkedin_url := public._clean(p->>'linkedin', 400);
   c.search_text := coalesce(public._clean(lower(p->>'search_text'), 2000), ''); c.title_norm := coalesce(public._clean(lower(p->>'title_norm'), 300), '');
   c.declared := coalesce((p->>'declared')::boolean, false); c.updated_at := now();
   return c;

@@ -222,3 +222,5 @@ details textarea.inp{min-height:180px;margin-top:8px}
 .modal img{width:100%;border-radius:10px;display:block}
 #toast{position:fixed;inset-inline:0;bottom:22px;display:flex;justify-content:center;pointer-events:none;z-index:70}
 .toast{background:var(--night);color:#fff;padding:12px 22px;border-radius:999px;font-size:16px;box-shadow:0 12px 30px rgba(10,46,36,.35)}
+.m-only{display:none}
+@media(max-width:900px){.stage .m-only{display:flex;position:relative;z-index:1;width:100%;max-width:640px;margin-top:16px}}
