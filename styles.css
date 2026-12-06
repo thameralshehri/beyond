@@ -126,3 +126,10 @@ details summary{cursor:pointer;color:var(--accent);font-weight:500}
 .done blockquote footer{margin-top:14px;color:#c9a86a;font-size:17px;display:grid}.done blockquote footer span{color:#b9c8c0;font-size:14px}
 .done .msg{border-top:1px solid #ffffff26;padding-top:24px}.done .msg h2{font-size:28px;color:#c9a86a}.done .msg p{font-size:19px;line-height:1.9;color:#e6e1d4;margin:0}
 .done .btn{border-color:#f4efe466}.done .tag{color:#b9c8c0;font-size:14px;margin:0}
+
+.pub-card{border:1px solid var(--line);border-radius:18px;padding:20px;background:var(--panel);display:grid;gap:10px;margin-top:16px}
+.pub-card .ph{font-size:18px}.publ{margin:0;padding-inline-start:20px;font-size:15px}.publ li{overflow-wrap:anywhere}
+.cp{display:flex;gap:8px}.cp .inp{min-height:46px;font-size:14px}
+.mrow{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;border-bottom:1px solid var(--line);padding:12px 0}
+.pc .q{font-size:17px;margin:0 0 6px}.pc h3 a{text-decoration:none}.btn.li-s{min-height:42px;font-size:15px;color:#0a66c2;border-color:#0a66c2}.btn.li-s svg{width:18px;height:18px}
+.admin table{border-collapse:collapse;width:100%}.admin td{border-bottom:1px solid var(--line);padding:6px}.admin h2{font-size:22px;margin-top:24px}

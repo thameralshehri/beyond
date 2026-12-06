@@ -9,7 +9,7 @@ const CONFIG = {
   founderUrl: 'https://thameralshehri.sa',
   email: 'mrthameralshehri@gmail.com',
   // Public features stay OFF until the legal classification and PDPL review are complete.
-  features: { directory: false, supporters: false, publicCards: false, directoryDemo: true }
+  features: { directory: true, supporters: true, publicCards: true }
 };
 
 /* ---------- Storage (fail-safe) ---------- */
@@ -390,7 +390,7 @@ function drawCardAt(canvas, c, v, scale, off) {
   put(CONFIG.domain, X0, footY, fnt('500', 28), th.ink);
   const tag = en ? '#IAmSaudiTalent' : '#أنا_كفاءة_سعودية';
   const endX = rtl ? SP + P : W - SP - P;
-  if (v.qr && window.qrcode) drawQR(ctx, CONFIG.url, rtl ? endX : endX - 116, footY - 92, 116);
+  if (v.qr && window.qrcode) drawQR(ctx, v.qrUrl || CONFIG.url, rtl ? endX : endX - 116, footY - 92, 116);
   else put(tag, endX, footY, fnt('500', 28), th.acc, rtl ? 'left' : 'right');
   const rd = c.track === 'talent' && byId(READY, c.readiness);
   if (rd) { const r = lbl(rd, L); ctx.font = fnt('500', 26); const tw = ctx.measureText(CONFIG.domain).width; const rx = rtl ? X0 - tw - 48 : X0 + tw + 48; ctx.fillStyle = th.acc; ctx.beginPath(); ctx.arc(rx + (rtl ? -6 : 6), footY - 9, 7, 0, 7); ctx.fill(); put(r, rtl ? rx - 24 : rx + 24, footY, fnt('500', 26), th.sub); }
@@ -636,14 +636,14 @@ function pageResult(el) {
       <p class="small muted" id="fd" hidden>${esc(t('flowDone'))}</p>
       <details><summary>${esc(t('editText'))}</summary><div class="seg" role="group" style="margin:10px 0">${t('styles').map((x, i) => `<button type="button" data-s="${i}" aria-pressed="${shareIdx % 3 === i}">${esc(x)}</button>`).join('')}</div>
       <textarea class="inp" id="st" aria-label="${esc(t('editText'))}"></textarea><button class="btn" id="cp" style="margin-top:8px">${esc(t('copyText'))}</button></details></div>
+      <div class="pub-card" id="pub"></div>
       <a class="btn pri finish" href="#done">${esc(t('finishBtn'))}</a>
-      <p class="small muted">${esc(t('publishOff'))}</p>
-      <div class="next">${nxt.map(([h, a, b]) => `<a href="#${h}"><b>${esc(t(a))}</b><span class="muted small">${esc(t(b))}</span></a>`).join('')}</div>
+            <div class="next">${nxt.map(([h, a, b]) => `<a href="#${h}"><b>${esc(t(a))}</b><span class="muted small">${esc(t(b))}</span></a>`).join('')}</div>
     </aside></div></section>`;
   const cv = $('#cv', el), st = $('#st', el), go = $('#go', el);
   const setText = () => { st.value = shareTexts()[shareIdx % 3]; go.href = liUrl(); };
   const redraw = () => { paint(cv, card, view, .5); saveDraft(); };
-  setText(); redraw();
+  setText(); redraw(); renderPub($('#pub', el)); trackEv('card_created', card.track);
   st.oninput = () => { go.href = liUrl(); };
   el.querySelectorAll('[data-k]').forEach(b => b.onclick = () => { view[b.dataset.k] = b.dataset.v; el.querySelectorAll(`[data-k=${b.dataset.k}]`).forEach(x => x.setAttribute('aria-pressed', x === b)); if (b.dataset.k === 'clang') setText(); redraw(); });
   el.querySelectorAll('[data-s]').forEach(b => b.onclick = () => { shareIdx = +b.dataset.s; el.querySelectorAll('[data-s]').forEach(x => x.setAttribute('aria-pressed', x === b)); setText(); });
@@ -651,9 +651,10 @@ function pageResult(el) {
   $('#hd', el).onchange = e => { view.hd = e.target.checked; saveDraft(); };
   $('#ed', el).onclick = () => { stepIdx = 1; };
   $('#cp', el).onclick = () => copy(st.value, st);
-  $('#dl', el).onclick = async () => { const b = await cardBlob(); if (b) saveBlob(b, true); };
+  $('#dl', el).onclick = async () => { trackEv('download', card.track); const b = await cardBlob(); if (b) saveBlob(b, true); };
   go.onclick = () => {
     // navigation to LinkedIn happens natively via the link (user gesture); we copy + save alongside it
+    trackEv('linkedin_click', card.track); trackEv('download', card.track);
     const mark = i => el.querySelector(`.flow li[data-i="${i}"]`).classList.add('ok');
     navigator.clipboard?.writeText(st.value).then(() => mark(1), () => {});
     cardBlob().then(b => { if (b) { saveBlob(b, false); mark(0); } });
@@ -671,57 +672,197 @@ function pageDone(el) {
     <p class="tag">#أنا_كفاءة_سعودية · #IAmSaudiTalent</p></div></section>`;
 }
 
-/* ---------- Directory (feature-flagged) ---------- */
-const norm = s => String(s || '').toLowerCase().replace(/[ً-ٰٟـ]/g, '').replace(/[أإآٱ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي').replace(/ؤ/g, 'و').replace(/ئ/g, 'ي').replace(/[^\p{L}\p{N}\s]/gu, ' ').split(/\s+/).filter(Boolean).map(w => w.length > 4 && w.startsWith('ال') ? w.slice(2) : w).join(' ');
-const SYN = [['hr', 'human resources', 'موارد بشريه', 'اتش ار', 'شؤون موظفين'], ['استقطاب', 'توظيف', 'recruiter', 'recruitment', 'talent acquisition', 'ta'], ['developer', 'مطور', 'مبرمج', 'programmer', 'software', 'برمجيات', 'برمجه', 'programming'], ['data', 'بيانات', 'داتا', 'analytics', 'تحليل'], ['ai', 'ذكاء اصطناعي', 'machine learning', 'تعلم اله'], ['ux', 'تجربه مستخدم', 'user experience', 'ui', 'واجهات'], ['project', 'مشروع', 'مشاريع', 'pm', 'projects'], ['marketing', 'تسويق'], ['finance', 'ماليه', 'محاسبه', 'accounting', 'مالي'], ['cyber', 'سيبراني', 'security', 'امن', 'cybersecurity'], ['engineer', 'مهندس', 'هندسه', 'engineering'], ['manager', 'مدير', 'اداره', 'management']].map(g => g.map(norm));
-const expand = term => { const out = new Set([term]); for (const g of SYN) if (g.some(x => x === term || (term.length > 2 && (x.includes(term) || term.includes(x))))) g.forEach(x => out.add(x)); return [...out]; };
-const DEMO = [
-  ['ريم الحربي', 'Reem Alharbi', 'محللة بيانات', 'Data Analyst', 'data', 'early', 'c0', ['s0', 's21', 's5'], 'open', 'أحوّل البيانات إلى قرارات واضحة.'],
-  ['عبدالله القحطاني', 'Abdullah Alqahtani', 'مهندس برمجيات', 'Software Engineer', 'it', 'mid', 'c1', ['s6', 's17', 's4'], 'seeking', 'أبني أنظمة موثوقة تخدم ملايين المستخدمين.'],
-  ['نوف الشمري', 'Nouf Alshammari', 'أخصائية استقطاب', 'Talent Acquisition Specialist', 'hr', 'mid', 'c4', ['s14', 's3', 's10'], 'open', 'أربط المواهب بالفرص المناسبة لها.'],
-  ['ماجد العتيبي', 'Majed Alotaibi', 'مدير مشاريع', 'Project Manager', 'ops', 'manager', 'c0', ['s1', 's20', 's22'], '', 'أقود الفرق لتسليم المشاريع في وقتها.'],
-  ['لمى الزهراني', 'Lama Alzahrani', 'مصممة تجربة مستخدم', 'UX Designer', 'design', 'early', 'c1', ['s7', 's22', 's3'], 'seeking', 'أصمم تجارب رقمية واضحة وإنسانية.'],
-  ['فهد المطيري', 'Fahad Almutairi', 'محلل أمن سيبراني', 'Cybersecurity Analyst', 'cyber', 'senior', 'c6', ['s18', 's5', 's4'], 'busy', 'أحمي الأنظمة قبل أن تُستهدف.'],
-  ['سارة الغامدي', 'Sarah Alghamdi', 'طالبة هندسة صناعية', 'Industrial Engineering Student', 'eng', 'student', 'c10', ['s4', 's0', 's22'], 'open', 'أبحث عن طرق أذكى لتشغيل المصانع.'],
-  ['تركي الدوسري', 'Turki Aldossari', 'مسؤول تسويق رقمي', 'Digital Marketing Lead', 'mkt', 'mid', 'c4', ['s8', 's16', 's0'], '', 'أحوّل القصص إلى حملات تصل للناس.'],
-  ['هيفاء السبيعي', 'Haifa Alsubaie', 'محاسبة', 'Accountant', 'fin', 'grad', 'c13', ['s13', 's5', 's2'], 'seeking', 'أهتم بدقة الأرقام ووضوح التقارير.'],
-  ['خالد العنزي', 'Khalid Alanazi', 'مدرب تقني', 'Technical Trainer', 'edu', 'senior', 'c12', ['s15', 's21', 's3'], 'open', 'أبسّط التقنية لمن يتعلمها أول مرة.']
-].map((r, i) => ({ id: 'demo' + i, demo: true, nameAr: r[0], nameEn: r[1], titleAr: r[2], titleEn: r[3], field: r[4], stage: r[5], city: r[6], skills: r[7], readiness: r[8], value: r[9] }));
-const daySeed = () => { const d = new Date(); return d.getFullYear() * 1000 + d.getMonth() * 40 + d.getDate(); };
-const hash = s => { let h = 2166136261; for (const ch of s) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; };
-function searchDir(list, f) {
-  const terms = norm(f.q).split(' ').filter(Boolean);
-  return list.filter(p => (!f.field || p.field === f.field) && (!f.city || p.city === f.city) && (!f.stage || p.stage === f.stage) && (!f.ready || p.readiness === f.ready) && (!f.skill || p.skills.includes(f.skill)))
-    .map(p => {
-      const sk = p.skills.map(s => byId(SKILLS, s)).filter(Boolean), fi = byId(FIELDS, p.field);
-      const title = norm([p.titleAr, p.titleEn].join(' ')), hay = norm([p.nameAr, p.nameEn, p.value, fi?.ar, fi?.en, ...sk.flatMap(s => [s.ar, s.en])].join(' '));
-      let score = 0;
-      for (const tm of terms) { const ex = expand(tm); if (ex.some(x => title.includes(x))) score += 3; else if (ex.some(x => hay.includes(x))) score += 1; else return null; }
-      return { p, score, tie: hash(p.id + daySeed()) };
-    }).filter(Boolean).sort((a, b) => b.score - a.score || a.tie - b.tie).map(x => x.p);
+/* ---------- Public layer (Supabase RPCs; tables are never read directly) ---------- */
+const SB = { url: 'https://ycfkiapnyrgthltsewgi.supabase.co', key: 'sb_publishable_om9tKH207q-_wNfxmLtMyQ_vnv1xDpU' };
+async function api(fn, args = {}) {
+  const r = await fetch(`${SB.url}/rest/v1/rpc/${fn}`, { method: 'POST', headers: { apikey: SB.key, 'Content-Type': 'application/json' }, body: JSON.stringify(args) });
+  const txt = await r.text(); let j = null; try { j = txt ? JSON.parse(txt) : null; } catch (e) {}
+  if (!r.ok) throw new Error((j && j.message) || 'network');
+  return j;
 }
-function pageDirectory(el) {
-  const demo = CONFIG.features.directoryDemo && sessionDemo;
-  if (!CONFIG.features.directory && !demo) {
-    el.innerHTML = `<section class="band"><div class="wrap prose"><h1>${esc(t('dirTitle'))}</h1><p>${esc(t('dirSub'))}</p><p class="note">${esc(t('dirOff'))}</p><div class="acts"><a class="btn pri" href="#talent">${esc(t('tTalent'))}</a>${CONFIG.features.directoryDemo ? `<button class="btn" id="dm">${esc(t('dirDemoBtn'))}</button>` : ''}</div></div></section>`;
-    const dm = $('#dm', el); if (dm) dm.onclick = () => { sessionDemo = true; pageDirectory(el); };
+const trackEv = (n, tr) => { api('track_event', { p_name: n, p_track: tr || '' }).catch(() => {}); };
+api('get_settings').then(s => { CONFIG.features.directory = !!s.directory_enabled; CONFIG.features.supporters = !!s.supporters_enabled; }).catch(() => {});
+const PT = {
+  ar: { pubTalent: 'انضم إلى دليل الكفاءات السعودية', pubSupport: 'اظهر في قسم داعمي الكفاءات', pubDiscover: 'انشر رابطًا لبطاقتك', pubWhat: 'هذا بالضبط ما سيظهر للعامة:', pubNoPhoto: 'صورتك الشخصية لا تُنشر أبدًا.', showCity: 'أظهر مدينتي', showReady: 'أظهر حالة استعدادي للفرص',
+    consent: 'أوافق على نشر البيانات أعلاه للعامة في Beyond، وأعلم أنني أستطيع إخفاءها أو حذفها في أي وقت.', pubBtn: 'انشر بطاقتي', pubDone: 'بطاقتك منشورة', cardLink: 'رابط بطاقتك', manageCode: 'رمز إدارة بطاقتك (احفظه، فهو الطريقة الوحيدة لتعديلها أو حذفها من جهاز آخر)',
+    eConsent: 'الموافقة مطلوبة للنشر.', eLiReq: 'رابط LinkedIn مطلوب للانضمام إلى الدليل.', eRate: 'محاولات كثيرة. حاول بعد قليل.', eNet: 'تعذّر الاتصال. حاول مرة أخرى.', loading: 'جارٍ التحميل…', more: 'عرض المزيد',
+    emptyDir: 'لا توجد بطاقات منشورة بعد. كن من أوائل الكفاءات في الدليل.', emptySup: 'لا توجد رسائل دعم منشورة بعد. كن أول الداعمين.', off: 'هذا القسم متوقف مؤقتًا.', notCard: 'البطاقة غير موجودة أو أخفاها صاحبها.',
+    makeYours: 'أنشئ بطاقتك', reportIt: 'إبلاغ', copyLink: 'انسخ الرابط', myCards: 'بطاقاتي المنشورة', noMine: 'لا توجد بطاقات منشورة من هذا المتصفح.', addCode: 'أضف بطاقة برمز الإدارة', add: 'أضف',
+    hide: 'إخفاء', show: 'إظهار', del: 'حذف نهائي', delSure: 'اضغط مرة أخرى للتأكيد', updateBtn: 'حدّث ببيانات بطاقتي الحالية', done: 'تم', badCode: 'رمز غير صحيح.',
+    repSent: 'وصل بلاغك، وسنراجعه. شكرًا لك.', repFor: 'البلاغ عن البطاقة:', adminTitle: 'لوحة الإدارة', adminKey: 'مفتاح الإدارة', enter: 'دخول', forbidden: 'المفتاح غير صحيح.',
+    stats: 'الأرقام', reports: 'البلاغات المفتوحة', latest: 'أحدث البطاقات', settingsT: 'التحكم', dirOn: 'الدليل العام مفعّل', supOn: 'قسم الداعمين مفعّل', dismiss: 'تجاهل', hideCard: 'أخفِ البطاقة', restore: 'أعد نشرها', none: 'لا شيء' },
+  en: { pubTalent: 'Join the Saudi Talent Directory', pubSupport: 'Appear among Saudi Talent Supporters', pubDiscover: 'Publish a link to your card', pubWhat: 'Exactly this will be public:', pubNoPhoto: 'Your photo is never published.', showCity: 'Show my city', showReady: 'Show my openness to opportunities',
+    consent: 'I agree to publish the data above publicly on Beyond, and I know I can hide or delete it at any time.', pubBtn: 'Publish my card', pubDone: 'Your card is published', cardLink: 'Your card link', manageCode: 'Your card management code (keep it — it is the only way to edit or delete your card from another device)',
+    eConsent: 'Consent is required to publish.', eLiReq: 'A LinkedIn URL is required to join the directory.', eRate: 'Too many attempts. Try again shortly.', eNet: 'Connection failed. Please try again.', loading: 'Loading…', more: 'Show more',
+    emptyDir: 'No published cards yet. Be among the first talents in the directory.', emptySup: 'No published support messages yet. Be the first supporter.', off: 'This section is temporarily paused.', notCard: 'This card does not exist or its owner hid it.',
+    makeYours: 'Create your card', reportIt: 'Report', copyLink: 'Copy link', myCards: 'My published cards', noMine: 'No cards published from this browser.', addCode: 'Add a card with its management code', add: 'Add',
+    hide: 'Hide', show: 'Show', del: 'Delete permanently', delSure: 'Tap again to confirm', updateBtn: 'Update with my current card', done: 'Done', badCode: 'Invalid code.',
+    repSent: 'Your report was received and will be reviewed. Thank you.', repFor: 'Reporting card:', adminTitle: 'Admin', adminKey: 'Admin key', enter: 'Enter', forbidden: 'Wrong key.',
+    stats: 'Numbers', reports: 'Open reports', latest: 'Latest cards', settingsT: 'Controls', dirOn: 'Public directory on', supOn: 'Supporters section on', dismiss: 'Dismiss', hideCard: 'Hide card', restore: 'Restore', none: 'None' }
+};
+const p = k => PT[lang][k];
+const errMsg = e => /rate_limited/.test(e.message) ? p('eRate') : /consent/.test(e.message) ? p('eConsent') : p('eNet');
+const cardUrl = id => `${CONFIG.url}/#c-${id}`;
+const mine = { get: () => store.get('mine', []), set: v => store.set('mine', v) };
+const fromPub = x => Object.assign(blank(x.track), { name: x.name, nameEn: x.name_en || '', title: x.title || '', titleEn: x.title_en || '', field: x.field || '', fieldOther: x.field_other || '', stage: x.stage || '', city: x.city || '', skills: x.skills || [], customSkills: x.custom_skills || [], archetype: x.archetype || '', value: x.value || '', achievement: x.achievement || '', readiness: x.readiness || '', ways: x.ways || [], interests: x.interests || [], msgIdx: x.msg_idx ?? 0, msgOwn: x.msg_own || '', linkedin: x.linkedin || '' });
+function payload(consent, showCity, showReady) {
+  const sk = card.skills.map(i => byId(SKILLS, i)).filter(Boolean), fi = byId(FIELDS, card.field), ci = byId(CITIES, card.city);
+  const hay = [card.name, card.nameEn, card.title, card.titleEn, card.value, card.fieldOther, fi?.ar, fi?.en, ...sk.flatMap(s => [s.ar, s.en]), ...card.customSkills, showCity && ci ? ci.ar + ' ' + ci.en : '', ...card.ways.map(i => byId(WAYS, i)).flatMap(x => x ? [x.ar, x.en] : [])].join(' ');
+  return { track: card.track, consent, declared: card.declared, clang: view.clang, theme: view.theme, name: card.name, name_en: card.nameEn, title: card.title, title_en: card.titleEn, field: card.field === 'other' ? '' : card.field, field_other: card.fieldOther,
+    stage: card.stage, city: showCity ? card.city : '', skills: card.skills, custom_skills: card.customSkills, archetype: card.archetype, value: card.value, achievement: card.achievement, readiness: showReady ? card.readiness : '',
+    ways: card.ways, interests: card.interests, msg_idx: card.msgIdx, msg_own: card.msgOwn, linkedin: (card.linkedin || '').trim(), search_text: norm(hay).slice(0, 2000), title_norm: norm([card.title, card.titleEn].join(' ')).slice(0, 300) };
+}
+function renderPub(box) {
+  const pub = card.pubId && mine.get().find(m => m.id === card.pubId);
+  if (pub) {
+    box.innerHTML = `<b class="ph">✓ ${esc(p('pubDone'))}</b><label class="small">${esc(p('cardLink'))}</label><div class="cp"><input class="inp" readonly dir="ltr" value="${esc(cardUrl(pub.id))}"><button class="btn" data-c="0">${esc(p('copyLink'))}</button></div>
+      <label class="small">${esc(p('manageCode'))}</label><div class="cp"><input class="inp" readonly dir="ltr" value="${esc(pub.id + '.' + pub.token)}"><button class="btn" data-c="1">${esc(t('copyText'))}</button></div><a class="btn" href="#manage">${esc(t('manage'))}</a>`;
+    box.querySelectorAll('[data-c]').forEach(b => b.onclick = () => { const i = box.querySelectorAll('.cp input')[+b.dataset.c]; copy(i.value, i); });
     return;
   }
-  const f = { q: '', field: '', city: '', stage: '', ready: '', skill: '' };
-  el.innerHTML = `<section class="band"><div class="wrap"><h1 style="font-size:clamp(30px,4vw,46px)">${esc(t('dirTitle'))}</h1><p class="muted">${esc(t('dirSub'))}</p>${demo ? `<p class="demo">${esc(t('demoBanner'))}</p>` : ''}
-    <div class="dbar"><input class="inp q" id="dq" type="search" placeholder="${esc(t('q'))}" aria-label="${esc(t('q'))}">${fieldSelect('dfield', '', FIELDS, t('field') + ': ' + t('all'))}${fieldSelect('dcity', '', CITIES, t('city') + ': ' + t('all'))}${fieldSelect('dstage', '', STAGES, t('exp') + ': ' + t('all'))}${fieldSelect('dready', '', READY, t('ready') + ': ' + t('all'))}${fieldSelect('dskill', '', SKILLS, t('skills') + ': ' + t('all'))}</div>
-    <p class="small muted" id="dcount" aria-live="polite"></p><div class="grid" id="dg"></div><p class="small muted">${esc(t('sortNote'))}</p></div></section>`;
-  const draw = () => {
-    const res = searchDir(DEMO, f); $('#dcount', el).textContent = `${res.length} ${t('results')}`;
-    $('#dg', el).innerHTML = res.length ? res.map(p => { const sk = p.skills.map(s => lbl(byId(SKILLS, s))); const r = byId(READY, p.readiness); return `<article class="pc"><h3>${esc(lang === 'en' ? p.nameEn : p.nameAr)}</h3><span class="t">${esc(lang === 'en' ? p.titleEn : p.titleAr)}</span><span class="small muted">${esc([lbl(byId(FIELDS, p.field)), lbl(byId(STAGES, p.stage)), lbl(byId(CITIES, p.city))].filter(Boolean).join(' · '))}</span><p style="margin:4px 0">${esc(p.value)}</p><div class="tags">${sk.map(s => `<span>${esc(s)}</span>`).join('')}</div>${r ? `<span class="small">◆ ${esc(lbl(r))}</span>` : ''}<span class="li">${p.demo ? `<button class="btn" disabled>${esc(t('liDemo'))}</button>` : `<a class="btn pri" target="_blank" rel="noopener nofollow" href="${esc(p.linkedin)}">${esc(t('liOpen'))}</a>`}</span></article>`; }).join('') : `<div class="empty" style="grid-column:1/-1">${esc(t('noRes'))}</div>`;
+  const L = lang === 'en' ? 'en' : 'ar', fi = byId(FIELDS, card.field);
+  const rows = [card.name, card.title, card.track === 'talent' ? [fi ? lbl(fi) : card.fieldOther, lbl(byId(STAGES, card.stage))].filter(Boolean).join(' · ') : '',
+    card.track === 'talent' ? card.skills.map(i => lbl(byId(SKILLS, i))).concat(card.customSkills).join('، ') : '', card.track === 'talent' ? card.value : '', card.linkedin].filter(Boolean);
+  box.innerHTML = `<b class="ph">${esc(p(card.track === 'talent' ? 'pubTalent' : card.track === 'support' ? 'pubSupport' : 'pubDiscover'))}</b>
+    <p class="small muted" style="margin:0">${esc(p('pubWhat'))}</p><ul class="publ">${rows.map(r => `<li>${esc(r)}</li>`).join('')}</ul><p class="small muted" style="margin:0">${esc(p('pubNoPhoto'))}</p>
+    ${card.track === 'talent' && !card.linkedin ? `<input class="inp" id="pli" dir="ltr" type="url" placeholder="https://www.linkedin.com/in/..." aria-label="${esc(t('linkedin'))}">` : ''}
+    ${card.track === 'talent' && card.city ? `<label class="check"><input type="checkbox" id="pcity"><span>${esc(p('showCity'))}</span></label>` : ''}
+    ${card.track === 'talent' && card.readiness ? `<label class="check"><input type="checkbox" id="pready" checked><span>${esc(p('showReady'))}</span></label>` : ''}
+    <label class="check"><input type="checkbox" id="pcons"><span>${esc(p('consent'))}</span></label><p class="err" id="perr" role="alert"></p><button class="btn pri" id="pgo">${esc(p('pubBtn'))}</button>`;
+  $('#pgo', box).onclick = async () => {
+    const err = $('#perr', box), li = $('#pli', box);
+    if (li) card.linkedin = li.value.trim();
+    if (card.track === 'talent' && !validLi(card.linkedin)) { err.textContent = p('eLiReq'); return; }
+    if (card.linkedin && !validLi(card.linkedin)) { err.textContent = t('eLi'); return; }
+    if (!$('#pcons', box).checked) { err.textContent = p('eConsent'); return; }
+    const b = $('#pgo', box); b.disabled = true; err.textContent = '';
+    try {
+      const r = await api('publish_card', { p: payload(true, !!$('#pcity', box)?.checked, !!$('#pready', box)?.checked) });
+      mine.set(mine.get().concat([{ id: r.id, token: r.token, track: card.track, name: card.name }])); card.pubId = r.id; view.qrUrl = cardUrl(r.id); saveDraft();
+      renderPub(box); toast(p('pubDone'));
+    } catch (e) { err.textContent = errMsg(e); b.disabled = false; }
   };
-  $('#dq', el).addEventListener('input', e => { f.q = e.target.value.slice(0, 80); draw(); });
-  for (const [id, k] of [['dfield', 'field'], ['dcity', 'city'], ['dstage', 'stage'], ['dready', 'ready'], ['dskill', 'skill']]) $('#' + id, el).onchange = e => { f[k] = e.target.value; draw(); };
-  draw();
 }
-let sessionDemo = false;
+const pubGrid = list => list.map(x => {
+  const c = fromPub(x), L = lang === 'en' ? 'en' : 'ar', nm = L === 'en' && c.nameEn ? c.nameEn : c.name, tt = L === 'en' && c.titleEn ? c.titleEn : c.title;
+  if (x.track === 'support') { const msgs = T[x.clang === 'en' ? 'en' : 'ar'].supportMsgs, m = c.msgIdx === -1 ? c.msgOwn : msgs[c.msgIdx] || msgs[0];
+    return `<article class="pc"><p class="q">«${esc(m)}»</p><h3>${esc(nm)}</h3>${tt ? `<span class="t">${esc(tt)}</span>` : ''}<div class="tags">${c.ways.map(i => `<span>${esc(lbl(byId(WAYS, i)))}</span>`).join('')}</div></article>`; }
+  const sk = c.skills.map(i => lbl(byId(SKILLS, i))).concat(c.customSkills), r = byId(READY, c.readiness), ar = ARCH_ALL.find(a => a.id === c.archetype);
+  return `<article class="pc"><h3><a href="#c-${esc(x.id)}">${esc(nm)}</a></h3><span class="t">${esc(tt)}</span><span class="small muted">${esc([lbl(byId(FIELDS, c.field)) || c.fieldOther, lbl(byId(STAGES, c.stage)), lbl(byId(CITIES, c.city))].filter(Boolean).join(' · '))}</span>
+    ${ar ? `<b class="small" style="color:var(--accent)">${esc(lbl(ar))}</b>` : ''}<p style="margin:4px 0">${esc(c.value)}</p><div class="tags">${sk.map(s => `<span>${esc(s)}</span>`).join('')}</div>${r ? `<span class="small">● ${esc(lbl(r))}</span>` : ''}
+    <span class="li"><a class="btn li-s" target="_blank" rel="noopener nofollow" href="${esc(validLi(c.linkedin) ? c.linkedin : '#')}">${liIcon} ${esc(t('liOpen'))}</a></span></article>`;
+}).join('');
+
+/* ---------- Directory, supporters, card page ---------- */
+const norm = s => String(s || '').toLowerCase().replace(/[ً-ٰٟـ]/g, '').replace(/[أإآٱ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي').replace(/ؤ/g, 'و').replace(/ئ/g, 'ي').replace(/[^\p{L}\p{N}\s]/gu, ' ').split(/\s+/).filter(Boolean).map(w => w.length > 4 && w.startsWith('ال') ? w.slice(2) : w).join(' ');
+const SYN = [['hr', 'human resources', 'موارد بشريه', 'اتش ار', 'شؤون موظفين'], ['استقطاب', 'توظيف', 'recruiter', 'recruitment', 'talent acquisition'], ['developer', 'مطور', 'مبرمج', 'programmer', 'software', 'برمجيات', 'برمجه', 'programming'], ['data', 'بيانات', 'داتا', 'analytics', 'تحليل'], ['ai', 'ذكاء اصطناعي', 'machine learning', 'تعلم اله'], ['ux', 'تجربه مستخدم', 'user experience', 'واجهات'], ['project', 'مشروع', 'مشاريع', 'projects'], ['marketing', 'تسويق'], ['finance', 'ماليه', 'محاسبه', 'accounting', 'مالي'], ['cyber', 'سيبراني', 'security', 'cybersecurity'], ['engineer', 'مهندس', 'هندسه', 'engineering'], ['manager', 'مدير', 'اداره', 'management']].map(g => g.map(norm));
+const expand = term => { const out = new Set([term]); for (const g of SYN) if (g.some(x => x === term || (term.length > 2 && (x.includes(term) || term.includes(x))))) g.forEach(x => out.add(x)); return [...out].slice(0, 12); };
+async function listInto(el, track, f, grid, countEl, moreBtn, reset) {
+  if (reset) { f.offset = 0; grid.innerHTML = `<div class="empty" style="grid-column:1/-1">${esc(p('loading'))}</div>`; }
+  try {
+    const groups = norm(f.q).split(' ').filter(Boolean).slice(0, 6).map(expand);
+    const res = await api('search_cards', { p_track: track, p_groups: groups, p_field: f.field || null, p_city: f.city || null, p_stage: f.stage || null, p_ready: f.ready || null, p_skill: f.skill || null, p_offset: f.offset });
+    if (reset) grid.innerHTML = '';
+    grid.insertAdjacentHTML('beforeend', pubGrid(res));
+    if (reset && !res.length) grid.innerHTML = `<div class="empty" style="grid-column:1/-1">${esc(f.q || f.field || f.city || f.stage || f.ready || f.skill ? t('noRes') : p(track === 'talent' ? 'emptyDir' : 'emptySup'))}<br><br><a class="btn pri" href="#${track}">${esc(t(track === 'talent' ? 'tTalent' : 'tSupport'))}</a></div>`;
+    if (countEl) countEl.textContent = '';
+    moreBtn.hidden = res.length < 24; f.offset += res.length;
+  } catch (e) { grid.innerHTML = `<div class="empty" style="grid-column:1/-1">${esc(/disabled/.test(e.message) ? p('off') : errMsg(e))}</div>`; moreBtn.hidden = true; }
+}
+function pageDirectory(el) {
+  const f = { q: '', field: '', city: '', stage: '', ready: '', skill: '', offset: 0 };
+  el.innerHTML = `<section class="band"><div class="wrap"><h1 style="font-size:clamp(30px,4vw,46px)">${esc(t('dirTitle'))}</h1><p class="muted">${esc(t('dirSub'))}</p>
+    <div class="dbar"><input class="inp q" id="dq" type="search" placeholder="${esc(t('q'))}" aria-label="${esc(t('q'))}">${fieldSelect('dfield', '', FIELDS, t('field') + ': ' + t('all'))}${fieldSelect('dcity', '', CITIES, t('city') + ': ' + t('all'))}${fieldSelect('dstage', '', STAGES, t('exp') + ': ' + t('all'))}${fieldSelect('dready', '', READY, t('ready') + ': ' + t('all'))}${fieldSelect('dskill', '', SKILLS, t('skills') + ': ' + t('all'))}</div>
+    <div class="grid" id="dg"></div><p style="text-align:center"><button class="btn" id="dm" hidden>${esc(p('more'))}</button></p><p class="small muted">${esc(t('sortNote'))}</p></div></section>`;
+  const g = $('#dg', el), m = $('#dm', el), go = () => listInto(el, 'talent', f, g, null, m, true);
+  let tm; $('#dq', el).addEventListener('input', e => { f.q = e.target.value.slice(0, 80); clearTimeout(tm); tm = setTimeout(go, 350); });
+  for (const [id, k] of [['dfield', 'field'], ['dcity', 'city'], ['dstage', 'stage'], ['dready', 'ready'], ['dskill', 'skill']]) $('#' + id, el).onchange = e => { f[k] = e.target.value; go(); };
+  m.onclick = () => listInto(el, 'talent', f, g, null, m, false);
+  go();
+}
 function pageSupporters(el) {
-  el.innerHTML = `<section class="band"><div class="wrap prose"><h1>${esc(t('supTitle'))}</h1><p>${esc(t('supSub'))}</p>${CONFIG.features.supporters ? '' : `<p class="note">${esc(t('supOff'))}</p>`}<div class="acts"><a class="btn pri" href="#support">${esc(t('tSupport'))}</a></div></div></section>`;
+  const f = { q: '', offset: 0 };
+  el.innerHTML = `<section class="band"><div class="wrap"><h1 style="font-size:clamp(30px,4vw,46px)">${esc(t('supTitle'))}</h1><p class="muted">${esc(t('supSub'))}</p><div class="grid" id="sg"></div><p style="text-align:center"><button class="btn" id="sm" hidden>${esc(p('more'))}</button></p><p style="text-align:center"><a class="btn pri" href="#support">${esc(t('tSupport'))}</a></p></div></section>`;
+  const g = $('#sg', el), m = $('#sm', el); m.onclick = () => listInto(el, 'support', f, g, null, m, false);
+  listInto(el, 'support', f, g, null, m, true);
+}
+let reportTarget = null;
+async function pageCard(el, id) {
+  el.innerHTML = `<section class="band"><div class="wrap"><p class="empty">${esc(p('loading'))}</p></div></section>`;
+  let x = null; try { x = await api('get_card', { p_id: id }); } catch (e) {}
+  if (!el.isConnected) return;
+  if (!x) { el.innerHTML = `<section class="band"><div class="prose"><h1>${esc(p('notCard'))}</h1><a class="btn pri" href="#start">${esc(p('makeYours'))}</a></div></section>`; return; }
+  const c = fromPub(x), nm = lang === 'en' && c.nameEn ? c.nameEn : c.name;
+  el.innerHTML = `<section class="band"><div class="wrap result"><div class="r-card"><canvas id="pc" role="img" aria-label="${esc(nm)}"></canvas></div>
+    <aside class="share"><h1>${esc(nm)}</h1><p class="muted">${esc(lang === 'en' && c.titleEn ? c.titleEn : c.title)}</p>
+    ${validLi(c.linkedin) ? `<a class="btn li" target="_blank" rel="noopener nofollow" href="${esc(c.linkedin)}">${liIcon}${esc(t('liOpen'))}</a>` : ''}
+    <a class="btn pri finish" href="#start">${esc(p('makeYours'))}</a><div class="acts"><button class="btn" id="cl">${esc(p('copyLink'))}</button><a class="btn" href="#report" id="rp">${esc(p('reportIt'))}</a></div>
+    <p class="small muted">${esc(t('independent'))}</p></aside></div></section>`;
+  paint($('#pc', el), c, { theme: x.theme || 'najd', clang: x.clang || 'ar', qr: true, qrUrl: cardUrl(id) }, .5);
+  $('#cl', el).onclick = () => copy(cardUrl(id));
+  $('#rp', el).onclick = () => { reportTarget = { id, name: c.name }; };
+}
+function pageManage(el) {
+  const list = mine.get();
+  el.innerHTML = `<section class="band"><div class="prose"><h1>${esc(t('manTitle'))}</h1><h2>${esc(p('myCards'))}</h2><div id="ml">${list.length ? '' : `<p class="muted">${esc(p('noMine'))}</p>`}</div>
+    <h2>${esc(p('addCode'))}</h2><div class="cp"><input class="inp" id="mc" dir="ltr" placeholder="xxxxxxxx-....xxxx"><button class="btn" id="ma">${esc(p('add'))}</button></div>
+    <p class="note">${esc(t('offsite'))}</p><button class="btn" id="wp">${esc(t('wipe'))}</button></div></section>`;
+  const ml = $('#ml', el);
+  list.forEach((m, i) => {
+    const d = document.createElement('div'); d.className = 'mrow';
+    d.innerHTML = `<div><b>${esc(m.name)}</b> <span class="small muted">${esc(TRACK_LABEL[m.track][lang === 'en' ? 1 : 0])}</span><br><a class="small" href="#c-${esc(m.id)}" dir="ltr">${esc(cardUrl(m.id))}</a></div>
+      <div class="acts"><button class="btn" data-a="h">${esc(p('hide'))}</button><button class="btn" data-a="s">${esc(p('show'))}</button>${card.track === m.track ? `<button class="btn" data-a="u">${esc(p('updateBtn'))}</button>` : ''}<button class="btn" data-a="d">${esc(p('del'))}</button></div><p class="err small"></p>`;
+    d.onclick = async e => {
+      const b = e.target.closest('[data-a]'); if (!b) return; const out = $('.err', d), a = b.dataset.a;
+      if (a === 'd' && !b.dataset.sure) { b.dataset.sure = 1; b.textContent = p('delSure'); return; }
+      try {
+        if (a === 'h' || a === 's') await api('set_card_visibility', { p_id: m.id, p_token: m.token, p_visible: a === 's' });
+        if (a === 'u') await api('update_card', { p_id: m.id, p_token: m.token, p: payload(true, !!card.city, !!card.readiness) });
+        if (a === 'd') { await api('delete_card', { p_id: m.id, p_token: m.token }); mine.set(mine.get().filter(x => x.id !== m.id)); if (card.pubId === m.id) { card.pubId = ''; view.qrUrl = ''; saveDraft(); } return pageManage(el); }
+        out.style.color = 'var(--accent)'; out.textContent = p('done');
+      } catch (er) { out.style.color = ''; out.textContent = /not_found/.test(er.message) ? p('badCode') : errMsg(er); }
+    };
+    ml.append(d);
+  });
+  $('#ma', el).onclick = () => { const v = $('#mc', el).value.trim(), mm = v.match(/^([0-9a-f-]{36})\.([0-9a-f]{48})$/i); if (!mm) return toast(p('badCode')); mine.set(mine.get().filter(x => x.id !== mm[1]).concat([{ id: mm[1], token: mm[2], track: 'talent', name: mm[1].slice(0, 8) }])); pageManage(el); };
+  $('#wp', el).onclick = () => { store.wipe(); card = blank('talent'); view = { theme: 'najd', clang: lang, qr: false, hd: true }; stepIdx = 0; toast(t('wiped')); pageManage(el); };
+}
+function pageReport(el) {
+  const kinds = ['impersonation', 'offensive', 'misleading', 'deletion', 'other'];
+  el.innerHTML = `<section class="band"><div class="prose"><h1>${esc(t('repTitle'))}</h1><p>${esc(t('repSub'))}</p>${reportTarget ? `<p class="note">${esc(p('repFor'))} <b>${esc(reportTarget.name)}</b></p>` : ''}
+    <form id="rf"><div class="fld"><label for="rt">${esc(t('repType'))}</label><select class="inp" id="rt">${t('repTypes').map((x, i) => `<option value="${i}">${esc(x)}</option>`).join('')}</select></div>
+    ${reportTarget ? '' : txt('rl', t('repLink'), '', CONFIG.url + '/#c-…', 300)}${txt('rd', t('repDetails'), '', '', 1000, false, true)}<p class="err" id="rerr" role="alert"></p><button class="btn pri">${esc(t('repSend'))}</button></form>
+    <p class="note small">${esc(t('repNote'))} <b dir="ltr">${esc(CONFIG.email)}</b></p></div></section>`;
+  $('#rf', el).onsubmit = async e => {
+    e.preventDefault(); const kind = kinds[+$('#rt', el).value] || 'other', details = String($('#rd', el).value).slice(0, 1000);
+    const link = reportTarget ? '' : clean($('#rl', el).value, 300), m = link.match(/c-([0-9a-f-]{36})/i), id = reportTarget ? reportTarget.id : m && m[1];
+    if (id) { try { await api('report_card', { p_card: id, p_kind: kind, p_details: details }); reportTarget = null; el.innerHTML = `<section class="band"><div class="prose"><h1>${esc(p('repSent'))}</h1><a class="btn pri" href="#home">${esc(t('home'))}</a></div></section>`; return; } catch (er) { $('#rerr', el).textContent = errMsg(er); return; } }
+    location.href = `mailto:${CONFIG.email}?subject=${encodeURIComponent('Beyond report: ' + kind)}&body=${encodeURIComponent(link + '\n\n' + details)}`;
+  };
+}
+let adminKey = '';
+async function pageAdmin(el) {
+  if (!adminKey) {
+    el.innerHTML = `<section class="band"><div class="prose"><h1>${esc(p('adminTitle'))}</h1><form id="af" class="cp"><input class="inp" id="ak" type="password" autocomplete="current-password" aria-label="${esc(p('adminKey'))}" placeholder="${esc(p('adminKey'))}"><button class="btn pri">${esc(p('enter'))}</button></form><p class="err" id="aerr"></p></div></section>`;
+    $('#af', el).onsubmit = async e => { e.preventDefault(); adminKey = $('#ak', el).value; const r = await api('admin_overview', { p_key: adminKey }).catch(er => ({ error: er.message })); if (!r || r.error) { adminKey = ''; $('#aerr', el).textContent = r && r.error === 'forbidden' ? p('forbidden') : errMsg(new Error(r && r.error || '')); return; } drawAdmin(el, r); };
+    return;
+  }
+  const r = await api('admin_overview', { p_key: adminKey }).catch(() => null); if (r && !r.error) drawAdmin(el, r);
+}
+function drawAdmin(el, r) {
+  const kv = o => Object.entries(o || {}).map(([k, v]) => `<tr><td>${esc(k)}</td><td>${esc(v)}</td></tr>`).join('') || `<tr><td>${esc(p('none'))}</td></tr>`;
+  el.innerHTML = `<section class="band"><div class="wrap admin"><h1>${esc(p('adminTitle'))}</h1>
+    <h2>${esc(p('settingsT'))}</h2><label class="check"><input type="checkbox" data-s="directory_enabled" ${r.settings.directory_enabled ? 'checked' : ''}><span>${esc(p('dirOn'))}</span></label><label class="check"><input type="checkbox" data-s="supporters_enabled" ${r.settings.supporters_enabled ? 'checked' : ''}><span>${esc(p('supOn'))}</span></label>
+    <div class="row2"><div><h2>${esc(p('stats'))}</h2><table>${kv(r.cards)}${kv(r.events)}</table></div><div><h2>${esc(t('field'))}</h2><table>${kv(Object.fromEntries(Object.entries(r.fields).map(([k, v]) => [lbl(byId(FIELDS, k)) || k, v])))}</table></div></div>
+    <h2>${esc(p('reports'))}</h2>${r.reports.map(x => `<div class="mrow"><div><b>${esc(x.kind)}</b> · <a href="#c-${esc(x.card)}">${esc(x.name || x.card)}</a> (${esc(x.status_card || '-')})<br><span class="small">${esc(x.details || '')}</span></div><div class="acts"><button class="btn" data-card="${esc(x.card)}" data-st="removed">${esc(p('hideCard'))}</button><button class="btn" data-rep="${esc(x.id)}">${esc(p('dismiss'))}</button></div></div>`).join('') || `<p class="muted">${esc(p('none'))}</p>`}
+    <h2>${esc(p('latest'))}</h2>${r.latest.map(x => `<div class="mrow"><div><a href="#c-${esc(x.id)}">${esc(x.name)}</a> <span class="small muted">${esc(x.track)} · ${esc(x.title || '')} · ${esc(x.status)}</span></div><div class="acts">${x.status === 'published' ? `<button class="btn" data-card="${esc(x.id)}" data-st="removed">${esc(p('hideCard'))}</button>` : `<button class="btn" data-card="${esc(x.id)}" data-st="published">${esc(p('restore'))}</button>`}</div></div>`).join('')}</div></section>`;
+  el.onclick = async e => {
+    const b = e.target.closest('[data-card],[data-rep]'); if (!b) return; b.disabled = true;
+    if (b.dataset.card) await api('admin_set_card', { p_key: adminKey, p_id: b.dataset.card, p_status: b.dataset.st }).catch(() => {});
+    if (b.dataset.rep) await api('admin_set_report', { p_key: adminKey, p_id: b.dataset.rep, p_status: 'dismissed' }).catch(() => {});
+    pageAdmin(el);
+  };
+  el.querySelectorAll('[data-s]').forEach(i => i.onchange = () => api('admin_set_setting', { p_key: adminKey, p_name: i.dataset.s, p_value: i.checked }).then(() => toast(p('done'))).catch(() => {}));
 }
 
 /* ---------- Static pages ---------- */
@@ -731,8 +872,8 @@ const PAGES = {
     en: `<h1>The Story Behind Beyond</h1><p>Beyond grew out of Thamer Alshehri’s interest in human resources, talent acquisition and raising the visibility of Saudi talent. The idea is simple: many talented people have real abilities that aren’t as visible as they deserve, and many people looking for talent don’t know where to find it.</p><p>Beyond is a positive space where every Saudi can express their abilities with confidence, supporters can declare their support, and talent professionals can show their interest in discovering talent. Participants are the heroes of this initiative.</p><h2>What Beyond is not</h2><ul><li>Not a job board, not a LinkedIn replacement, not an applicant tracking system.</li><li>It does not collect CVs, post jobs, or score or rank people.</li><li>An independent, non-governmental initiative that claims no partnership with or endorsement by any official body.</li></ul><h2>Our message</h2><p>Saudi talent deserves to be discovered — without diminishing any other nationality or group.</p><h2>Founder</h2><p>Thamer Alshehri — the person behind the idea. <a href="${CONFIG.founderUrl}" target="_blank" rel="noopener">thameralshehri.sa</a></p>`
   },
   privacy: {
-    ar: `<h1>سياسة الخصوصية</h1><p class="muted small">آخر تحديث: ديسمبر 2026 · نسخة أولى قيد المراجعة النظامية</p><p class="note">صُممت Beyond وفق مبدأي الخصوصية بالتصميم والخصوصية الافتراضية. هذه السياسة لا تدّعي امتثالًا نظاميًا كاملًا، وهي قيد المراجعة وفق نظام حماية البيانات الشخصية السعودي ولائحته التنفيذية.</p><h2>ما الذي نجمعه</h2><p>في النسخة الحالية لا نجمع أي بيانات شخصية. تُنشأ البطاقة وتُرسم وتُنزّل بالكامل داخل متصفحك، ولا تُرسل بياناتك أو صورتك إلى أي خادم.</p><h2>ما الذي يُحفظ على جهازك</h2><ul><li>تفضيل اللغة، في التخزين المحلي للمتصفح.</li><li>مسودة بطاقتك، في تخزين الجلسة المؤقت، وتُمحى عند إغلاق التبويب.</li></ul><p>تستطيع حذفها في أي وقت من صفحة <a href="#manage">إدارة بطاقتي</a>.</p><h2>الصورة الشخصية</h2><p>تُقص الصورة وتُعاد معالجتها داخل جهازك، وتُزال منها البيانات الوصفية مثل الموقع الجغرافي، ولا تُرفع إلى أي خادم.</p><h2>ما لا نجمعه أبدًا</h2><p>الهوية الوطنية، رقم الجوال، تاريخ الميلاد، الراتب، العنوان، البيانات الصحية، كلمات مرور LinkedIn، والسير الذاتية الكاملة. ولا نجمع بيانات LinkedIn آليًا.</p><h2>الدليل العام (غير مفعّل)</h2><p>عند تفعيله مستقبلًا: الانضمام اختياري بموافقة مستقلة وواضحة، مع معاينة دقيقة لما سيظهر للعامة قبل النشر. نطلب البريد الإلكتروني فقط للتحقق وإدارة البطاقة، ولا يظهر للعامة أبدًا. ستُحدد مدة الاحتفاظ ومكان استضافة البيانات وأي نقل لها خارج المملكة في تحديث لهذه السياسة قبل التفعيل.</p><h2>الإقرار بالجنسية</h2><p>عبارة «كفاءة سعودية» تعتمد على إقرار المشارك، ولا تتحقق Beyond من الجنسية أو المؤهلات أو الخبرات.</p><h2>المحتوى المنشور خارج الموقع</h2><p>الصور التي تنزّلها وتنشرها في LinkedIn أو غيره تخضع لسياسات تلك المنصات، وحذفها من Beyond لا يحذفها من هناك.</p><h2>التواصل وطلبات البيانات</h2><p>${esc(CONFIG.email)}</p>`,
-    en: `<h1>Privacy Policy</h1><p class="muted small">Last updated: December 2026 · First version, pending legal review</p><p class="note">Beyond follows privacy by design and privacy by default. This policy does not claim full regulatory compliance; it is under review against the Saudi Personal Data Protection Law (PDPL) and its implementing regulations.</p><h2>What we collect</h2><p>In the current version we collect no personal data. Your card is created, drawn and downloaded entirely inside your browser; your data and photo are never sent to a server.</p><h2>What is stored on your device</h2><ul><li>Your language preference, in the browser’s local storage.</li><li>Your card draft, in temporary session storage, cleared when you close the tab.</li></ul><p>You can delete both anytime from <a href="#manage">Manage my card</a>.</p><h2>Your photo</h2><p>Your photo is cropped and re-encoded on your device, which strips metadata such as location, and is never uploaded.</p><h2>What we never collect</h2><p>National ID, phone number, date of birth, salary, address, health data, LinkedIn passwords or full CVs. We never scrape LinkedIn.</p><h2>Public directory (not active)</h2><p>When activated: joining is optional with separate, explicit consent and an exact preview of what will be public. Email is requested only for verification and card management and is never public. Retention periods, hosting location and any transfer outside the Kingdom will be set out in an update to this policy before launch.</p><h2>Nationality declaration</h2><p>“Saudi Talent” relies on the participant’s own declaration. Beyond does not verify nationality, qualifications or experience.</p><h2>Content shared elsewhere</h2><p>Images you download and post on LinkedIn or elsewhere are governed by those platforms. Deleting them from Beyond does not remove them there.</p><h2>Contact and data requests</h2><p>${esc(CONFIG.email)}</p>`
+    ar: `<h1>سياسة الخصوصية</h1><p class="muted small">آخر تحديث: ديسمبر 2026 · نسخة أولى قيد المراجعة النظامية</p><p class="note">صُممت Beyond وفق مبدأي الخصوصية بالتصميم والخصوصية الافتراضية. هذه السياسة لا تدّعي امتثالًا نظاميًا كاملًا، وهي قيد المراجعة وفق نظام حماية البيانات الشخصية السعودي ولائحته التنفيذية.</p><h2>ما الذي نجمعه</h2><p>إنشاء البطاقة وتنزيلها يتمان بالكامل داخل متصفحك، ولا يُرسل منهما شيء إلى أي خادم. لا نحفظ أي بيانات إلا إذا اخترت بنفسك نشر بطاقتك بموافقة صريحة، وعندها نحفظ فقط الحقول التي تُعرض لك قبل النشر (بدون صورتك، وبدون بريد أو جوال). كما نحسب أعدادًا يومية مجمّعة بلا أي بيانات شخصية، مثل عدد البطاقات المنشأة وعدد التنزيلات.</p><h2>ما الذي يُحفظ على جهازك</h2><ul><li>تفضيل اللغة، في التخزين المحلي للمتصفح.</li><li>مسودة بطاقتك، في تخزين الجلسة المؤقت، وتُمحى عند إغلاق التبويب.</li></ul><p>تستطيع حذفها في أي وقت من صفحة <a href="#manage">إدارة بطاقتي</a>.</p><h2>الصورة الشخصية</h2><p>تُقص الصورة وتُعاد معالجتها داخل جهازك، وتُزال منها البيانات الوصفية مثل الموقع الجغرافي، ولا تُرفع إلى أي خادم.</p><h2>ما لا نجمعه أبدًا</h2><p>الهوية الوطنية، رقم الجوال، تاريخ الميلاد، الراتب، العنوان، البيانات الصحية، كلمات مرور LinkedIn، والسير الذاتية الكاملة. ولا نجمع بيانات LinkedIn آليًا.</p><h2>النشر العام والدليل</h2><p>النشر اختياري وبموافقة مستقلة. عند النشر تحصل على رمز إدارة سري يتيح لك إخفاء بطاقتك أو حذفها نهائيًا في أي وقت من صفحة «إدارة بطاقتي»، والحذف فوري. تُستضاف البيانات المنشورة لدى Supabase في منطقة مومباي بالهند، وهذا يعني نقلها خارج المملكة. تُحفظ البلاغات لمراجعتها ثم تُحذف خلال 180 يومًا. هذه الترتيبات قيد المراجعة النظامية.</p><h2>الإقرار بالجنسية</h2><p>عبارة «كفاءة سعودية» تعتمد على إقرار المشارك، ولا تتحقق Beyond من الجنسية أو المؤهلات أو الخبرات.</p><h2>المحتوى المنشور خارج الموقع</h2><p>الصور التي تنزّلها وتنشرها في LinkedIn أو غيره تخضع لسياسات تلك المنصات، وحذفها من Beyond لا يحذفها من هناك.</p><h2>التواصل وطلبات البيانات</h2><p>${esc(CONFIG.email)}</p>`,
+    en: `<h1>Privacy Policy</h1><p class="muted small">Last updated: December 2026 · First version, pending legal review</p><p class="note">Beyond follows privacy by design and privacy by default. This policy does not claim full regulatory compliance; it is under review against the Saudi Personal Data Protection Law (PDPL) and its implementing regulations.</p><h2>What we collect</h2><p>Creating and downloading a card happen entirely in your browser; nothing is sent to a server. We store data only if you choose to publish your card with explicit consent — and then only the fields shown to you before publishing (never your photo, email or phone). We also keep anonymous aggregate daily counts, such as cards created and downloads.</p><h2>What is stored on your device</h2><ul><li>Your language preference, in the browser’s local storage.</li><li>Your card draft, in temporary session storage, cleared when you close the tab.</li></ul><p>You can delete both anytime from <a href="#manage">Manage my card</a>.</p><h2>Your photo</h2><p>Your photo is cropped and re-encoded on your device, which strips metadata such as location, and is never uploaded.</p><h2>What we never collect</h2><p>National ID, phone number, date of birth, salary, address, health data, LinkedIn passwords or full CVs. We never scrape LinkedIn.</p><h2>Public listing and directory</h2><p>Publishing is optional, with separate consent. When you publish you receive a secret management code that lets you hide or permanently delete your card at any time from “Manage my card”; deletion is immediate. Published data is hosted by Supabase in Mumbai, India — a transfer outside the Kingdom. Reports are kept for review and deleted within 180 days. These arrangements are under legal review.</p><h2>Nationality declaration</h2><p>“Saudi Talent” relies on the participant’s own declaration. Beyond does not verify nationality, qualifications or experience.</p><h2>Content shared elsewhere</h2><p>Images you download and post on LinkedIn or elsewhere are governed by those platforms. Deleting them from Beyond does not remove them there.</p><h2>Contact and data requests</h2><p>${esc(CONFIG.email)}</p>`
   },
   terms: {
     ar: `<h1>شروط الاستخدام</h1><p class="muted small">آخر تحديث: ديسمبر 2026</p><ul><li>Beyond خدمة مجانية ومستقلة وغير حكومية، ولا تمثل أي جهة رسمية.</li><li>أنت مسؤول عن صحة ما تكتبه في بطاقتك. لا تنتحل شخصية غيرك، ولا تختلق مؤهلات أو إنجازات أو أرقامًا.</li><li>بطاقة «كفاءة سعودية» مخصصة للمواطنين السعوديين وتعتمد على إقرارك.</li><li>لا تعني بطاقة الدعم أي التزام بالتوظيف أو تقديم خدمة، ولا تعني بطاقة الاكتشاف وجود شواغر فعلية أو صفة توظيف معتمدة.</li><li>الهوية المهنية في البطاقة تعبيرية فقط، وليست تقييمًا علميًا أو نفسيًا، ولا تُستخدم في قرارات التوظيف.</li><li>يُمنع استخدام الموقع لنشر محتوى مسيء أو تمييزي أو مضلل، أو للإساءة لأي جنسية أو فئة.</li><li>يُمنع جمع بيانات الموقع آليًا أو إساءة استخدام الدليل عند تفعيله.</li><li>نحتفظ بحق إخفاء أي محتوى مخالف عند تفعيل الخصائص العامة.</li><li>تُقدَّم الخدمة «كما هي» دون ضمانات بنتائج مهنية أو وظيفية.</li></ul><p>للتواصل: ${esc(CONFIG.email)}</p>`,
@@ -740,17 +881,8 @@ const PAGES = {
   }
 };
 function pageStatic(el, key) { el.innerHTML = `<section class="band"><article class="prose">${PAGES[key][lang]}</article></section>`; }
-function pageManage(el) {
-  el.innerHTML = `<section class="band"><div class="prose"><h1>${esc(t('manTitle'))}</h1><p>${esc(t('manBody'))}</p><p class="note">${esc(t('manFuture'))}</p><p>${esc(t('offsite'))}</p><button class="btn pri" id="wp">${esc(t('wipe'))}</button></div></section>`;
-  $('#wp', el).onclick = () => { store.wipe(); card = blank('talent'); view = { theme: 'najd', clang: lang, qr: false, hd: true }; stepIdx = 0; toast(t('wiped')); };
-}
-function pageReport(el) {
-  el.innerHTML = `<section class="band"><div class="prose"><h1>${esc(t('repTitle'))}</h1><p>${esc(t('repSub'))}</p><form id="rf"><div class="fld"><label for="rt">${esc(t('repType'))}</label><select class="inp" id="rt">${t('repTypes').map(x => `<option>${esc(x)}</option>`).join('')}</select></div>${txt('rl', t('repLink'), '', '', 300)}${txt('rd', t('repDetails'), '', '', 1000, false, true)}<button class="btn pri">${esc(t('repSend'))}</button></form><p class="note small">${esc(t('repMail'))} <b dir="ltr">${esc(CONFIG.email)}</b><br>${esc(t('repNote'))}</p></div></section>`;
-  $('#rf', el).onsubmit = e => { e.preventDefault(); const body = `${$('#rt').value}\n\n${clean($('#rl').value, 300)}\n\n${String($('#rd').value).slice(0, 1000)}`; location.href = `mailto:${CONFIG.email}?subject=${encodeURIComponent('Beyond report: ' + $('#rt').value)}&body=${encodeURIComponent(body)}`; };
-}
-
 /* ---------- Router ---------- */
-const ROUTES = { home: pageHome, start: pageStart, talent: el => pageWizard(el, 'talent'), support: el => pageWizard(el, 'support'), discover: el => pageWizard(el, 'discover'), result: pageResult, done: pageDone, directory: pageDirectory, supporters: pageSupporters, about: el => pageStatic(el, 'about'), privacy: el => pageStatic(el, 'privacy'), terms: el => pageStatic(el, 'terms'), manage: pageManage, report: pageReport };
+const ROUTES = { home: pageHome, start: pageStart, talent: el => pageWizard(el, 'talent'), support: el => pageWizard(el, 'support'), discover: el => pageWizard(el, 'discover'), result: pageResult, done: pageDone, directory: pageDirectory, supporters: pageSupporters, about: el => pageStatic(el, 'about'), privacy: el => pageStatic(el, 'privacy'), terms: el => pageStatic(el, 'terms'), manage: pageManage, report: pageReport, admin: pageAdmin };
 let lastRoute = '';
 function route() {
   document.querySelectorAll('.modal').forEach(m => m.remove());
@@ -764,7 +896,7 @@ function route() {
 }
 async function renderInto(r) {
   const old = $('#app'), el = old.cloneNode(false); old.replaceWith(el);
-  const fn = ROUTES[r]; if (!fn) { el.innerHTML = `<section class="band"><div class="prose"><h1>${esc(t('notFound'))}</h1><a class="btn pri" href="#home">${esc(t('home'))}</a></div></section>`; return; }
+  const fn = ROUTES[r] || (/^c-[0-9a-f-]{36}$/i.test(r) ? x => pageCard(x, r.slice(2)) : null); if (!fn) { el.innerHTML = `<section class="band"><div class="prose"><h1>${esc(t('notFound'))}</h1><a class="btn pri" href="#home">${esc(t('home'))}</a></div></section>`; return; }
   await fn(el);
 }
 addEventListener('hashchange', route);
