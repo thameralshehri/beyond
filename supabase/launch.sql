@@ -70,10 +70,11 @@ create or replace function public._client_key() returns text language sql stable
 $$;
 create or replace function public._rate(p_bucket text, p_max int, p_window interval) returns void language plpgsql security definer set search_path = public, extensions as $$
 declare k text := public._client_key(); c int;
+  lim int := case p_bucket when 'publish' then 40 when 'manage' then 200 when 'read' then 6000 when 'report' then 30 when 'event' then 3000 else p_max end;
 begin
   if random() < 0.02 then delete from public.rate_hits where at < now() - interval '1 day'; end if;
   select count(*) into c from public.rate_hits where bucket = p_bucket and key = k and at > now() - p_window;
-  if c >= p_max then raise exception 'rate_limited' using errcode = 'P0001'; end if;
+  if c >= lim then raise exception 'rate_limited' using errcode = 'P0001'; end if;
   insert into public.rate_hits (bucket, key) values (p_bucket, k);
 end $$;
 create or replace function public._clean(t text, n int) returns text language sql immutable as $$

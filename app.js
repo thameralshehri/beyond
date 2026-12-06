@@ -157,7 +157,7 @@ ar: {
   langs: [['ar', 'عربية', 'تصميم عربي كامل من اليمين إلى اليسار'], ['en', 'English', 'تصميم إنجليزي كامل، وتُترجم الخيارات الجاهزة تلقائيًا'], ['bi', 'ثنائية اللغة', 'العربية أولًا، مع اسمك ومسماك بالإنجليزية']],
   nameEn: 'الاسم بالإنجليزية', titleEnL: 'المسمى بالإنجليزية', nameEnPh: 'Noura Alabdullah', titleEnPh: 'Data Analyst',
   shareHead: 'انشر بطاقتك على LinkedIn', shareSub: 'ضغطة واحدة تجهّز كل شيء.', shareGo: 'انشر على LinkedIn',
-  flow: ['حفظ صورة البطاقة على جهازك', 'نسخ نص المنشور', 'فتح LinkedIn: الصق النص وأرفق الصورة'], flowDone: 'تم. في LinkedIn الصق النص (Ctrl+V أو ضغطة مطولة)، ثم أرفق الصورة من التنزيلات.',
+  flow: ['حفظ صورة البطاقة على جهازك', 'نسخ نص المنشور', 'فتح LinkedIn: الصق النص وأرفق الصورة وانشر', 'أضف رابط المبادرة في أول تعليق'], flowDone: 'في LinkedIn الصق النص (Ctrl+V أو ضغطة مطولة)، وأرفق الصورة من التنزيلات، وانشر. بعدها انسخ التعليق الأول من هنا وضعه تحت منشورك؛ هذا يحافظ على وصول منشورك.', firstBtn: 'انسخ التعليق الأول', firstText: 'اصنع بطاقتك المهنية في دقيقتين، مجانًا: https://beyond.thameralshehri.sa',
   editText: 'عدّل نص المنشور', styles: ['قصة', 'هوية', 'همة'], finishBtn: 'أتممت مشاركتي', saveOnly: 'حفظ الصورة فقط',
   doneHi: 'شكرًا', quoteBy: 'صاحب السمو الملكي الأمير محمد بن سلمان، ولي العهد', quoteSrc: 'مبادرة مستقبل الاستثمار، الرياض 2018',
   quote: 'لدى السعوديين همم مثل جبل طويق، لن تنكسر، إلا إذا انهد هذا الجبل وتساوى بالأرض',
@@ -234,7 +234,7 @@ en: {
   langs: [['ar', 'العربية', 'Fully Arabic, right-to-left design'], ['en', 'English', 'Fully English design; preset options translate automatically'], ['bi', 'Bilingual', 'Arabic first, with your name and title in English']],
   nameEn: 'Name in English', titleEnL: 'Title in English', nameEnPh: 'Noura Alabdullah', titleEnPh: 'Data Analyst',
   shareHead: 'Share your card on LinkedIn', shareSub: 'One tap gets everything ready.', shareGo: 'Share on LinkedIn',
-  flow: ['Save the card image to your device', 'Copy the post text', 'Open LinkedIn: paste the text and attach the image'], flowDone: 'Done. In LinkedIn, paste the text (Ctrl+V or long-press), then attach the image from your downloads.',
+  flow: ['Save the card image to your device', 'Copy the post text', 'Open LinkedIn: paste, attach the image, post', 'Add the initiative link as the first comment'], flowDone: 'In LinkedIn, paste the text (Ctrl+V or long-press), attach the image from your downloads and post. Then copy the first comment here and add it under your post — this protects your reach.', firstBtn: 'Copy first comment', firstText: 'Create your professional card in two minutes, free: https://beyond.thameralshehri.sa',
   editText: 'Edit post text', styles: ['Story', 'Identity', 'Resolve'], finishBtn: 'I’ve shared my card', saveOnly: 'Save image only',
   doneHi: 'Thank you', quoteBy: 'HRH Crown Prince Mohammed bin Salman', quoteSrc: 'Future Investment Initiative, Riyadh 2018',
   quote: 'Saudis have a determination like Mount Tuwaiq; it will not break unless this mountain is crushed and levelled to the ground',
@@ -560,34 +560,34 @@ function shareTexts() {
   const value = clean(card.value, 200), list = ids => ids.map(x => lbl(x, L)).filter(Boolean);
   const ways = list(card.ways.map(i => byId(WAYS, i))), ints = list(card.interests.map(i => byId(FIELDS, i)));
   const join = a => a.length < 2 ? a.join('') : en ? a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1] : a.slice(0, -1).join('، ') + ' و' + a[a.length - 1];
-  const tags = '#أنا_كفاءة_سعودية #IAmSaudiTalent', link = CONFIG.url;
+  const tags = '#أنا_كفاءة_سعودية #IAmSaudiTalent', firstC = en ? 'Link in the first comment.' : 'رابط المبادرة في أول تعليق.';
   const me = title ? (en ? `I’m ${name}, ${title}.` : `أنا ${name}، ${title}.`) : (en ? `I’m ${name}.` : `أنا ${name}.`);
   const own = card.msgIdx === -1 ? clean(card.msgOwn, 220) : (T[L][card.track === 'support' ? 'supportMsgs' : 'discoverMsgs'] || [])[card.msgIdx] || '';
   const P = {
     talent: en ? [
-      `I didn’t wait to be discovered. I decided to introduce myself.\n\n${me}\n${value}\n\nToday I joined Beyond, an initiative that puts Saudi talent in the spotlight. This is my professional card.\n\nIf you are Saudi talent, consider this my invitation: create your card in two minutes, share it, and let the market see what we bring.\n\n${link}\n\n${tags}`,
-      `My professional identity: ${archL}.\n\n${value}\n\n${me} I believe Saudi talent deserves to be discovered, so I made my card through Beyond.\n\nWhat’s yours? Create your card and share it. I’d love to see it.\n\n${link}\n\n${tags}`,
-      `“Saudis have a determination like Mount Tuwaiq.” This is mine.\n\n${me}\n${value}\n\nSaudi talent deserves to be discovered. Create your card, share it, and tag someone who should make theirs.\n\n${link}\n\n${tags}`]
+      `I didn’t wait to be discovered. I decided to introduce myself.\n\n${me}\n${value}\n\nToday I joined Beyond, an initiative that puts Saudi talent in the spotlight. This is my professional card.\n\nIf you are Saudi talent, consider this my invitation: create your card in two minutes, share it, and let the market see what we bring.\n\n${firstC}\n\n${tags}`,
+      `My professional identity: ${archL}.\n\n${value}\n\n${me} I believe Saudi talent deserves to be discovered, so I made my card through Beyond.\n\nWhat’s yours? Create your card and share it. I’d love to see it.\n\n${firstC}\n\n${tags}`,
+      `“Saudis have a determination like Mount Tuwaiq.” This is mine.\n\n${me}\n${value}\n\nSaudi talent deserves to be discovered. Create your card, share it, and tag someone who should make theirs.\n\n${firstC}\n\n${tags}`]
     : [
-      `لم أنتظر أن يكتشفني أحد… قررت أن أعرّف بنفسي.\n\n${me}\n${value}\n\nشاركت اليوم في مبادرة Beyond لإبراز الكفاءات السعودية، وهذه بطاقتي المهنية.\n\nإن كنت كفاءة سعودية، فهذه دعوتي لك: أنشئ بطاقتك في دقيقتين، وشاركها، ودع سوق العمل يرى ما نستطيع تقديمه.\n\n${link}\n\n${tags}`,
-      `هويتي المهنية: ${archL}.\n\n${value}\n\n${me} وأؤمن أن الكفاءة السعودية تستحق أن تُكتشف، فصنعت بطاقتي عبر Beyond.\n\nوأنت، ما هويتك المهنية؟ أنشئ بطاقتك وشاركها، ويسعدني أن أراها.\n\n${link}\n\n${tags}`,
-      `«لدى السعوديين همم مثل جبل طويق»… وهذه همتي.\n\n${me}\n${value}\n\nالكفاءة السعودية تستحق أن تُكتشف. أنشئ بطاقتك، وشاركها، وأشر إلى من يستحق أن تكون له بطاقة.\n\n${link}\n\n${tags}`],
+      `لم أنتظر أن يكتشفني أحد… قررت أن أعرّف بنفسي.\n\n${me}\n${value}\n\nشاركت اليوم في مبادرة Beyond لإبراز الكفاءات السعودية، وهذه بطاقتي المهنية.\n\nإن كنت كفاءة سعودية، فهذه دعوتي لك: أنشئ بطاقتك في دقيقتين، وشاركها، ودع سوق العمل يرى ما نستطيع تقديمه.\n\n${firstC}\n\n${tags}`,
+      `هويتي المهنية: ${archL}.\n\n${value}\n\n${me} وأؤمن أن الكفاءة السعودية تستحق أن تُكتشف، فصنعت بطاقتي عبر Beyond.\n\nوأنت، ما هويتك المهنية؟ أنشئ بطاقتك وشاركها، ويسعدني أن أراها.\n\n${firstC}\n\n${tags}`,
+      `«لدى السعوديين همم مثل جبل طويق»… وهذه همتي.\n\n${me}\n${value}\n\nالكفاءة السعودية تستحق أن تُكتشف. أنشئ بطاقتك، وشاركها، وأشر إلى من يستحق أن تكون له بطاقة.\n\n${firstC}\n\n${tags}`],
     support: en ? [
-      `Saudi talent lacks nothing — except to be seen.\n\nThat’s why today I declared my support through Beyond${ways.length ? `, and I’ll contribute by ${join(ways).toLowerCase()}` : ''}.\n\nIf you are Saudi talent, create your card, share it, and tag me. I’d be glad to see it.\n\n${link}\n\n${tags}`,
-      `${own}\n\nI support Saudi talent. Do you?\nCreate your support card or your talent card here:\n\n${link}\n\n${tags}`,
-      `Behind every achievement is a talent someone believed in.\n\nToday I’m saying it publicly: I support Saudi talent.\n\nLeaders, managers, business owners: make your support card and invite your teams to create theirs.\n\n${link}\n\n${tags}`]
+      `Saudi talent lacks nothing — except to be seen.\n\nThat’s why today I declared my support through Beyond${ways.length ? `, and I’ll contribute by ${join(ways).toLowerCase()}` : ''}.\n\nIf you are Saudi talent, create your card, share it, and tag me. I’d be glad to see it.\n\n${firstC}\n\n${tags}`,
+      `${own}\n\nI support Saudi talent. Do you?\nCreate your support card or your talent card.\n\n${firstC}\n\n${tags}`,
+      `Behind every achievement is a talent someone believed in.\n\nToday I’m saying it publicly: I support Saudi talent.\n\nLeaders, managers, business owners: make your support card and invite your teams to create theirs.\n\n${firstC}\n\n${tags}`]
     : [
-      `الكفاءات السعودية لا ينقصها شيء… إلا أن تُرى.\n\nلهذا أعلنتُ اليوم دعمي لها عبر مبادرة Beyond${ways.length ? `، وسأسهم في ذلك عبر ${join(ways)}` : ''}.\n\nإن كنت كفاءة سعودية، أنشئ بطاقتك وشاركها، وأشر إليّ فيها؛ يسعدني أن أطّلع عليها.\n\n${link}\n\n${tags}`,
-      `${own}\n\nأنا أدعم الكفاءات السعودية. وأنت؟\nأنشئ بطاقة دعمك أو بطاقة كفاءتك من هنا:\n\n${link}\n\n${tags}`,
-      `خلف كل إنجاز كفاءة آمن بها أحد.\n\nواليوم أقولها علنًا: أنا أدعم الكفاءات السعودية.\n\nأيها القادة والمديرون وأصحاب الأعمال: أنشئوا بطاقات دعمكم، وادعوا فرقكم لإنشاء بطاقاتهم.\n\n${link}\n\n${tags}`],
+      `الكفاءات السعودية لا ينقصها شيء… إلا أن تُرى.\n\nلهذا أعلنتُ اليوم دعمي لها عبر مبادرة Beyond${ways.length ? `، وسأسهم في ذلك عبر ${join(ways)}` : ''}.\n\nإن كنت كفاءة سعودية، أنشئ بطاقتك وشاركها، وأشر إليّ فيها؛ يسعدني أن أطّلع عليها.\n\n${firstC}\n\n${tags}`,
+      `${own}\n\nأنا أدعم الكفاءات السعودية. وأنت؟\nأنشئ بطاقة دعمك أو بطاقة كفاءتك.\n\n${firstC}\n\n${tags}`,
+      `خلف كل إنجاز كفاءة آمن بها أحد.\n\nواليوم أقولها علنًا: أنا أدعم الكفاءات السعودية.\n\nأيها القادة والمديرون وأصحاب الأعمال: أنشئوا بطاقات دعمكم، وادعوا فرقكم لإنشاء بطاقاتهم.\n\n${firstC}\n\n${tags}`],
     discover: en ? [
-      `I’m looking for Saudi talent${ints.length ? ` in ${join(ints)}` : ''}.\n\nIf that’s you, this is your moment to be seen: create your professional card on Beyond in two minutes, then share it in the comments here. I’ll look at every card.\n\n${link}\n\n${tags}`,
-      `${own}\n\nSaudi talent deserves to be discovered, and I’m looking.\nCreate your card and drop it in the comments:\n\n${link}\n\n${tags}`,
-      `Great teams start with discovering great people.\n\nI’m discovering Saudi talent${ints.length ? ` in ${join(ints)}` : ''}. Show me what you bring: create your card, share it, and tag me.\n\n${link}\n\n${tags}`]
+      `I’m looking for Saudi talent${ints.length ? ` in ${join(ints)}` : ''}.\n\nIf that’s you, this is your moment to be seen: create your professional card on Beyond in two minutes, then share it in the comments here. I’ll look at every card.\n\n${firstC}\n\n${tags}`,
+      `${own}\n\nSaudi talent deserves to be discovered, and I’m looking.\nCreate your card and drop it in the comments.\n\n${firstC}\n\n${tags}`,
+      `Great teams start with discovering great people.\n\nI’m discovering Saudi talent${ints.length ? ` in ${join(ints)}` : ''}. Show me what you bring: create your card, share it, and tag me.\n\n${firstC}\n\n${tags}`]
     : [
-      `أبحث عن الكفاءات السعودية${ints.length ? ` في ${join(ints)}` : ''}.\n\nإن كنت منهم، فهذه فرصتك لتُرى: أنشئ بطاقتك المهنية عبر Beyond في دقيقتين، ثم شاركها في التعليقات هنا. سأطّلع على كل بطاقة.\n\n${link}\n\n${tags}`,
-      `${own}\n\nالكفاءة السعودية تستحق أن تُكتشف، وأنا أبحث عنها.\nأنشئ بطاقتك وضعها في التعليقات:\n\n${link}\n\n${tags}`,
-      `الفرق العظيمة تبدأ باكتشاف أشخاص عظماء.\n\nأبحث عن الكفاءات السعودية${ints.length ? ` في ${join(ints)}` : ''}. أرني ما تستطيع تقديمه: أنشئ بطاقتك، وشاركها، وأشر إليّ.\n\n${link}\n\n${tags}`]
+      `أبحث عن الكفاءات السعودية${ints.length ? ` في ${join(ints)}` : ''}.\n\nإن كنت منهم، فهذه فرصتك لتُرى: أنشئ بطاقتك المهنية عبر Beyond في دقيقتين، ثم شاركها في التعليقات هنا. سأطّلع على كل بطاقة.\n\n${firstC}\n\n${tags}`,
+      `${own}\n\nالكفاءة السعودية تستحق أن تُكتشف، وأنا أبحث عنها.\nأنشئ بطاقتك وضعها في التعليقات.\n\n${firstC}\n\n${tags}`,
+      `الفرق العظيمة تبدأ باكتشاف أشخاص عظماء.\n\nأبحث عن الكفاءات السعودية${ints.length ? ` في ${join(ints)}` : ''}. أرني ما تستطيع تقديمه: أنشئ بطاقتك، وشاركها، وأشر إليّ.\n\n${firstC}\n\n${tags}`]
   };
   return P[card.track].map(x => x.replace(/\n{3,}/g, '\n\n').trim());
 }
@@ -621,7 +621,7 @@ function pageResult(el) {
       <div class="share-card"><div class="sh-h"><span class="li-b">${liIcon}</span><div><b>${esc(t('shareHead'))}</b><span>${esc(t('shareSub'))}</span></div></div>
       <ol class="flow">${t('flow').map((f, i) => `<li data-i="${i}">${esc(f)}</li>`).join('')}</ol>
       <a class="btn li" id="go" href="#" target="_blank" rel="noopener">${liIcon}${esc(t('shareGo'))}</a>
-      <p class="small muted" id="fd" hidden>${esc(t('flowDone'))}</p>
+      <div id="fd" hidden><p class="small muted" style="margin:0 0 10px">${esc(t('flowDone'))}</p><button class="btn pri" id="fc" style="width:100%">${esc(t('firstBtn'))}</button></div>
       <details><summary>${esc(t('editText'))}</summary><div class="seg" role="group" style="margin:10px 0">${t('styles').map((x, i) => `<button type="button" data-s="${i}" aria-pressed="${shareIdx % 3 === i}">${esc(x)}</button>`).join('')}</div>
       <textarea class="inp" id="st" aria-label="${esc(t('editText'))}"></textarea><button class="btn" id="cp" style="margin-top:8px">${esc(t('copyText'))}</button></details></div>
       <div class="pub-card" id="pub"></div>
@@ -639,6 +639,7 @@ function pageResult(el) {
   $('#hd', el).onchange = e => { view.hd = e.target.checked; saveDraft(); };
   $('#ed', el).onclick = () => { stepIdx = 1; };
   $('#cp', el).onclick = () => copy(st.value, st);
+  $('#fc', el).onclick = () => { copy(t('firstText')); el.querySelector('.flow li[data-i="3"]').classList.add('ok'); };
   $('#dl', el).onclick = async () => { trackEv('download', card.track); const b = await cardBlob(); if (b) saveBlob(b, true); };
   go.onclick = () => {
     // navigation to LinkedIn happens natively via the link (user gesture); we copy + save alongside it
