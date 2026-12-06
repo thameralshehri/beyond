@@ -433,40 +433,38 @@ async function processPhoto(file) {
 function chrome() {
   document.documentElement.lang = lang; document.documentElement.dir = t('dir');
   const r = location.hash.slice(1) || 'home';
-  const links = [['start', t('navStart')], ['directory', t('navDir'), 'opt'], ['supporters', t('navSup'), 'opt'], ['about', t('navAbout'), 'opt']];
+  const links = [['directory', t('navDir'), 'opt'], ['supporters', t('navSup'), 'opt'], ['about', t('navAbout'), 'opt'], ['start', t('navStart'), 'cta']];
   $('#nav').innerHTML = links.map(([h, s, c]) => `<a href="#${h}" class="${c || ''}" ${r === h ? 'aria-current="page"' : ''}>${esc(s)}</a>`).join('') + `<button class="lang" id="langBtn" lang="${lang === 'ar' ? 'en' : 'ar'}">${esc(t('other'))}</button>`;
   $('#langBtn').onclick = () => { lang = lang === 'ar' ? 'en' : 'ar'; store.set('lang', lang); route(); };
-  $('#foot').innerHTML = `<div class="wrap"><div><div class="brand" style="font-size:24px">Beyond</div><p class="small" style="max-width:34em;opacity:.8;margin:.4em 0">${esc(t('independent'))}</p><p class="small" style="opacity:.65;margin:0">${esc(t('byFounder'))} · <a href="${CONFIG.founderUrl}" rel="noopener" target="_blank">thameralshehri.sa</a></p></div>
+  const dark = r === 'done' || r === 'result' || r === 'talent' || r === 'support' || r === 'discover' || /^c-/.test(r);
+  const f = $('#foot'); f.className = 'foot' + (dark ? ' dark' : '');
+  f.innerHTML = `<div class="foot-in"><div><p class="fb">Beyond</p><p style="max-width:34em">${esc(t('independent'))}</p><p class="small" style="opacity:.7;margin-top:6px">${esc(t('byFounder'))}، <a href="${CONFIG.founderUrl}" rel="noopener" target="_blank">thameralshehri.sa</a></p></div>
   <nav aria-label="footer"><a href="#about">${esc(t('navAbout'))}</a><a href="#privacy">${esc(t('privacy'))}</a><a href="#terms">${esc(t('terms'))}</a><a href="#manage">${esc(t('manage'))}</a><a href="#report">${esc(t('report'))}</a></nav></div>`;
 }
-const markSvg = track => {
-  const s = { talent: '<path d="M27 4 50 27 27 50 4 27Z" fill="none" stroke="currentColor" stroke-width="3"/><path d="M27 17 37 27 27 37 17 27Z" fill="#c9a86a"/>',
-    support: '<path d="M6 44 27 18 48 44" fill="none" stroke="currentColor" stroke-width="3"/><path d="M14 30 27 12 40 30" fill="none" stroke="#c9a86a" stroke-width="3"/>',
-    discover: '<circle cx="27" cy="27" r="21" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="27" cy="27" r="8" fill="#c9a86a"/>' }[track];
-  return `<svg class="mark" viewBox="0 0 54 54" aria-hidden="true" style="color:var(--accent)">${s}</svg>`;
-};
-const doors = () => `<div class="doors">${['talent', 'support', 'discover'].map(k => { const n = k[0].toUpperCase() + k.slice(1); return `<a class="door" href="#${k}" data-new="${k}">${markSvg(k)}<h3>${esc(t('t' + n))}</h3><span class="en" lang="${lang === 'ar' ? 'en' : 'ar'}">${esc(T[lang === 'ar' ? 'en' : 'ar']['t' + n])}</span><p class="muted">${esc(t('t' + n + 'D'))}</p><span class="go">${esc(t('go'))} ${lang === 'ar' ? '←' : '→'}</span></a>`; }).join('')}</div>`;
-
-/* ---------- Pages ---------- */
+const STRATA_COLS = ['#C8A46A', '#A8874F', '#1B6A52', '#135441', '#0E4536'];
+const strataSvg = (cls, vb = 360) => `<svg class="strata" viewBox="0 0 1440 ${vb}" preserveAspectRatio="none" aria-hidden="true">${STRATA_COLS.map((c, i) => { const a = vb * .42 + i * vb * .11; return `<path class="layer" fill="${c}" d="M1440 ${vb} L1440 ${a + 40} Q 900 ${a - 10} 300 ${a - vb * .3} L 210 ${a + 18} L 0 ${a + 60} L0 ${vb}Z"/>`; }).join('')}</svg>`;
 const SAMPLES = [
-  { c: Object.assign(blank('talent'), { name: 'ريم الحربي', title: 'محللة بيانات', field: 'data', stage: 'early', city: 'c0', skills: ['s0', 's21', 's5'], archetype: 'analyst', value: 'أحوّل البيانات المعقدة إلى قرارات واضحة تساعد الفرق على التقدم بثقة.', declared: true }), v: { theme: 'najd', clang: 'ar' } },
-  { c: Object.assign(blank('support'), { name: 'Faisal Alqahtani', title: 'Chief Operating Officer', ways: ['mentor', 'grads', 'visible'], msgIdx: 0 }), v: { theme: 'ivory', clang: 'en' } },
+  { c: Object.assign(blank('talent'), { name: 'ريم الحربي', title: 'محللة بيانات', field: 'data', stage: 'early', city: 'c0', skills: ['s0', 's21', 's5'], archetype: 'analyst', value: 'أحوّل البيانات المعقدة إلى قرارات واضحة تساعد الفرق على التقدم بثقة.', readiness: 'open', declared: true }), v: { theme: 'najd', clang: 'ar' } },
+  { c: Object.assign(blank('support'), { name: 'فيصل القحطاني', title: 'الرئيس التنفيذي للعمليات', ways: ['mentor', 'grads', 'visible'], msgIdx: 0 }), v: { theme: 'ivory', clang: 'ar' } },
   { c: Object.assign(blank('discover'), { name: 'سلمان الدوسري', nameEn: 'Salman Aldossari', title: 'رئيس الاستقطاب', titleEn: 'Talent Acquisition Lead', interests: ['it', 'cyber', 'data'], msgIdx: 2 }), v: { theme: 'night', clang: 'bi' } }
 ];
+const sampleImgs = {};
+async function sampleImg(i) { const k = i + lang; if (sampleImgs[k]) return sampleImgs[k]; const s = SAMPLES[i], cv = document.createElement('canvas'); const v = Object.assign({ qr: false }, s.v); if (lang === 'en' && i !== 2) v.clang = 'en'; const c = Object.assign({}, s.c); if (lang === 'en') { c.name = ['Reem Alharbi', 'Faisal Alqahtani', c.name][i]; c.title = ['Data Analyst', 'Chief Operating Officer', c.title][i]; if (i === 0) c.value = 'I turn complex data into clear decisions that help teams move forward with confidence.'; } await paint(cv, c, v, .4); return (sampleImgs[k] = cv.toDataURL('image/jpeg', .9)); }
+const paths = () => `<div class="paths">${['talent', 'support', 'discover'].map((k, i) => { const n = k[0].toUpperCase() + k.slice(1); return `<a class="path" href="#${k}"><div><h3>${esc(t('t' + n))}</h3><span class="en" lang="${lang === 'ar' ? 'en' : 'ar'}">${esc(T[lang === 'ar' ? 'en' : 'ar']['t' + n])}</span><p>${esc(t('t' + n + 'D'))}</p><span class="go">${esc(t('go'))}</span></div><img data-s="${i}" alt="${esc(t('samples'))}"></a>`; }).join('')}</div>`;
+async function fillPaths(el) { for (const im of el.querySelectorAll('img[data-s]')) { const src = await sampleImg(+im.dataset.s); if (!el.isConnected) return; im.src = src; } }
 async function pageHome(el) {
-  el.innerHTML = `<section class="hero band on-g"><div class="wrap"><div>
-    <h1>${esc(t('heroTitle'))}</h1><p class="en-line" lang="${lang === 'ar' ? 'en' : 'ar'}">${esc(t('heroEn'))}</p><p class="lead">${esc(t('heroLead'))}</p>
-    <div class="acts"><a class="btn pri" href="#start">${esc(t('heroCta'))}</a><a class="btn" href="#how">${esc(t('heroCta2'))}</a></div></div>
-    <div><div class="fan" id="fan" aria-label="${esc(t('samples'))}"></div><p class="sample-note">${esc(t('samples'))}</p></div></div></section>
-  <section class="band"><div class="wrap"><div class="sec-h"><div><h2>${esc(t('doorsTitle'))}</h2><p class="muted" style="margin:0">${esc(t('doorsSub'))}</p></div></div>${doors()}</div></section>
-  <section class="band" id="how" style="padding-top:0"><div class="wrap"><h2 style="font-size:clamp(26px,3vw,38px)">${esc(t('howTitle'))}</h2><div class="how">${t('how').map(([a, b]) => `<div><b>${esc(a)}</b><span class="muted">${esc(b)}</span></div>`).join('')}</div></div></section>
-  <section class="band promise"><div class="wrap"><h2 style="font-size:clamp(24px,2.6vw,32px)">${esc(t('promiseTitle'))}</h2><ul>${t('promise').map(p => `<li>${esc(p)}</li>`).join('')}</ul></div></section>
-`;
-  const fan = $('#fan', el);
-  for (const s of SAMPLES) { const cv = document.createElement('canvas'); await paint(cv, s.c, Object.assign({ qr: false }, s.v), .4); if (!el.isConnected) return; const im = new Image(); im.alt = ''; im.src = cv.toDataURL('image/jpeg', .9); fan.prepend(im); }
+  el.innerHTML = `<section class="hero"><div class="hero-copy"><h1>${esc(t('heroTitle'))}</h1><p class="en-line" lang="${lang === 'ar' ? 'en' : 'ar'}">${esc(t('heroEn'))}</p><p class="lead">${esc(t('heroLead'))}</p>
+    <div class="acts"><a class="btn sand" href="#start">${esc(t('heroCta'))}</a><a class="btn ghost" href="#directory">${esc(t('dirTitle'))}</a></div></div>
+    <div class="ridge">${strataSvg()}<figure class="summit"><img id="hero-card" alt="${esc(t('samples'))}"><figcaption>${esc(t('samples'))}</figcaption></figure></div></section>
+  ${paths()}
+  <section class="band" id="how"><div class="wrap"><h2 class="sec-title">${esc(t('howTitle'))}</h2><div class="steps">${t('how').map(([a, b]) => `<div><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join('')}</div></div></section>
+  <section class="band pledge"><div class="wrap"><p>${esc(t('promise')[0])}</p><small>${esc(t('promise').slice(1).join(' '))} <a href="#privacy">${esc(t('privacy'))}</a></small></div></section>`;
+  const hc = $('#hero-card', el); hc.src = await sampleImg(0); if (!el.isConnected) return;
+  fillPaths(el);
 }
 function pageStart(el) {
-  el.innerHTML = `<section class="band"><div class="wrap"><h1 style="font-size:clamp(30px,4vw,48px)">${esc(t('chooseTitle'))}</h1><p class="muted">${esc(t('chooseSub'))}</p>${doors()}</div></section>`;
+  el.innerHTML = `<section class="band" style="padding-bottom:20px"><div class="wrap"><h1 class="sec-title">${esc(t('chooseTitle'))}</h1><p class="muted">${esc(t('chooseSub'))}</p></div></section>${paths()}`;
+  fillPaths(el);
 }
 
 /* ---------- Wizard ---------- */
@@ -489,7 +487,7 @@ const STEPS = {
       ok: () => card.skills.length + card.customSkills.length > 0 || 'eSkills' },
     { h: 's4', q: 's4q', body: () => `<ul class="muted small" style="margin:0 0 8px;padding-inline-start:20px">${t('helpers').map(h => `<li>${esc(h)}</li>`).join('')}</ul>${txt('value', t('value'), card.value, t('valuePh'), 200, false, true)}<button type="button" class="btn" id="sug">${esc(t('suggest'))}</button>${txt('achievement', t('ach'), card.achievement, t('achPh'), 120, true)}${txt('ambition', t('amb'), card.ambition, t('ambPh'), 100, true)}<p class="note small">${esc(t('noFab'))}</p>`,
       ok: () => clean(card.value, 200).length >= 15 || 'eValue' },
-    { h: 's5', q: 's5q', body: () => { const sug = card.problems.map(p => ARCH[p]?.id).filter(Boolean); if (!card.archetype) card.archetype = sug[0] || 'achiever'; return `<div class="arch">${ARCH_ALL.map(a => `<button type="button" data-g="arch" data-v="${a.id}" aria-pressed="${card.archetype === a.id}"><b>${esc(a.ar)}</b><small lang="en">${esc(a.en)}</small>${sug.includes(a.id) ? `<span class="small" style="color:var(--accent)">◆ ${esc(t('suggested'))}</span>` : ''}</button>`).join('')}</div><p class="muted small">${esc(t('archNote'))}</p><div class="row2"><div class="fld"><label for="readiness">${esc(t('ready'))} <span class="muted small">(${esc(t('optional'))})</span></label>${fieldSelect('readiness', card.readiness, READY, t('readyNone'))}</div><div class="fld"><label for="linkedin">${esc(t('linkedin'))} <span class="muted small">(${esc(t('optional'))})</span></label><input class="inp" id="linkedin" type="url" inputmode="url" dir="ltr" maxlength="120" value="${esc(card.linkedin)}" placeholder="https://www.linkedin.com/in/..."></div></div><p class="hint small muted" style="margin-top:-8px">${esc(t('linkedinHint'))}</p><label class="check"><input type="checkbox" id="declared" ${card.declared ? 'checked' : ''}><span>${esc(t('declare'))}</span></label>`; },
+    { h: 's5', q: 's5q', body: () => { const sug = card.problems.map(p => ARCH[p]?.id).filter(Boolean); if (!card.archetype) card.archetype = sug[0] || 'achiever'; return `<div class="arch">${ARCH_ALL.map(a => `<button type="button" data-g="arch" data-v="${a.id}" aria-pressed="${card.archetype === a.id}"><b>${esc(a.ar)}</b><small lang="en">${esc(a.en)}</small>${sug.includes(a.id) ? `<span class="sg">${esc(t('suggested'))}</span>` : ''}</button>`).join('')}</div><p class="muted small">${esc(t('archNote'))}</p><div class="row2"><div class="fld"><label for="readiness">${esc(t('ready'))} <span class="muted small">(${esc(t('optional'))})</span></label>${fieldSelect('readiness', card.readiness, READY, t('readyNone'))}</div><div class="fld"><label for="linkedin">${esc(t('linkedin'))} <span class="muted small">(${esc(t('optional'))})</span></label><input class="inp" id="linkedin" type="url" inputmode="url" dir="ltr" maxlength="120" value="${esc(card.linkedin)}" placeholder="https://www.linkedin.com/in/..."></div></div><p class="hint small muted" style="margin-top:-8px">${esc(t('linkedinHint'))}</p><label class="check"><input type="checkbox" id="declared" ${card.declared ? 'checked' : ''}><span>${esc(t('declare'))}</span></label>`; },
       ok: () => (card.linkedin && !validLi(card.linkedin)) ? 'eLi' : card.declared || 'eDeclare' }
   ],
   support: [
@@ -520,11 +518,11 @@ async function pageWizard(el, track) {
   const steps = STEPS[track];
   if (stepIdx >= steps.length) stepIdx = steps.length - 1;
   const s = steps[stepIdx];
-  el.innerHTML = `<section class="band"><div class="wrap studio"><div class="step"><div class="prog" aria-label="${esc(t('step'))} ${stepIdx + 1} ${esc(t('of'))} ${steps.length}">${steps.map((_, i) => `<i class="${i <= stepIdx ? 'on' : ''}"></i>`).join('')}</div>
-    <p class="muted small" style="margin:0 0 6px">${esc(TRACK_LABEL[track][lang === 'en' ? 1 : 0])} · ${esc(t('step'))} ${stepIdx + 1} ${esc(t('of'))} ${steps.length}</p>
+  el.innerHTML = `<section class="studio-wrap"><div class="studio-form step"><div class="prog" aria-label="${esc(t('step'))} ${stepIdx + 1} ${esc(t('of'))} ${steps.length}">${steps.map((_, i) => `<i class="${i <= stepIdx ? 'on' : ''}"></i>`).join('')}</div>
+    <p class="step-of">${esc(TRACK_LABEL[track][lang === 'en' ? 1 : 0])}، ${esc(t('step'))} ${stepIdx + 1} ${esc(t('of'))} ${steps.length}</p>
     <h2 id="sh" tabindex="-1">${esc(t(s.h))}</h2><p class="q">${esc(t(s.q))}</p><form id="wf" novalidate>${s.body()}<p class="err" id="err" role="alert"></p>
     <div class="nav-step">${stepIdx > 0 ? `<button type="button" class="btn" id="bk">${esc(t('back'))}</button>` : `<a class="btn" href="#start">${esc(t('back'))}</a>`}<button class="btn pri" type="submit">${esc(stepIdx === steps.length - 1 ? t('finish') : t('next'))}</button></div></form></div>
-    <aside class="stage" aria-label="${esc(t('livePreview'))}"><canvas id="cv" width="719" height="454" role="img" aria-label="${esc(t('livePreview'))}"></canvas><div class="meta"><span>${esc(t('livePreview'))}</span><span>${esc(t('localOnly'))}</span></div></aside></div></section>`;
+    <aside class="stage" aria-label="${esc(t('livePreview'))}">${strataSvg('', 200)}<canvas id="cv" width="719" height="454" role="img" aria-label="${esc(t('livePreview'))}"></canvas><div class="meta"><span>${esc(t('livePreview'))}</span><span>${esc(t('localOnly'))}</span></div></aside></section>`;
   const cv = $('#cv', el); let pt; const refresh = () => { clearTimeout(pt); pt = setTimeout(() => { paint(cv, card, view, .42); saveDraft(); }, 60); };
   refresh();
   const bindTxt = (id, key, max) => { const i = $('#' + id, el); if (i) i.addEventListener('input', () => { card[key] = i.value.slice(0, max); refresh(); }); };
@@ -613,13 +611,13 @@ function pageResult(el) {
   const seg = (k, opts) => `<div class="seg" role="group">${opts.map(([v, l, sw]) => `<button type="button" data-k="${k}" data-v="${v}" aria-pressed="${String(view[k]) === String(v)}">${sw ? `<span class="sw" style="background:${sw}"></span>` : ''}${esc(l)}</button>`).join('')}</div>`;
   const nxt = { talent: [['support', 'tSupport', 'afterTalent'], ['discover', 'tDiscover', 'tDiscoverD']], support: [['talent', 'tTalent', 'afterSupport'], ['directory', 'dirTitle', 'afterDiscover']], discover: [['directory', 'dirTitle', 'afterDiscover'], ['support', 'tSupport', 'tSupportD']] }[card.track];
   const liUrl = () => 'https://www.linkedin.com/feed/?shareActive=true&text=' + encodeURIComponent($('#st', el).value);
-  el.innerHTML = `<section class="band"><div class="wrap result">
-    <div class="r-card"><canvas id="cv" role="img" aria-label="${esc(t('resTitle'))}"></canvas>
+  el.innerHTML = `<section class="result-wrap">
+    <div class="stage">${strataSvg('', 200)}<canvas id="cv" role="img" aria-label="${esc(t('resTitle'))}"></canvas>
       <div class="opts"><div><b>${esc(t('design'))}</b>${seg('theme', Object.entries(t('themes')).map(([k, l]) => [k, l, THEMES[k].panel === '#0b3b2e' ? '#f6f1e7' : THEMES[k].bg]))}</div>
       <div><b>${esc(t('cardLang'))}</b>${seg('clang', [['ar', t('lAr')], ['en', t('lEn')], ['bi', t('lBi')]])}</div>
       <div class="row2"><label class="check"><input type="checkbox" id="qr" ${view.qr ? 'checked' : ''}><span>${esc(t('qr'))}</span></label><label class="check"><input type="checkbox" id="hd" ${view.hd ? 'checked' : ''}><span>${esc(t('hd'))}</span></label></div>
       <div class="acts"><a class="btn" href="#${card.track}" id="ed">${esc(t('edit'))}</a><button class="btn" id="dl">${esc(t('saveOnly'))}</button></div></div></div>
-    <aside class="share"><h1>${esc(t('resTitle'))}</h1>
+    <aside class="result-side"><h1>${esc(t('resTitle'))}</h1>
       <div class="share-card"><div class="sh-h"><span class="li-b">${liIcon}</span><div><b>${esc(t('shareHead'))}</b><span>${esc(t('shareSub'))}</span></div></div>
       <ol class="flow">${t('flow').map((f, i) => `<li data-i="${i}">${esc(f)}</li>`).join('')}</ol>
       <a class="btn li" id="go" href="#" target="_blank" rel="noopener">${liIcon}${esc(t('shareGo'))}</a>
@@ -629,7 +627,7 @@ function pageResult(el) {
       <div class="pub-card" id="pub"></div>
       <a class="btn pri finish" href="#done">${esc(t('finishBtn'))}</a>
             <div class="next">${nxt.map(([h, a, b]) => `<a href="#${h}"><b>${esc(t(a))}</b><span class="muted small">${esc(t(b))}</span></a>`).join('')}</div>
-    </aside></div></section>`;
+    </aside></section>`;
   const cv = $('#cv', el), st = $('#st', el), go = $('#go', el);
   const setText = () => { st.value = shareTexts()[shareIdx % 3]; go.href = liUrl(); };
   const redraw = () => { paint(cv, card, view, .5); saveDraft(); };
@@ -738,8 +736,8 @@ const pubGrid = list => list.map(x => {
   if (x.track === 'support') { const msgs = T[x.clang === 'en' ? 'en' : 'ar'].supportMsgs, m = c.msgIdx === -1 ? c.msgOwn : msgs[c.msgIdx] || msgs[0];
     return `<article class="pc"><p class="q">«${esc(m)}»</p><h3>${esc(nm)}</h3>${tt ? `<span class="t">${esc(tt)}</span>` : ''}<div class="tags">${c.ways.map(i => `<span>${esc(lbl(byId(WAYS, i)))}</span>`).join('')}</div></article>`; }
   const sk = c.skills.map(i => lbl(byId(SKILLS, i))).concat(c.customSkills), r = byId(READY, c.readiness), ar = ARCH_ALL.find(a => a.id === c.archetype);
-  return `<article class="pc"><h3><a href="#c-${esc(x.id)}">${esc(nm)}</a></h3><span class="t">${esc(tt)}</span><span class="small muted">${esc([lbl(byId(FIELDS, c.field)) || c.fieldOther, lbl(byId(STAGES, c.stage)), lbl(byId(CITIES, c.city))].filter(Boolean).join(' · '))}</span>
-    ${ar ? `<b class="small" style="color:var(--accent)">${esc(lbl(ar))}</b>` : ''}<p style="margin:4px 0">${esc(c.value)}</p><div class="tags">${sk.map(s => `<span>${esc(s)}</span>`).join('')}</div>${r ? `<span class="small">● ${esc(lbl(r))}</span>` : ''}
+  return `<article class="pc"><h3><a href="#c-${esc(x.id)}">${esc(nm)}</a></h3><span class="t">${esc(tt)}</span><span class="small muted">${esc([lbl(byId(FIELDS, c.field)) || c.fieldOther, lbl(byId(STAGES, c.stage)), lbl(byId(CITIES, c.city))].filter(Boolean).join(lang === 'en' ? ', ' : '، '))}</span>
+    ${ar ? `<b class="small" style="color:var(--sand);font-family:Display">${esc(lbl(ar))}</b>` : ''}<p style="margin:4px 0">${esc(c.value)}</p><div class="tags">${sk.map(s => `<span>${esc(s)}</span>`).join('')}</div>${r ? `<span class="small" style="color:var(--accent)">${esc(lbl(r))}</span>` : ''}
     <span class="li"><a class="btn li-s" target="_blank" rel="noopener nofollow" href="${esc(validLi(c.linkedin) ? c.linkedin : '#')}">${liIcon} ${esc(t('liOpen'))}</a></span></article>`;
 }).join('');
 
@@ -761,7 +759,7 @@ async function listInto(el, track, f, grid, countEl, moreBtn, reset) {
 }
 function pageDirectory(el) {
   const f = { q: '', field: '', city: '', stage: '', ready: '', skill: '', offset: 0 };
-  el.innerHTML = `<section class="band"><div class="wrap"><h1 style="font-size:clamp(30px,4vw,46px)">${esc(t('dirTitle'))}</h1><p class="muted">${esc(t('dirSub'))}</p>
+  el.innerHTML = `<section class="dir-head"><div class="wrap"><h1>${esc(t('dirTitle'))}</h1><p>${esc(t('dirSub'))}</p></div></section><section class="dir-body"><div class="wrap">
     <div class="dbar"><input class="inp q" id="dq" type="search" placeholder="${esc(t('q'))}" aria-label="${esc(t('q'))}">${fieldSelect('dfield', '', FIELDS, t('field') + ': ' + t('all'))}${fieldSelect('dcity', '', CITIES, t('city') + ': ' + t('all'))}${fieldSelect('dstage', '', STAGES, t('exp') + ': ' + t('all'))}${fieldSelect('dready', '', READY, t('ready') + ': ' + t('all'))}${fieldSelect('dskill', '', SKILLS, t('skills') + ': ' + t('all'))}</div>
     <div class="grid" id="dg"></div><p style="text-align:center"><button class="btn" id="dm" hidden>${esc(p('more'))}</button></p><p class="small muted">${esc(t('sortNote'))}</p></div></section>`;
   const g = $('#dg', el), m = $('#dm', el), go = () => listInto(el, 'talent', f, g, null, m, true);
@@ -772,7 +770,7 @@ function pageDirectory(el) {
 }
 function pageSupporters(el) {
   const f = { q: '', offset: 0 };
-  el.innerHTML = `<section class="band"><div class="wrap"><h1 style="font-size:clamp(30px,4vw,46px)">${esc(t('supTitle'))}</h1><p class="muted">${esc(t('supSub'))}</p><div class="grid" id="sg"></div><p style="text-align:center"><button class="btn" id="sm" hidden>${esc(p('more'))}</button></p><p style="text-align:center"><a class="btn pri" href="#support">${esc(t('tSupport'))}</a></p></div></section>`;
+  el.innerHTML = `<section class="dir-head"><div class="wrap"><h1>${esc(t('supTitle'))}</h1><p>${esc(t('supSub'))}</p></div></section><section class="dir-body"><div class="wrap"><div class="grid" id="sg"></div><p style="text-align:center"><button class="btn" id="sm" hidden>${esc(p('more'))}</button></p><p style="text-align:center"><a class="btn pri" href="#support">${esc(t('tSupport'))}</a></p></div></section>`;
   const g = $('#sg', el), m = $('#sm', el); m.onclick = () => listInto(el, 'support', f, g, null, m, false);
   listInto(el, 'support', f, g, null, m, true);
 }
@@ -783,11 +781,11 @@ async function pageCard(el, id) {
   if (!el.isConnected) return;
   if (!x) { el.innerHTML = `<section class="band"><div class="prose"><h1>${esc(p('notCard'))}</h1><a class="btn pri" href="#start">${esc(p('makeYours'))}</a></div></section>`; return; }
   const c = fromPub(x), nm = lang === 'en' && c.nameEn ? c.nameEn : c.name;
-  el.innerHTML = `<section class="band"><div class="wrap result"><div class="r-card"><canvas id="pc" role="img" aria-label="${esc(nm)}"></canvas></div>
-    <aside class="share"><h1>${esc(nm)}</h1><p class="muted">${esc(lang === 'en' && c.titleEn ? c.titleEn : c.title)}</p>
+  el.innerHTML = `<section class="result-wrap"><div class="stage">${strataSvg('', 200)}<canvas id="pc" role="img" aria-label="${esc(nm)}"></canvas></div>
+    <aside class="result-side"><h1>${esc(nm)}</h1><p class="muted">${esc(lang === 'en' && c.titleEn ? c.titleEn : c.title)}</p>
     ${validLi(c.linkedin) ? `<a class="btn li" target="_blank" rel="noopener nofollow" href="${esc(c.linkedin)}">${liIcon}${esc(t('liOpen'))}</a>` : ''}
     <a class="btn pri finish" href="#start">${esc(p('makeYours'))}</a><div class="acts"><button class="btn" id="cl">${esc(p('copyLink'))}</button><a class="btn" href="#report" id="rp">${esc(p('reportIt'))}</a></div>
-    <p class="small muted">${esc(t('independent'))}</p></aside></div></section>`;
+    <p class="small muted">${esc(t('independent'))}</p></aside></section>`;
   paint($('#pc', el), c, { theme: x.theme || 'najd', clang: x.clang || 'ar', qr: true, qrUrl: cardUrl(id) }, .5);
   $('#cl', el).onclick = () => copy(cardUrl(id));
   $('#rp', el).onclick = () => { reportTarget = { id, name: c.name }; };
