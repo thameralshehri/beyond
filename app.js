@@ -161,7 +161,7 @@ ar: {
   langs: [['ar', 'عربية', 'تصميم عربي كامل من اليمين إلى اليسار'], ['en', 'English', 'تصميم إنجليزي كامل، وتُترجم الخيارات الجاهزة تلقائيًا'], ['bi', 'ثنائية اللغة', 'العربية أولًا، مع اسمك ومسماك بالإنجليزية']],
   nameEn: 'الاسم بالإنجليزية', titleEnL: 'المسمى بالإنجليزية', nameEnPh: 'Noura Alabdullah', titleEnPh: 'Data Analyst',
   shareHead: 'انشر بطاقتك على LinkedIn', shareSub: 'ضغطة واحدة تجهّز كل شيء.', shareGo: 'انشر على LinkedIn',
-  flow: ['احفظ البطاقة في الصور (اختر «حفظ الصورة»)', 'اضغط «انشر على LinkedIn» واختر LinkedIn: يفتح المنشور والنص مكتوب', 'أضف صورة البطاقة من الصور، ثم انشر'], flowDone: 'تم. في LinkedIn أضف صورة البطاقة من ألبوم الصور واضغط «نشر». وإذا ما ظهر النص، الصقه فهو منسوخ.', saveStep: '١ احفظ البطاقة في الصور', flowDoneDesk: 'فتحنا LinkedIn ونزّلنا صورة بطاقتك. أرفق الصورة من التنزيلات، والنص جاهز في المنشور (وإن لم يظهر فهو منسوخ، الصقه بـ Ctrl+V).', firstBtn: 'انسخ التعليق الأول', firstText: 'اصنع بطاقتك المهنية في دقيقتين، مجانًا: https://beyond.thameralshehri.sa',
+  flow: ['اضغط «انشر على LinkedIn» واختر LinkedIn', 'يفتح منشور جديد وبطاقتك مرفقة فيه', 'اضغط مطولًا واختر «لصق» ثم «نشر»'], flowDone: 'النص مع الرابط منسوخ: في LinkedIn اضغط مطولًا في خانة الكتابة، اختر «لصق»، ثم «نشر».', saveStep: '١ احفظ البطاقة في الصور', pasteToast: 'النص منسوخ، الصقه في LinkedIn', flowDoneDesk: 'فتحنا LinkedIn ونزّلنا صورة بطاقتك. أرفق الصورة من التنزيلات، والنص جاهز في المنشور (وإن لم يظهر فهو منسوخ، الصقه بـ Ctrl+V).', firstBtn: 'انسخ التعليق الأول', firstText: 'اصنع بطاقتك المهنية في دقيقتين، مجانًا: https://beyond.thameralshehri.sa',
   editText: 'عدّل نص المنشور', styles: ['قصة', 'هوية', 'همة'], finishBtn: 'أتممت مشاركتي', saveOnly: 'حفظ الصورة فقط', phoneBtn: 'احفظ بطاقة الجوال مع QR', phoneScanMe: 'امسح الرمز لتتعرّف عليّ', phoneScanJoin: 'امسح الرمز واصنع بطاقتك', phoneHint: 'في الآيفون: اضغط مطولًا على الصورة ثم «إضافة إلى الصور». في أندرويد: تحفظ تلقائيًا في التنزيلات. أظهرها في أي لقاء ليمسح الرمز من أمامك.',
   doneHi: 'شكرًا', quoteBy: 'صاحب السمو الملكي الأمير محمد بن سلمان، ولي العهد', quoteSrc: 'مبادرة مستقبل الاستثمار، الرياض 2018',
   quote: 'لدى السعوديين همم مثل جبل طويق، لن تنكسر، إلا إذا انهد هذا الجبل وتساوى بالأرض',
@@ -238,7 +238,7 @@ en: {
   langs: [['ar', 'العربية', 'Fully Arabic, right-to-left design'], ['en', 'English', 'Fully English design; preset options translate automatically'], ['bi', 'Bilingual', 'Arabic first, with your name and title in English']],
   nameEn: 'Name in English', titleEnL: 'Title in English', nameEnPh: 'Noura Alabdullah', titleEnPh: 'Data Analyst',
   shareHead: 'Share your card on LinkedIn', shareSub: 'One tap gets everything ready.', shareGo: 'Share on LinkedIn',
-  flow: ['Save the card to Photos (choose “Save Image”)', 'Tap “Share on LinkedIn” and pick LinkedIn: the post opens with the text', 'Add the card image from Photos, then post'], saveStep: '1 Save card to Photos', flowDone: 'We copied the post text with the link. If the text doesn’t appear in LinkedIn, long-press the text box and choose “Paste”.', flowDoneDesk: 'We opened LinkedIn and downloaded your card. Attach it from your downloads; the text is in the post (or copied — paste with Ctrl+V).', firstBtn: 'Copy first comment', firstText: 'Create your professional card in two minutes, free: https://beyond.thameralshehri.sa',
+  flow: ['Tap “Share on LinkedIn” and pick LinkedIn', 'A new post opens with your card attached', 'Long-press, “Paste”, then “Post”'], saveStep: '1 Save card to Photos', pasteToast: 'Text copied — paste it in LinkedIn', flowDone: 'We copied the post text with the link. If the text doesn’t appear in LinkedIn, long-press the text box and choose “Paste”.', flowDoneDesk: 'We opened LinkedIn and downloaded your card. Attach it from your downloads; the text is in the post (or copied — paste with Ctrl+V).', firstBtn: 'Copy first comment', firstText: 'Create your professional card in two minutes, free: https://beyond.thameralshehri.sa',
   editText: 'Edit post text', styles: ['Story', 'Identity', 'Resolve'], finishBtn: 'I’ve shared my card', saveOnly: 'Save image only', phoneBtn: 'Save phone card with QR', phoneScanMe: 'Scan to meet me', phoneScanJoin: 'Scan to create your card', phoneHint: 'On iPhone: long-press the image, then “Add to Photos”. On Android it saves to Downloads. Show it at any meeting so people can scan it.',
   doneHi: 'Thank you', quoteBy: 'HRH Crown Prince Mohammed bin Salman', quoteSrc: 'Future Investment Initiative, Riyadh 2018',
   quote: 'Saudis have a determination like Mount Tuwaiq; it will not break unless this mountain is crushed and levelled to the ground',
@@ -638,7 +638,7 @@ function pageResult(el) {
   const liUrl = () => 'https://www.linkedin.com/feed/?shareActive=true&text=' + encodeURIComponent($('#st', el).value);
   el.innerHTML = `<section class="result-wrap">
     <div class="stage">${strataSvg('', 200)}<canvas id="cv" role="img" aria-label="${esc(t('resTitle'))}"></canvas>
-      <button class="btn sand m-only sv" type="button">${esc(t('saveStep'))}</button><a class="btn li m-only" id="go2" href="#" target="_blank" rel="noopener">${liIcon}${esc(t('shareGo'))}</a>
+      <a class="btn li m-only" id="go2" href="#" target="_blank" rel="noopener">${liIcon}${esc(t('shareGo'))}</a>
       <div class="opts"><div><b>${esc(t('design'))}</b>${seg('theme', Object.entries(t('themes')).map(([k, l]) => [k, l, THEMES[k].panel === '#0b3b2e' ? '#f6f1e7' : THEMES[k].bg]))}</div>
       <div><b>${esc(t('cardLang'))}</b>${seg('clang', [['ar', t('lAr')], ['en', t('lEn')], ['bi', t('lBi')]])}</div>
       <div class="row2"><label class="check"><input type="checkbox" id="qr" ${view.qr ? 'checked' : ''}><span>${esc(t('qr'))}</span></label><label class="check"><input type="checkbox" id="hd" ${view.hd ? 'checked' : ''}><span>${esc(t('hd'))}</span></label></div>
@@ -646,7 +646,7 @@ function pageResult(el) {
     <aside class="result-side"><h1>${esc(t('resTitle'))}</h1>
       <div class="share-card"><div class="sh-h"><span class="li-b">${liIcon}</span><div><b>${esc(t('shareHead'))}</b><span>${esc(t('shareSub'))}</span></div></div>
       <ol class="flow">${t('flow').map((f, i) => `<li data-i="${i}">${esc(f)}</li>`).join('')}</ol>
-      <button class="btn sand m-only2 sv" type="button" style="width:100%">${esc(t('saveStep'))}</button><a class="btn li" id="go" href="#" target="_blank" rel="noopener">${liIcon}${esc(t('shareGo'))}</a>
+      <a class="btn li" id="go" href="#" target="_blank" rel="noopener">${liIcon}${esc(t('shareGo'))}</a>
       <p class="small muted" id="fd" hidden style="margin:0"></p>
       <details><summary>${esc(t('editText'))}</summary><div class="seg" role="group" style="margin:10px 0">${t('styles').map((x, i) => `<button type="button" data-s="${i}" aria-pressed="${shareIdx % 3 === i}">${esc(x)}</button>`).join('')}</div>
       <textarea class="inp" id="st" aria-label="${esc(t('editText'))}"></textarea><button class="btn" id="cp" style="margin-top:8px">${esc(t('copyText'))}</button></details></div>
@@ -684,10 +684,11 @@ function pageResult(el) {
   go.onclick = e => {
     trackEv('linkedin_click', card.track); trackEv('download', card.track);
     const text = st.value; navigator.clipboard?.writeText(text).catch(() => {});
-    if (mobile && navigator.share) {
-      // the LinkedIn app ignores prefilled-text URLs; the share sheet with text alone opens LinkedIn's composer with the text
-      e.preventDefault(); mark(1);
-      navigator.share({ text }).then(() => { mark(2); done(t('flowDone')); }).catch(() => done(t('flowDone')));
+    if (mobile && shareFile && navigator.canShare && navigator.canShare({ files: [shareFile] })) {
+      // one tap: LinkedIn opens with the card attached; text is on the clipboard (Android also receives it directly)
+      e.preventDefault(); mark(0); toast(t('pasteToast'));
+      const ios = /iPhone|iPad|iPod/i.test(navigator.userAgent);
+      navigator.share(ios ? { files: [shareFile] } : { files: [shareFile], text }).then(() => { mark(1); mark(2); done(t('flowDone')); }).catch(() => done(t('flowDone')));
       return;
     }
     // desktop (or no share sheet): the link opens LinkedIn with the text; we download the image alongside
