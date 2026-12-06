@@ -161,7 +161,7 @@ ar: {
   langs: [['ar', 'عربية', 'تصميم عربي كامل من اليمين إلى اليسار'], ['en', 'English', 'تصميم إنجليزي كامل، وتُترجم الخيارات الجاهزة تلقائيًا'], ['bi', 'ثنائية اللغة', 'العربية أولًا، مع اسمك ومسماك بالإنجليزية']],
   nameEn: 'الاسم بالإنجليزية', titleEnL: 'المسمى بالإنجليزية', nameEnPh: 'Noura Alabdullah', titleEnPh: 'Data Analyst',
   shareHead: 'انشر بطاقتك على LinkedIn', shareSub: 'ضغطة واحدة تجهّز كل شيء.', shareGo: 'انشر على LinkedIn',
-  flow: ['حفظ صورة البطاقة على جهازك', 'نسخ نص المنشور', 'فتح LinkedIn: الصق النص وأرفق الصورة وانشر', 'أضف رابط المبادرة في أول تعليق'], flowDone: 'في LinkedIn الصق النص (Ctrl+V أو ضغطة مطولة)، وأرفق الصورة من التنزيلات، وانشر. بعدها انسخ التعليق الأول من هنا وضعه تحت منشورك؛ هذا يحافظ على وصول منشورك.', firstBtn: 'انسخ التعليق الأول', firstText: 'اصنع بطاقتك المهنية في دقيقتين، مجانًا: https://beyond.thameralshehri.sa',
+  flow: ['اضغط «انشر على LinkedIn»', 'اختر LinkedIn من قائمة المشاركة', 'تفتح صورة بطاقتك في منشور جديد، فانشرها'], flowDone: 'نسخنا لك نص المنشور مع الرابط. إذا ما ظهر النص في LinkedIn، اضغط مطولًا في خانة الكتابة واختر «لصق».', flowDoneDesk: 'فتحنا LinkedIn ونزّلنا صورة بطاقتك. أرفق الصورة من التنزيلات، والنص جاهز في المنشور (وإن لم يظهر فهو منسوخ، الصقه بـ Ctrl+V).', firstBtn: 'انسخ التعليق الأول', firstText: 'اصنع بطاقتك المهنية في دقيقتين، مجانًا: https://beyond.thameralshehri.sa',
   editText: 'عدّل نص المنشور', styles: ['قصة', 'هوية', 'همة'], finishBtn: 'أتممت مشاركتي', saveOnly: 'حفظ الصورة فقط', phoneBtn: 'احفظ بطاقة الجوال مع QR', phoneScanMe: 'امسح الرمز لتتعرّف عليّ', phoneScanJoin: 'امسح الرمز واصنع بطاقتك', phoneHint: 'في الآيفون: اضغط مطولًا على الصورة ثم «إضافة إلى الصور». في أندرويد: تحفظ تلقائيًا في التنزيلات. أظهرها في أي لقاء ليمسح الرمز من أمامك.',
   doneHi: 'شكرًا', quoteBy: 'صاحب السمو الملكي الأمير محمد بن سلمان، ولي العهد', quoteSrc: 'مبادرة مستقبل الاستثمار، الرياض 2018',
   quote: 'لدى السعوديين همم مثل جبل طويق، لن تنكسر، إلا إذا انهد هذا الجبل وتساوى بالأرض',
@@ -238,7 +238,7 @@ en: {
   langs: [['ar', 'العربية', 'Fully Arabic, right-to-left design'], ['en', 'English', 'Fully English design; preset options translate automatically'], ['bi', 'Bilingual', 'Arabic first, with your name and title in English']],
   nameEn: 'Name in English', titleEnL: 'Title in English', nameEnPh: 'Noura Alabdullah', titleEnPh: 'Data Analyst',
   shareHead: 'Share your card on LinkedIn', shareSub: 'One tap gets everything ready.', shareGo: 'Share on LinkedIn',
-  flow: ['Save the card image to your device', 'Copy the post text', 'Open LinkedIn: paste, attach the image, post', 'Add the initiative link as the first comment'], flowDone: 'In LinkedIn, paste the text (Ctrl+V or long-press), attach the image from your downloads and post. Then copy the first comment here and add it under your post — this protects your reach.', firstBtn: 'Copy first comment', firstText: 'Create your professional card in two minutes, free: https://beyond.thameralshehri.sa',
+  flow: ['Tap “Share on LinkedIn”', 'Choose LinkedIn from the share menu', 'Your card opens in a new post — publish it'], flowDone: 'We copied the post text with the link. If the text doesn’t appear in LinkedIn, long-press the text box and choose “Paste”.', flowDoneDesk: 'We opened LinkedIn and downloaded your card. Attach it from your downloads; the text is in the post (or copied — paste with Ctrl+V).', firstBtn: 'Copy first comment', firstText: 'Create your professional card in two minutes, free: https://beyond.thameralshehri.sa',
   editText: 'Edit post text', styles: ['Story', 'Identity', 'Resolve'], finishBtn: 'I’ve shared my card', saveOnly: 'Save image only', phoneBtn: 'Save phone card with QR', phoneScanMe: 'Scan to meet me', phoneScanJoin: 'Scan to create your card', phoneHint: 'On iPhone: long-press the image, then “Add to Photos”. On Android it saves to Downloads. Show it at any meeting so people can scan it.',
   doneHi: 'Thank you', quoteBy: 'HRH Crown Prince Mohammed bin Salman', quoteSrc: 'Future Investment Initiative, Riyadh 2018',
   quote: 'Saudis have a determination like Mount Tuwaiq; it will not break unless this mountain is crushed and levelled to the ground',
@@ -566,7 +566,7 @@ function shareTexts() {
   const value = clean(card.value, 200), list = ids => ids.map(x => lbl(x, L)).filter(Boolean);
   const ways = list(card.ways.map(i => byId(WAYS, i))), ints = list(card.interests.map(i => byId(FIELDS, i)));
   const join = a => a.length < 2 ? a.join('') : en ? a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1] : a.slice(0, -1).join('، ') + ' و' + a[a.length - 1];
-  const tags = '#أنا_كفاءة_سعودية #IAmSaudiTalent', firstC = en ? 'Link in the first comment.' : 'رابط المبادرة في أول تعليق.';
+  const tags = '#أنا_كفاءة_سعودية #IAmSaudiTalent', firstC = (en ? 'Create yours: ' : 'اصنع بطاقتك: ') + CONFIG.url;
   const me = title ? (en ? `I’m ${name}, ${title}.` : `أنا ${name}، ${title}.`) : (en ? `I’m ${name}.` : `أنا ${name}.`);
   const own = card.msgIdx === -1 ? clean(card.msgOwn, 220) : (T[L][card.track === 'support' ? 'supportMsgs' : 'discoverMsgs'] || [])[card.msgIdx] || '';
   const P = {
@@ -647,7 +647,7 @@ function pageResult(el) {
       <div class="share-card"><div class="sh-h"><span class="li-b">${liIcon}</span><div><b>${esc(t('shareHead'))}</b><span>${esc(t('shareSub'))}</span></div></div>
       <ol class="flow">${t('flow').map((f, i) => `<li data-i="${i}">${esc(f)}</li>`).join('')}</ol>
       <a class="btn li" id="go" href="#" target="_blank" rel="noopener">${liIcon}${esc(t('shareGo'))}</a>
-      <div id="fd" hidden><p class="small muted" style="margin:0 0 10px">${esc(t('flowDone'))}</p><button class="btn pri" id="fc" style="width:100%">${esc(t('firstBtn'))}</button></div>
+      <p class="small muted" id="fd" hidden style="margin:0"></p>
       <details><summary>${esc(t('editText'))}</summary><div class="seg" role="group" style="margin:10px 0">${t('styles').map((x, i) => `<button type="button" data-s="${i}" aria-pressed="${shareIdx % 3 === i}">${esc(x)}</button>`).join('')}</div>
       <textarea class="inp" id="st" aria-label="${esc(t('editText'))}"></textarea><button class="btn" id="cp" style="margin-top:8px">${esc(t('copyText'))}</button></details></div>
       <div class="pub-card" id="pub"></div>
@@ -656,7 +656,8 @@ function pageResult(el) {
     </aside></section>`;
   const cv = $('#cv', el), st = $('#st', el), go = $('#go', el);
   const go2 = $('#go2', el); const setText = () => { st.value = shareTexts()[shareIdx % 3]; go.href = go2.href = liUrl(); };
-  const redraw = () => { paint(cv, card, view, .5); saveDraft(); };
+  let shareFile = null, prepT; const prep = () => { clearTimeout(prepT); prepT = setTimeout(() => cardBlob().then(b => { if (b) shareFile = new File([b], 'beyond-card.png', { type: 'image/png' }); }), 300); };
+  const redraw = () => { paint(cv, card, view, .5); saveDraft(); prep(); };
   setText(); redraw(); renderPub($('#pub', el)); trackEv('card_created', card.track);
   st.oninput = () => { go.href = go2.href = liUrl(); };
   el.querySelectorAll('[data-k]').forEach(b => b.onclick = () => { view[b.dataset.k] = b.dataset.v; el.querySelectorAll(`[data-k=${b.dataset.k}]`).forEach(x => x.setAttribute('aria-pressed', x === b)); if (b.dataset.k === 'clang') setText(); redraw(); });
@@ -665,7 +666,6 @@ function pageResult(el) {
   $('#hd', el).onchange = e => { view.hd = e.target.checked; saveDraft(); };
   $('#ed', el).onclick = () => { stepIdx = 1; };
   $('#cp', el).onclick = () => copy(st.value, st);
-  $('#fc', el).onclick = () => { copy(t('firstText')); el.querySelector('.flow li[data-i="3"]').classList.add('ok'); };
   $('#ph2', el).onclick = async () => {
     const pub = card.pubId && mine.get().find(m => m.id === card.pubId);
     const url = pub ? cardUrl(pub.id) : validLi(card.linkedin) ? normLi(card.linkedin) : CONFIG.url;
@@ -678,15 +678,21 @@ function pageResult(el) {
     document.body.append(m); $('button', m).focus();
   };
   $('#dl', el).onclick = async () => { trackEv('download', card.track); const b = await cardBlob(); if (b) saveBlob(b, true); };
-  go.onclick = () => {
-    // navigation to LinkedIn happens natively via the link (user gesture); we copy + save alongside it
+  const mobile = matchMedia('(pointer:coarse)').matches || /Android|iPhone|iPad/i.test(navigator.userAgent);
+  const mark = i => el.querySelector(`.flow li[data-i="${i}"]`)?.classList.add('ok');
+  const done = msg => { const fd = $('#fd', el); fd.textContent = msg; fd.hidden = false; $('.finish', el).classList.add('pulse'); };
+  go.onclick = e => {
     trackEv('linkedin_click', card.track); trackEv('download', card.track);
-    const mark = i => el.querySelector(`.flow li[data-i="${i}"]`).classList.add('ok');
-    navigator.clipboard?.writeText(st.value).then(() => mark(1), () => {});
-    cardBlob().then(b => { if (b) { saveBlob(b, false); mark(0); } });
-    mark(2); $('#fd', el).hidden = false; $('.finish', el).classList.add('pulse');
-  }
-  go2.onclick = e => { go.onclick(e); setTimeout(() => $('#fd', el).scrollIntoView({ block: 'center', behavior: 'smooth' }), 60); };;
+    const text = st.value; navigator.clipboard?.writeText(text).catch(() => {});
+    if (mobile && shareFile && navigator.canShare && navigator.canShare({ files: [shareFile] })) {
+      e.preventDefault(); mark(0);
+      navigator.share({ files: [shareFile], text, title: 'Beyond' }).then(() => { mark(1); mark(2); done(t('flowDone')); }).catch(() => done(t('flowDone')));
+      return;
+    }
+    // desktop (or no share sheet): the link opens LinkedIn with the text; we download the image alongside
+    cardBlob().then(b => { if (b) saveBlob(b, false); }); mark(0); mark(1); mark(2); done(t('flowDoneDesk'));
+  };
+  go2.onclick = e => { go.onclick(e); setTimeout(() => $('#fd', el).scrollIntoView({ block: 'center', behavior: 'smooth' }), 60); };
 }
 function pageDone(el) {
   const name = clean(lang === 'en' && card.nameEn ? card.nameEn : card.name, 48);
