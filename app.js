@@ -35,7 +35,7 @@ async function copy(text, ta) {
 /* ---------- Bilingual lists ---------- */
 const L = (id, ar, en) => ({ id, ar, en });
 const FIELDS = [
-  L('it', 'تقنية المعلومات', 'Information Technology'), L('data', 'البيانات والذكاء الاصطناعي', 'Data & AI'),
+  L('jobseeker', 'باحث عن عمل', 'Job Seeker'), L('it', 'تقنية المعلومات', 'Information Technology'), L('data', 'البيانات والذكاء الاصطناعي', 'Data & AI'),
   L('cyber', 'الأمن السيبراني', 'Cybersecurity'), L('hr', 'الموارد البشرية والاستقطاب', 'HR & Talent Acquisition'),
   L('fin', 'المالية والمحاسبة', 'Finance & Accounting'), L('eng', 'الهندسة', 'Engineering'),
   L('health', 'الصحة', 'Healthcare'), L('edu', 'التعليم والتدريب', 'Education & Training'),
