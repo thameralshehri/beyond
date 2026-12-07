@@ -1056,5 +1056,7 @@ function showIntro() {
   $('.go', o).onclick = close; o.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
   document.body.append(o); $('.go', o).focus({ preventScroll: true }); setTimeout(close, 9000);
 }
-if (/[?&]intro\b/.test(location.search)) showIntro();
+// shown on every new visit that lands on the home page (once per browser session); never blocks shared card links or the card wizard
+{ const h = location.hash.slice(1), home = !h || h === 'home'; let seen = false; try { seen = sessionStorage.getItem('introSeen') === '1'; sessionStorage.setItem('introSeen', '1'); } catch (e) {}
+  if (/[?&]intro\b/.test(location.search) || (home && !seen)) showIntro(); }
 }
