@@ -226,7 +226,8 @@ details.opts[open] summary{margin-bottom:6px}
 .royal{position:fixed;inset:0;z-index:100;background:var(--night);color:#fff;overflow:hidden;animation:rIn .6s ease both}
 .royal-photo{position:absolute;top:0;bottom:0;inset-inline-end:0;width:68%;margin:0;overflow:hidden;-webkit-mask-image:linear-gradient(to left,transparent 0%,#000 30%);mask-image:linear-gradient(to left,transparent 0%,#000 30%)}
 [dir=ltr] .royal-photo{-webkit-mask-image:linear-gradient(to right,transparent 0%,#000 30%);mask-image:linear-gradient(to right,transparent 0%,#000 30%)}
-.royal-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 18%;display:block;animation:kb 10s cubic-bezier(.2,.7,.2,1) both}
+.royal-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 18%;display:block;opacity:0}
+.royal-photo img.ready{animation:kb 10s cubic-bezier(.2,.7,.2,1) both}
 .royal-photo::after{content:"";position:absolute;inset:0;background:
   linear-gradient(to left,var(--night) 0%,rgba(10,46,36,.85) 14%,rgba(10,46,36,.35) 34%,rgba(10,46,36,0) 55%),
   linear-gradient(to top,rgba(10,46,36,.9) 0%,rgba(10,46,36,0) 30%),
@@ -265,6 +266,25 @@ details.opts[open] summary{margin-bottom:6px}
 }
 @media(max-height:560px) and (min-width:901px){.royal blockquote p{font-size:clamp(24px,2.3vw,34px)}.royal .mk{display:none}}
 @media(prefers-reduced-motion:reduce){.royal,.royal *{animation:none!important;opacity:1!important}}
+/* home study v2: three paths side by side on wide screens, gains, closing call */
+@media(min-width:761px){
+  .paths{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:1px solid var(--line)}
+  .path{grid-template-columns:1fr;align-content:start;gap:22px;padding:clamp(28px,3vw,44px);border-bottom:0;border-inline-end:1px solid var(--line)}
+  .path:last-child{border-inline-end:0}.path:nth-child(even){background:transparent}.path:hover{background:var(--sage)}
+  .path img{order:-1}.path h3{font-size:clamp(24px,2.2vw,32px)}.path .en{font-size:16px;margin-bottom:10px}.path p{font-size:17px;min-height:3.4em}
+}
+@media(max-width:760px){.path p{font-size:16px}}
+.gains .gain-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:clamp(20px,3vw,40px);margin-top:28px}
+.gains h3{font-size:clamp(21px,1.8vw,26px);margin:0 0 8px;padding-top:16px;border-top:2px solid var(--sand)}
+.gains p{color:var(--mute);margin:0;font-size:17px;line-height:1.8}
+.live .live-row{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(280px,320px);grid-template-columns:none;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;gap:14px;border-top:0;padding:4px 2px 16px;scrollbar-width:thin}
+.live .live-row .pc{scroll-snap-align:start;border:1px solid var(--line);border-radius:16px;background:var(--paper)}
+@media(max-width:760px){.live .live-row{grid-auto-columns:82%;margin-inline:calc(-1*var(--gut));padding-inline:var(--gut);scroll-padding-inline:var(--gut)}}
+.endcta{background:var(--paper);text-align:center;padding:clamp(56px,8vw,110px) var(--gut) clamp(90px,10vw,140px)}
+.endcta h2{font-family:Display,serif;font-size:clamp(34px,5vw,64px);line-height:1.25;margin:0 0 12px;color:var(--night)}
+.endcta p{color:var(--mute);font-size:18px;margin:0 auto 28px;max-width:34em}
+.endcta .btn.big{min-height:58px;padding:0 36px;font-size:18px}
+.endcta .end-alt{display:block;margin-top:16px;color:var(--accent);font-size:15px}
 /* real counter + admin growth dashboard */
 .joined{display:inline-flex;align-items:center;gap:8px;margin:0 0 18px;padding:6px 14px;border-radius:99px;background:rgba(200,164,106,.14);color:var(--sand);font-weight:700;font-size:15px}
 .joined::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--sand);box-shadow:0 0 0 4px rgba(200,164,106,.25)}
