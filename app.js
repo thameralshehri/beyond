@@ -162,6 +162,13 @@ ar: {
   nameEn: 'الاسم بالإنجليزية', titleEnL: 'المسمى بالإنجليزية', nameEnPh: 'Noura Alabdullah', titleEnPh: 'Data Analyst',
   shareHead: 'انشر بطاقتك على LinkedIn', shareSub: 'ضغطة واحدة تجهّز كل شيء.', shareGo: 'انشر على LinkedIn',
   flow: ['احفظ بطاقتك أولًا من زر «حفظ الصورة فقط» (في الآيفون: اضغط مطولًا عليها ثم «إضافة إلى الصور»)', 'اضغط «انشر على LinkedIn»: يفتح المنشور والنص مكتوب فيه', 'أضف صورة البطاقة من أيقونة الصور، ثم «نشر»'], flowDone: 'فتحنا لك LinkedIn والنص جاهز فيه ومنسوخ أيضًا. أضف صورة البطاقة اللي حمّلتها، واضغط «نشر».', saveStep: '١ احفظ البطاقة في الصور', pasteToast: 'النص منسوخ، الصقه في LinkedIn', postTitle: 'نص منشورك', postSub: 'اختر الأسلوب اللي يناسبك، وعدّل عليه إن حبيت.', dlTitle: 'حمّل بطاقتك', dlSub: 'بدقة عالية، جاهزة للنشر والطباعة.', dlBtn: 'احفظ البطاقة',
+  liveTitle: 'كفاءات وداعمون انضموا بالفعل', liveAll: 'تصفّح الدليل', faqTitle: 'أسئلة قبل أن تبدأ',
+  faq: [['هل مشاركتي تعني أني أبحث عن وظيفة؟', 'لا. البطاقة إعلان اعتزاز بقدراتك وبما تقدمه في مكانك اليوم. حالة «الاستعداد للفرص» اختيارية ومخفية افتراضيًا، ولا تظهر إلا إذا اخترتها بنفسك.'],
+    ['من يرى بياناتي؟', 'لا أحد. البطاقة تُصنع داخل جهازك ولا تُرسل لأي خادم. لا تظهر في الدليل العام إلا إذا ضغطت «انشر بطاقتي» ووافقت صراحة، وتقدر تخفيها أو تحذفها متى شئت.'],
+    ['هل هي مجانية؟ وهل أحتاج حسابًا؟', 'مجانية بالكامل، بلا حساب ولا رقم جوال ولا هوية وطنية. دقيقتان وتكون بطاقتك جاهزة.'],
+    ['هل Beyond جهة حكومية أو منصة توظيف؟', 'لا هذه ولا تلك. هي مبادرة مستقلة لإبراز الكفاءات السعودية، ولا تستقبل سيرًا ذاتية ولا تنشر وظائف. التواصل يتم مباشرة عبر LinkedIn.'],
+    ['أنا مدير أو صاحب عمل، كيف أشارك؟', 'اصنع بطاقة «أنا أدعم الكفاءات السعودية» وانشرها، وادعُ فريقك لصنع بطاقاتهم. وإن كنت تستقطب، فبطاقة «أنا أبحث» تجمع الكفاءات في تعليقات منشورك.']],
+  cardHook: 'بطاقة صُنعت في دقيقتين ضمن مبادرة #أنا_كفاءة_سعودية. والدور الآن عليك.', cardHookBtn: 'اصنع بطاقتك الآن',
   resSteps: 'ثلاث خطوات وتكون بطاقتك على LinkedIn.', changeLook: 'غيّر التصميم أو اللغة', st1: 'احفظ بطاقتك', st2: 'اختر نص منشورك', st3: 'انشر على LinkedIn', st3d: 'يفتح LinkedIn والنص جاهز. أرفق صورة البطاقة اللي حفظتها، واضغط «نشر».', st4: 'ادعُ من يستحق', st4d: 'أرسل المبادرة لزميل أو صديق، فكل كفاءة تستحق أن تُرى.', waBtn: 'أرسلها عبر واتساب', waText: 'سويت بطاقتي المهنية ضمن مبادرة #أنا_كفاءة_سعودية. جرّبها، تاخذ دقيقتين ومجانية:', flowDoneDesk: 'فتحنا LinkedIn والنص جاهز في المنشور (وإن لم يظهر فهو منسوخ، الصقه بـ Ctrl+V). أرفق صورة البطاقة اللي حمّلتها، واضغط «نشر».', firstBtn: 'انسخ التعليق الأول', firstText: 'اصنع بطاقتك المهنية في دقيقتين، مجانًا: https://beyond.thameralshehri.sa',
   editText: 'عدّل نص المنشور', styles: ['قصة', 'هوية', 'همة'], finishBtn: 'أتممت مشاركتي', saveOnly: 'حفظ الصورة فقط', phoneBtn: 'احفظ بطاقة الجوال مع QR', phoneScanMe: 'امسح الرمز لتتعرّف عليّ', phoneScanJoin: 'امسح الرمز واصنع بطاقتك', phoneHint: 'في الآيفون: اضغط مطولًا على الصورة ثم «إضافة إلى الصور». في أندرويد: تحفظ تلقائيًا في التنزيلات. أظهرها في أي لقاء ليمسح الرمز من أمامك.',
   doneHi: 'شكرًا', quoteBy: 'صاحب السمو الملكي الأمير محمد بن سلمان، ولي العهد', quoteSrc: 'مبادرة مستقبل الاستثمار، الرياض 2018',
@@ -240,6 +247,13 @@ en: {
   nameEn: 'Name in English', titleEnL: 'Title in English', nameEnPh: 'Noura Alabdullah', titleEnPh: 'Data Analyst',
   shareHead: 'Share your card on LinkedIn', shareSub: 'One tap gets everything ready.', shareGo: 'Share on LinkedIn',
   flow: ['Tap “Share on LinkedIn” and pick LinkedIn', 'A new post opens with your card attached', 'Long-press, “Paste”, then “Post”'], saveStep: '1 Save card to Photos', pasteToast: 'Text copied — paste it in LinkedIn', postTitle: 'Your post text', postSub: 'Pick the style that fits you, and edit it if you like.', dlTitle: 'Download your card', dlSub: 'High resolution, ready to post or print.', dlBtn: 'Save the card',
+  liveTitle: 'Talents and supporters who already joined', liveAll: 'Browse the directory', faqTitle: 'Questions before you start',
+  faq: [['Does taking part mean I’m job hunting?', 'No. Your card shows pride in your abilities and what you bring where you are today. “Openness to opportunities” is optional and hidden by default.'],
+    ['Who sees my data?', 'Nobody. The card is made on your device and never sent to a server. It appears in the public directory only if you tap “Publish my card” and explicitly agree — and you can hide or delete it anytime.'],
+    ['Is it free? Do I need an account?', 'Completely free, no account, no phone number, no national ID. Two minutes and your card is ready.'],
+    ['Is Beyond a government body or a job board?', 'Neither. It is an independent initiative to spotlight Saudi talent. It takes no CVs and posts no jobs; contact happens directly on LinkedIn.'],
+    ['I’m a manager or business owner — how do I take part?', 'Create an “I Support Saudi Talent” card, share it, and invite your team to make theirs. If you recruit, an “I Discover” card gathers talent in your post’s comments.']],
+  cardHook: 'a card made in two minutes with #IAmSaudiTalent. Now it’s your turn.', cardHookBtn: 'Create your card now',
   resSteps: 'Three steps and your card is on LinkedIn.', changeLook: 'Change design or language', st1: 'Save your card', st2: 'Pick your post text', st3: 'Share on LinkedIn', st3d: 'LinkedIn opens with the text ready. Attach the card you saved and tap “Post”.', st4: 'Invite someone who deserves it', st4d: 'Send the initiative to a colleague or friend — every talent deserves to be seen.', waBtn: 'Send via WhatsApp', waText: 'I made my professional card with the #IAmSaudiTalent initiative. Try it — two minutes, free:', flowDone: 'We copied the post text with the link. If the text doesn’t appear in LinkedIn, long-press the text box and choose “Paste”.', flowDoneDesk: 'We opened LinkedIn and downloaded your card. Attach it from your downloads; the text is in the post (or copied — paste with Ctrl+V).', firstBtn: 'Copy first comment', firstText: 'Create your professional card in two minutes, free: https://beyond.thameralshehri.sa',
   editText: 'Edit post text', styles: ['Story', 'Identity', 'Resolve'], finishBtn: 'I’ve shared my card', saveOnly: 'Save image only', phoneBtn: 'Save phone card with QR', phoneScanMe: 'Scan to meet me', phoneScanJoin: 'Scan to create your card', phoneHint: 'On iPhone: long-press the image, then “Add to Photos”. On Android it saves to Downloads. Show it at any meeting so people can scan it.',
   doneHi: 'Thank you', quoteBy: 'HRH Crown Prince Mohammed bin Salman', quoteSrc: 'Future Investment Initiative, Riyadh 2018',
@@ -464,9 +478,19 @@ async function pageHome(el) {
     <div class="ridge">${strataSvg()}<figure class="summit"><img id="hero-card" alt="${esc(t('samples'))}"><figcaption>${esc(t('samples'))}</figcaption></figure></div></section>
   ${paths()}
   <section class="band" id="how"><div class="wrap"><h2 class="sec-title">${esc(t('howTitle'))}</h2><div class="steps">${t('how').map(([a, b]) => `<div><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join('')}</div></div></section>
+  <section class="band live" id="live" hidden><div class="wrap"><div class="live-h"><h2 class="sec-title">${esc(t('liveTitle'))}</h2><a class="btn" href="#directory">${esc(t('liveAll'))}</a></div><div class="live-row" id="liveRow"></div></div></section>
+  <section class="band faq"><div class="wrap"><h2 class="sec-title">${esc(t('faqTitle'))}</h2><div class="faq-list">${t('faq').map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div></div></section>
   <section class="band pledge"><div class="wrap"><p>${esc(t('promise')[0])}</p><small>${esc(t('promise').slice(1).join(' '))} <a href="#privacy">${esc(t('privacy'))}</a></small></div></section>`;
   const hc = $('#hero-card', el); hc.src = await sampleImg(0); if (!el.isConnected) return;
-  fillPaths(el);
+  fillPaths(el); loadLive(el);
+}
+async function loadLive(el) {
+  // real people only: latest published talent cards and support messages; hidden when there are none
+  try {
+    const [tal, sup] = await Promise.all([api('search_cards', { p_track: 'talent', p_groups: [] }).catch(() => []), api('search_cards', { p_track: 'support', p_groups: [] }).catch(() => [])]);
+    const items = tal.slice(0, 6).concat(sup.slice(0, 3)); if (!items.length || !el.isConnected) return;
+    $('#liveRow', el).innerHTML = pubGrid(items); $('#live', el).hidden = false;
+  } catch (e) {}
 }
 function pageStart(el) {
   el.innerHTML = `<section class="band" style="padding-bottom:20px"><div class="wrap"><h1 class="sec-title">${esc(t('chooseTitle'))}</h1><p class="muted">${esc(t('chooseSub'))}</p></div></section>${paths()}`;
@@ -872,8 +896,9 @@ async function pageCard(el, id) {
   const c = fromPub(x), nm = lang === 'en' && c.nameEn ? c.nameEn : c.name;
   el.innerHTML = `<section class="result-wrap"><div class="stage">${strataSvg('', 200)}<canvas id="pc" role="img" aria-label="${esc(nm)}"></canvas></div>
     <aside class="result-side"><h1>${esc(nm)}</h1><p class="muted">${esc(lang === 'en' && c.titleEn ? c.titleEn : c.title)}</p>
+    <div class="hook"><p><b>${esc(nm)}</b>: ${esc(t('cardHook'))}</p><a class="btn sand big" href="#start">${esc(t('cardHookBtn'))}</a></div>
     ${validLi(c.linkedin) ? `<a class="btn li" target="_blank" rel="noopener nofollow" href="${esc(c.linkedin)}">${liIcon}${esc(t('liOpen'))}</a>` : ''}
-    <a class="btn pri finish" href="#start">${esc(p('makeYours'))}</a><div class="acts"><button class="btn" id="cl">${esc(p('copyLink'))}</button><a class="btn" href="#report" id="rp">${esc(p('reportIt'))}</a></div>
+    <div class="acts" style="margin-top:12px"><button class="btn" id="cl">${esc(p('copyLink'))}</button><a class="btn" href="#report" id="rp">${esc(p('reportIt'))}</a></div>
     <p class="small muted">${esc(t('independent'))}</p></aside></section>`;
   paint($('#pc', el), c, { theme: x.theme || 'najd', clang: x.clang || 'ar', qr: true, qrUrl: cardUrl(id) }, .5);
   $('#cl', el).onclick = () => copy(cardUrl(id));
