@@ -161,7 +161,8 @@ ar: {
   langs: [['ar', 'عربية', 'تصميم عربي كامل من اليمين إلى اليسار'], ['en', 'English', 'تصميم إنجليزي كامل، وتُترجم الخيارات الجاهزة تلقائيًا'], ['bi', 'ثنائية اللغة', 'العربية أولًا، مع اسمك ومسماك بالإنجليزية']],
   nameEn: 'الاسم بالإنجليزية', titleEnL: 'المسمى بالإنجليزية', nameEnPh: 'Noura Alabdullah', titleEnPh: 'Data Analyst',
   shareHead: 'انشر بطاقتك على LinkedIn', shareSub: 'ضغطة واحدة تجهّز كل شيء.', shareGo: 'انشر على LinkedIn',
-  flow: ['احفظ بطاقتك أولًا من زر «حفظ الصورة فقط» (في الآيفون: اضغط مطولًا عليها ثم «إضافة إلى الصور»)', 'اضغط «انشر على LinkedIn»: يفتح المنشور والنص مكتوب فيه', 'أضف صورة البطاقة من أيقونة الصور، ثم «نشر»'], flowDone: 'فتحنا لك LinkedIn والنص جاهز فيه ومنسوخ أيضًا. أضف صورة البطاقة اللي حمّلتها، واضغط «نشر».', saveStep: '١ احفظ البطاقة في الصور', pasteToast: 'النص منسوخ، الصقه في LinkedIn', postTitle: 'نص منشورك', postSub: 'اختر الأسلوب، عدّل إن شئت، ثم انسخه أو انشره.', dlTitle: 'حمّل بطاقتك', dlSub: 'بدقة عالية 3424×2160، جاهزة للنشر والطباعة.', dlBtn: 'حمّل البطاقة', flowDoneDesk: 'فتحنا LinkedIn والنص جاهز في المنشور (وإن لم يظهر فهو منسوخ، الصقه بـ Ctrl+V). أرفق صورة البطاقة اللي حمّلتها، واضغط «نشر».', firstBtn: 'انسخ التعليق الأول', firstText: 'اصنع بطاقتك المهنية في دقيقتين، مجانًا: https://beyond.thameralshehri.sa',
+  flow: ['احفظ بطاقتك أولًا من زر «حفظ الصورة فقط» (في الآيفون: اضغط مطولًا عليها ثم «إضافة إلى الصور»)', 'اضغط «انشر على LinkedIn»: يفتح المنشور والنص مكتوب فيه', 'أضف صورة البطاقة من أيقونة الصور، ثم «نشر»'], flowDone: 'فتحنا لك LinkedIn والنص جاهز فيه ومنسوخ أيضًا. أضف صورة البطاقة اللي حمّلتها، واضغط «نشر».', saveStep: '١ احفظ البطاقة في الصور', pasteToast: 'النص منسوخ، الصقه في LinkedIn', postTitle: 'نص منشورك', postSub: 'اختر الأسلوب اللي يناسبك، وعدّل عليه إن حبيت.', dlTitle: 'حمّل بطاقتك', dlSub: 'بدقة عالية، جاهزة للنشر والطباعة.', dlBtn: 'احفظ البطاقة',
+  resSteps: 'ثلاث خطوات وتكون بطاقتك على LinkedIn.', changeLook: 'غيّر التصميم أو اللغة', st1: 'احفظ بطاقتك', st2: 'اختر نص منشورك', st3: 'انشر على LinkedIn', st3d: 'يفتح LinkedIn والنص جاهز. أرفق صورة البطاقة اللي حفظتها، واضغط «نشر».', st4: 'ادعُ من يستحق', st4d: 'أرسل المبادرة لزميل أو صديق، فكل كفاءة تستحق أن تُرى.', waBtn: 'أرسلها عبر واتساب', waText: 'سويت بطاقتي المهنية ضمن مبادرة #أنا_كفاءة_سعودية. جرّبها، تاخذ دقيقتين ومجانية:', flowDoneDesk: 'فتحنا LinkedIn والنص جاهز في المنشور (وإن لم يظهر فهو منسوخ، الصقه بـ Ctrl+V). أرفق صورة البطاقة اللي حمّلتها، واضغط «نشر».', firstBtn: 'انسخ التعليق الأول', firstText: 'اصنع بطاقتك المهنية في دقيقتين، مجانًا: https://beyond.thameralshehri.sa',
   editText: 'عدّل نص المنشور', styles: ['قصة', 'هوية', 'همة'], finishBtn: 'أتممت مشاركتي', saveOnly: 'حفظ الصورة فقط', phoneBtn: 'احفظ بطاقة الجوال مع QR', phoneScanMe: 'امسح الرمز لتتعرّف عليّ', phoneScanJoin: 'امسح الرمز واصنع بطاقتك', phoneHint: 'في الآيفون: اضغط مطولًا على الصورة ثم «إضافة إلى الصور». في أندرويد: تحفظ تلقائيًا في التنزيلات. أظهرها في أي لقاء ليمسح الرمز من أمامك.',
   doneHi: 'شكرًا', quoteBy: 'صاحب السمو الملكي الأمير محمد بن سلمان، ولي العهد', quoteSrc: 'مبادرة مستقبل الاستثمار، الرياض 2018',
   quote: 'لدى السعوديين همم مثل جبل طويق، لن تنكسر، إلا إذا انهد هذا الجبل وتساوى بالأرض',
@@ -238,7 +239,8 @@ en: {
   langs: [['ar', 'العربية', 'Fully Arabic, right-to-left design'], ['en', 'English', 'Fully English design; preset options translate automatically'], ['bi', 'Bilingual', 'Arabic first, with your name and title in English']],
   nameEn: 'Name in English', titleEnL: 'Title in English', nameEnPh: 'Noura Alabdullah', titleEnPh: 'Data Analyst',
   shareHead: 'Share your card on LinkedIn', shareSub: 'One tap gets everything ready.', shareGo: 'Share on LinkedIn',
-  flow: ['Tap “Share on LinkedIn” and pick LinkedIn', 'A new post opens with your card attached', 'Long-press, “Paste”, then “Post”'], saveStep: '1 Save card to Photos', pasteToast: 'Text copied — paste it in LinkedIn', postTitle: 'Your post text', postSub: 'Pick a style, edit if you like, then copy or share.', dlTitle: 'Download your card', dlSub: 'High resolution 3424×2160, ready to post or print.', dlBtn: 'Download card', flowDone: 'We copied the post text with the link. If the text doesn’t appear in LinkedIn, long-press the text box and choose “Paste”.', flowDoneDesk: 'We opened LinkedIn and downloaded your card. Attach it from your downloads; the text is in the post (or copied — paste with Ctrl+V).', firstBtn: 'Copy first comment', firstText: 'Create your professional card in two minutes, free: https://beyond.thameralshehri.sa',
+  flow: ['Tap “Share on LinkedIn” and pick LinkedIn', 'A new post opens with your card attached', 'Long-press, “Paste”, then “Post”'], saveStep: '1 Save card to Photos', pasteToast: 'Text copied — paste it in LinkedIn', postTitle: 'Your post text', postSub: 'Pick the style that fits you, and edit it if you like.', dlTitle: 'Download your card', dlSub: 'High resolution, ready to post or print.', dlBtn: 'Save the card',
+  resSteps: 'Three steps and your card is on LinkedIn.', changeLook: 'Change design or language', st1: 'Save your card', st2: 'Pick your post text', st3: 'Share on LinkedIn', st3d: 'LinkedIn opens with the text ready. Attach the card you saved and tap “Post”.', st4: 'Invite someone who deserves it', st4d: 'Send the initiative to a colleague or friend — every talent deserves to be seen.', waBtn: 'Send via WhatsApp', waText: 'I made my professional card with the #IAmSaudiTalent initiative. Try it — two minutes, free:', flowDone: 'We copied the post text with the link. If the text doesn’t appear in LinkedIn, long-press the text box and choose “Paste”.', flowDoneDesk: 'We opened LinkedIn and downloaded your card. Attach it from your downloads; the text is in the post (or copied — paste with Ctrl+V).', firstBtn: 'Copy first comment', firstText: 'Create your professional card in two minutes, free: https://beyond.thameralshehri.sa',
   editText: 'Edit post text', styles: ['Story', 'Identity', 'Resolve'], finishBtn: 'I’ve shared my card', saveOnly: 'Save image only', phoneBtn: 'Save phone card with QR', phoneScanMe: 'Scan to meet me', phoneScanJoin: 'Scan to create your card', phoneHint: 'On iPhone: long-press the image, then “Add to Photos”. On Android it saves to Downloads. Show it at any meeting so people can scan it.',
   doneHi: 'Thank you', quoteBy: 'HRH Crown Prince Mohammed bin Salman', quoteSrc: 'Future Investment Initiative, Riyadh 2018',
   quote: 'Saudis have a determination like Mount Tuwaiq; it will not break unless this mountain is crushed and levelled to the ground',
@@ -656,24 +658,26 @@ function pageResult(el) {
   const liUrl = () => 'https://www.linkedin.com/feed/?shareActive=true&text=' + encodeURIComponent($('#st', el).value);
   el.innerHTML = `<section class="result-wrap">
     <div class="stage">${strataSvg('', 200)}<canvas id="cv" role="img" aria-label="${esc(t('resTitle'))}"></canvas>
-      <div class="opts"><div><b>${esc(t('design'))}</b>${seg('theme', Object.entries(t('themes')).map(([k, l]) => [k, l, THEMES[k].panel === '#0b3b2e' ? '#f6f1e7' : THEMES[k].bg]))}</div>
+      <details class="opts"><summary>${esc(t('changeLook'))}</summary><div><b>${esc(t('design'))}</b>${seg('theme', Object.entries(t('themes')).map(([k, l]) => [k, l, THEMES[k].panel === '#0b3b2e' ? '#f6f1e7' : THEMES[k].bg]))}</div>
       <div><b>${esc(t('cardLang'))}</b>${seg('clang', [['ar', t('lAr')], ['en', t('lEn')], ['bi', t('lBi')]])}</div>
       <label class="check"><input type="checkbox" id="qr" ${view.qr ? 'checked' : ''}><span>${esc(t('qr'))}</span></label>
-      <div class="acts"><a class="btn" href="#${card.track}" id="ed">${esc(t('edit'))}</a><button class="btn" id="ph2">${esc(t('phoneBtn'))}</button></div></div></div>
-    <aside class="result-side"><h1>${esc(t('resTitle'))}</h1>
-      <div class="share-card">
-        <div class="sh-h"><span class="li-b">${liIcon}</span><div><b>${esc(t('postTitle'))}</b><span>${esc(t('postSub'))}</span></div></div>
-        <div class="seg st-tabs" role="group" aria-label="${esc(t('postTitle'))}">${t('styles').map((x, i) => `<button type="button" data-s="${i}" aria-pressed="${shareIdx % 3 === i}">${esc(x)}</button>`).join('')}</div>
-        <textarea class="inp" id="st" aria-label="${esc(t('postTitle'))}"></textarea>
-        <button class="btn" id="cp" type="button">${esc(t('copyText'))}</button>
-        <a class="btn li" id="go" href="#" target="_blank" rel="noopener">${liIcon}${esc(t('shareGo'))}</a>
-        <p class="small muted" id="fd" hidden style="margin:0"></p>
-      </div>
-      <div class="share-card dl-card">
-        <div class="sh-h"><div><b>${esc(t('dlTitle'))}</b><span>${esc(t('dlSub'))}</span></div></div>
-        <div class="seg" role="group"><button type="button" data-f="png" aria-pressed="true">PNG</button><button type="button" data-f="pdf" aria-pressed="false">PDF</button></div>
-        <button class="btn sand" id="dl" type="button">${esc(t('dlBtn'))}</button>
-      </div>
+      <div class="acts"><a class="btn" href="#${card.track}" id="ed">${esc(t('edit'))}</a></div></details></div>
+    <aside class="result-side"><h1>${esc(t('resTitle'))}</h1><p class="muted" style="margin-top:-4px">${esc(t('resSteps'))}</p>
+      <ol class="rsteps">
+        <li><h3>${esc(t('st1'))}</h3><p>${esc(t('dlSub'))}</p>
+          <div class="seg fmt" role="group"><button type="button" data-f="png" aria-pressed="true">PNG</button><button type="button" data-f="pdf" aria-pressed="false">PDF</button></div>
+          <button class="btn sand big" id="dl" type="button">${esc(t('dlBtn'))}</button>
+          <button class="btn linkish" id="ph2" type="button">${esc(t('phoneBtn'))}</button></li>
+        <li><h3>${esc(t('st2'))}</h3><p>${esc(t('postSub'))}</p>
+          <div class="seg st-tabs" role="group" aria-label="${esc(t('st2'))}">${t('styles').map((x, i) => `<button type="button" data-s="${i}" aria-pressed="${shareIdx % 3 === i}">${esc(x)}</button>`).join('')}</div>
+          <textarea class="inp" id="st" aria-label="${esc(t('st2'))}"></textarea>
+          <button class="btn" id="cp" type="button">${esc(t('copyText'))}</button></li>
+        <li><h3>${esc(t('st3'))}</h3><p>${esc(t('st3d'))}</p>
+          <a class="btn li big" id="go" href="#" target="_blank" rel="noopener">${liIcon}${esc(t('shareGo'))}</a>
+          <p class="small muted" id="fd" hidden style="margin:0"></p></li>
+        <li><h3>${esc(t('st4'))}</h3><p>${esc(t('st4d'))}</p>
+          <a class="btn wa big" id="wa" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.4-.3Z"/></svg>${esc(t('waBtn'))}</a></li>
+      </ol>
       <div class="pub-card" id="pub"></div>
       <a class="btn pri finish" href="#done">${esc(t('finishBtn'))}</a>
             <div class="next">${nxt.map(([h, a, b]) => `<a href="#${h}"><b>${esc(t(a))}</b><span class="muted small">${esc(t(b))}</span></a>`).join('')}</div>
@@ -684,6 +688,8 @@ function pageResult(el) {
   const redraw = () => { paint(cv, card, view, .5); saveDraft(); prep(); };
   setText(); redraw(); renderPub($('#pub', el)); trackEv('card_created', card.track);
   st.oninput = () => { go.href = liUrl(); };
+  $('#wa', el).href = 'https://wa.me/?text=' + encodeURIComponent(t('waText') + ' ' + CONFIG.url);
+  $('#wa', el).onclick = () => trackEv('share_link', card.track);
   let fmt = 'png'; view.hd = true;
   el.querySelectorAll('[data-f]').forEach(b => b.onclick = () => { fmt = b.dataset.f; el.querySelectorAll('[data-f]').forEach(x => x.setAttribute('aria-pressed', x === b)); });
   el.querySelectorAll('[data-k]').forEach(b => b.onclick = () => { view[b.dataset.k] = b.dataset.v; el.querySelectorAll(`[data-k=${b.dataset.k}]`).forEach(x => x.setAttribute('aria-pressed', x === b)); if (b.dataset.k === 'clang') setText(); redraw(); });
