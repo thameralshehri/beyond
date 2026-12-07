@@ -222,6 +222,21 @@ details.opts[open] summary{margin-bottom:6px}
   .result-wrap .stage{padding:18px 16px 56px}.result-wrap .stage .strata{height:44px}
 }
 .m-only2{display:none}
+/* opening quote: protocol-style — centred, symmetric, gold hairlines, generous silence */
+.intro{position:fixed;inset:0;z-index:100;background:radial-gradient(120% 80% at 50% 30%,#123f32 0%,var(--night) 60%);color:#fff;display:grid;place-items:center;text-align:center;padding:32px 24px 120px;overflow:hidden;animation:introIn .7s ease both}
+.intro .strata{position:absolute;inset:auto 0 0 0;width:100%;height:140px;opacity:.9}
+.intro-in{position:relative;z-index:1;max-width:760px;display:grid;justify-items:center;gap:18px}
+.intro .mk{width:64px;height:64px;opacity:0;animation:rise .9s ease .2s forwards}
+.intro .rule{display:block;width:120px;height:1px;background:linear-gradient(90deg,transparent,var(--sand),transparent);opacity:0;animation:rise .9s ease .5s forwards}
+.intro blockquote{margin:0}.intro blockquote p{font-family:Display,serif;font-size:clamp(30px,5.4vw,58px);line-height:1.5;margin:0;opacity:0;animation:rise 1.1s ease .7s forwards}
+.intro .by{font-family:Display,serif;color:var(--sand);font-size:clamp(18px,2.4vw,24px);margin:0;opacity:0;animation:rise .9s ease 1.4s forwards}
+.intro .src{color:#9fb5aa;font-size:14px;margin:-10px 0 0;opacity:0;animation:rise .9s ease 1.6s forwards}
+.intro .btn{margin-top:14px;opacity:0;animation:rise .9s ease 2s forwards}
+.intro .bar{position:absolute;bottom:0;inset-inline-start:0;height:3px;background:var(--sand);width:100%;transform-origin:right;animation:bar 7s linear forwards;z-index:2}[dir=ltr] .intro .bar{transform-origin:left}
+.intro.out{animation:introOut .5s ease forwards}
+@keyframes introIn{from{opacity:0}}@keyframes introOut{to{opacity:0;transform:scale(1.02)}}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}@keyframes bar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media(prefers-reduced-motion:reduce){.intro,.intro *{animation:none!important;opacity:1!important}}
 /* real counter + admin growth dashboard */
 .joined{display:inline-flex;align-items:center;gap:8px;margin:0 0 18px;padding:6px 14px;border-radius:99px;background:rgba(200,164,106,.14);color:var(--sand);font-weight:700;font-size:15px}
 .joined::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--sand);box-shadow:0 0 0 4px rgba(200,164,106,.25)}
