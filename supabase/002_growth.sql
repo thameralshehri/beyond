@@ -32,3 +32,13 @@ end $$;
 
 revoke execute on function public.public_stats(), public.admin_daily(text) from public;
 grant execute on function public.public_stats(), public.admin_daily(text), public.track_event(text, text) to anon, authenticated;
+
+-- 003 (applied): per-track counts for directory headers
+create or replace function public.public_stats() returns jsonb language plpgsql security definer set search_path = public as $$
+begin
+  perform public._rate('read', 6000, interval '1 hour');
+  return jsonb_build_object('created', (select coalesce(sum(n), 0) from public.events where name = 'card_created'),
+    'published', (select count(*) from public.cards where status = 'published'),
+    'talent', (select count(*) from public.cards where status = 'published' and track = 'talent'),
+    'support', (select count(*) from public.cards where status = 'published' and track = 'support'));
+end $$;

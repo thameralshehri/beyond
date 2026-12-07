@@ -163,6 +163,7 @@ ar: {
   shareHead: 'انشر بطاقتك على LinkedIn', shareSub: 'ضغطة واحدة تجهّز كل شيء.', shareGo: 'انشر على LinkedIn',
   flow: ['احفظ بطاقتك أولًا من زر «حفظ الصورة فقط» (في الآيفون: اضغط مطولًا عليها ثم «إضافة إلى الصور»)', 'اضغط «انشر على LinkedIn»: يفتح المنشور والنص مكتوب فيه', 'أضف صورة البطاقة من أيقونة الصور، ثم «نشر»'], flowDone: 'فتحنا لك LinkedIn والنص جاهز فيه ومنسوخ أيضًا. أضف صورة البطاقة اللي حمّلتها، واضغط «نشر».', saveStep: '١ احفظ البطاقة في الصور', pasteToast: 'النص منسوخ، الصقه في LinkedIn', postTitle: 'نص منشورك', postSub: 'اختر الأسلوب اللي يناسبك، وعدّل عليه إن حبيت.', dlTitle: 'حمّل بطاقتك', dlSub: 'بدقة عالية، جاهزة للنشر والطباعة.', dlBtn: 'احفظ البطاقة',
   joined: '{n} بطاقة صُنعت حتى الآن', introGo: 'ادخل إلى المبادرة', introKick: 'من كلمات سمو ولي العهد',
+  cntTalent: 'في الدليل الآن: {n} من الكفاءات السعودية', cntSupport: 'انضم حتى الآن: {n} من داعمي الكفاءات السعودية',
   liSupHint: 'اختياري، ويظهر زر «افتح ملف LinkedIn» في بطاقتك ليتواصل معك الشباب والخريجون.',
   gainTitle: 'ماذا تضيف لك بطاقتك؟',
   gains: [['حضور مهني في ثوانٍ', 'بطاقة بتصميم احترافي تلخّص من أنت وما تقدمه، جاهزة للنشر على LinkedIn والطباعة، وبرمز QR يوصل لصفحتك.'],
@@ -258,6 +259,7 @@ en: {
   shareHead: 'Share your card on LinkedIn', shareSub: 'One tap gets everything ready.', shareGo: 'Share on LinkedIn',
   flow: ['Tap “Share on LinkedIn” and pick LinkedIn', 'A new post opens with your card attached', 'Long-press, “Paste”, then “Post”'], saveStep: '1 Save card to Photos', pasteToast: 'Text copied — paste it in LinkedIn', postTitle: 'Your post text', postSub: 'Pick the style that fits you, and edit it if you like.', dlTitle: 'Download your card', dlSub: 'High resolution, ready to post or print.', dlBtn: 'Save the card',
   joined: '{n} cards created so far', introGo: 'Enter the initiative', introKick: 'In the words of HRH the Crown Prince',
+  cntTalent: '{n} Saudi talents in the directory now', cntSupport: '{n} supporters of Saudi talent so far',
   liSupHint: 'Optional. Adds an “Open LinkedIn profile” button to your card so young talent and graduates can reach you.',
   gainTitle: 'What does your card give you?',
   gains: [['A professional presence in seconds', 'A beautifully designed card that sums up who you are and what you bring, ready for LinkedIn and print, with a QR code to your page.'],
@@ -912,20 +914,24 @@ async function listInto(el, track, f, grid, countEl, moreBtn, reset) {
 }
 function pageDirectory(el) {
   const f = { q: '', field: '', city: '', stage: '', ready: '', skill: '', offset: 0 };
-  el.innerHTML = `<section class="dir-head"><div class="wrap"><h1>${esc(t('dirTitle'))}</h1><p>${esc(t('dirSub'))}</p></div></section><section class="dir-body"><div class="wrap">
+  el.innerHTML = `<section class="dir-head"><div class="wrap"><p class="joined" id="dcount" hidden></p><h1>${esc(t('dirTitle'))}</h1><p>${esc(t('dirSub'))}</p></div></section><section class="dir-body"><div class="wrap">
     <div class="dbar"><input class="inp q" id="dq" type="search" placeholder="${esc(t('q'))}" aria-label="${esc(t('q'))}">${fieldSelect('dfield', '', FIELDS, t('field') + ': ' + t('all'))}${fieldSelect('dcity', '', CITIES, t('city') + ': ' + t('all'))}${fieldSelect('dstage', '', STAGES, t('exp') + ': ' + t('all'))}${fieldSelect('dready', '', READY, t('ready') + ': ' + t('all'))}${fieldSelect('dskill', '', SKILLS, t('skills') + ': ' + t('all'))}</div>
     <div class="grid" id="dg"></div><p style="text-align:center"><button class="btn" id="dm" hidden>${esc(p('more'))}</button></p><p class="small muted">${esc(t('sortNote'))}</p></div></section>`;
   const g = $('#dg', el), m = $('#dm', el), go = () => listInto(el, 'talent', f, g, null, m, true);
   let tm; $('#dq', el).addEventListener('input', e => { f.q = e.target.value.slice(0, 80); clearTimeout(tm); tm = setTimeout(go, 350); });
   for (const [id, k] of [['dfield', 'field'], ['dcity', 'city'], ['dstage', 'stage'], ['dready', 'ready'], ['dskill', 'skill']]) $('#' + id, el).onchange = e => { f[k] = e.target.value; go(); };
   m.onclick = () => listInto(el, 'talent', f, g, null, m, false);
-  go();
+  go(); showCount(el, 'talent');
+}
+// live count of published cards per track (real numbers from the database)
+function showCount(el, track) {
+  api('public_stats', {}).then(s => { const n = +(s && s[track]) || 0, c = $('#dcount', el); if (!n || !c) return; c.textContent = t(track === 'talent' ? 'cntTalent' : 'cntSupport').replace('{n}', n.toLocaleString('en-US')); c.hidden = false; }).catch(() => {});
 }
 function pageSupporters(el) {
   const f = { q: '', offset: 0 };
-  el.innerHTML = `<section class="dir-head"><div class="wrap"><h1>${esc(t('supTitle'))}</h1><p>${esc(t('supSub'))}</p></div></section><section class="dir-body"><div class="wrap"><div class="grid" id="sg"></div><p style="text-align:center"><button class="btn" id="sm" hidden>${esc(p('more'))}</button></p><p style="text-align:center"><a class="btn pri" href="#support">${esc(t('tSupport'))}</a></p></div></section>`;
+  el.innerHTML = `<section class="dir-head"><div class="wrap"><p class="joined" id="dcount" hidden></p><h1>${esc(t('supTitle'))}</h1><p>${esc(t('supSub'))}</p></div></section><section class="dir-body"><div class="wrap"><div class="grid" id="sg"></div><p style="text-align:center"><button class="btn" id="sm" hidden>${esc(p('more'))}</button></p><p style="text-align:center"><a class="btn pri" href="#support">${esc(t('tSupport'))}</a></p></div></section>`;
   const g = $('#sg', el), m = $('#sm', el); m.onclick = () => listInto(el, 'support', f, g, null, m, false);
-  listInto(el, 'support', f, g, null, m, true);
+  listInto(el, 'support', f, g, null, m, true); showCount(el, 'support');
 }
 let reportTarget = null;
 async function pageCard(el, id) {
