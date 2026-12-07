@@ -222,6 +222,17 @@ details.opts[open] summary{margin-bottom:6px}
   .result-wrap .stage{padding:18px 16px 56px}.result-wrap .stage .strata{height:44px}
 }
 .m-only2{display:none}
+/* wizard ease: counters, "more", jump-to-missing, implicit declaration */
+.cnt{display:inline-block;font-family:Body,sans-serif;font-size:13px;font-weight:500;color:var(--mute);background:var(--sage);border-radius:99px;padding:1px 10px;margin-inline-start:6px;vertical-align:middle}
+.chip.more{border-style:dashed;color:var(--accent);background:transparent}
+.arch .more{grid-column:1/-1;justify-self:start}
+.arch [hidden],.chips [hidden]{display:none!important}
+.need{animation:need .5s ease}
+.need .inp,.need .chip,.inp.need{border-color:#B3261E}
+@keyframes need{20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
+@media(prefers-reduced-motion:reduce){.need{animation:none}}
+.declare-by{font-size:14px;color:var(--mute);background:var(--sage);border-radius:12px;padding:12px 14px;margin:8px 0 0}
+@media(max-width:900px){.studio-wrap .stage canvas{max-width:330px}}
 /* live social proof + FAQ + card-page hook */
 .live-h{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap}
 .live-row{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));border-top:1px solid var(--line);margin-top:22px}
