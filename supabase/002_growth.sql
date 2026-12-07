@@ -2,14 +2,14 @@
 -- 1) Long (e.g. Arabic, percent-encoded) LinkedIn slugs
 alter table public.cards drop constraint if exists cards_linkedin_url_check;
 alter table public.cards add constraint cards_linkedin_url_check
-  check (linkedin_url ~* '^https://([a-z]{2,3}\.)?linkedin\.com/in/[A-Za-z0-9_%.-]{2,300}/?$');
+  check (linkedin_url ~* '^https://([a-z]{2,3}\.)?linkedin\.com/in/[A-Za-z0-9_%.-]{2,}/?$' and length(linkedin_url) <= 340); -- Postgres caps {n,m} at 255
 
 -- 2) Track nominations too
 create or replace function public.track_event(p_name text, p_track text default '') returns void language plpgsql security definer set search_path = public as $$
 begin
   if p_name not in ('card_created', 'download', 'linkedin_click', 'share_link', 'nominate') then return; end if;
   if coalesce(p_track, '') not in ('', 'talent', 'support', 'discover') then return; end if;
-  perform public._rate('event', 200, interval '1 hour');
+  perform public._rate('event', 3000, interval '1 hour');
   perform public._bump(p_name, p_track);
 end $$;
 
