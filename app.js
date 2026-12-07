@@ -1044,10 +1044,11 @@ route();
 // Opening quote (preview only via ?intro until approved): protocol-style, symmetric, skippable, auto-continues
 function showIntro() {
   const o = document.createElement('div'); o.className = 'intro'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-label', t('quoteBy'));
-  o.innerHTML = `${strataSvg('', 200)}<div class="intro-in"><svg class="mk" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="32" r="15" fill="#C8A46A"/><path d="${MARK.body}" fill="#f4efe4"/><path d="${MARK.s1}" stroke="#0A2E24" stroke-width="4" fill="none" stroke-linecap="round"/><path d="${MARK.s2}" stroke="#0A2E24" stroke-width="4" fill="none" stroke-linecap="round"/><path d="${MARK.cliff}" stroke="#C8A46A" stroke-width="6"/></svg>
+  o.innerHTML = `${strataSvg('', 200)}<i class="facet f1"></i><i class="facet f2"></i><i class="facet f3"></i><div class="intro-in crystal"><figure class="portrait" hidden><img src="crown.jpg?v=1" alt="${esc(t('quoteBy'))}"></figure><svg class="mk" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="32" r="15" fill="#C8A46A"/><path d="${MARK.body}" fill="#f4efe4"/><path d="${MARK.s1}" stroke="#0A2E24" stroke-width="4" fill="none" stroke-linecap="round"/><path d="${MARK.s2}" stroke="#0A2E24" stroke-width="4" fill="none" stroke-linecap="round"/><path d="${MARK.cliff}" stroke="#C8A46A" stroke-width="6"/></svg>
     <i class="rule"></i><blockquote><p>«${esc(t('quote'))}»</p></blockquote><i class="rule"></i><p class="by">${esc(t('quoteBy'))}</p><p class="src">${esc(t('quoteSrc'))}</p>
     <button class="btn sand" type="button">${esc(t('introGo'))}</button></div><span class="bar" aria-hidden="true"></span>`;
   const close = () => { if (!o.isConnected) return; o.classList.add('out'); setTimeout(() => o.remove(), 500); };
+  { const im = $('.portrait img', o); im.onload = () => { im.parentNode.hidden = false; o.classList.add('has-portrait'); }; im.onerror = () => im.parentNode.remove(); }
   $('button', o).onclick = close; o.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
   document.body.append(o); $('button', o).focus({ preventScroll: true }); setTimeout(close, 7000);
 }
