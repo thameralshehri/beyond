@@ -162,6 +162,7 @@ ar: {
   nameEn: 'الاسم بالإنجليزية', titleEnL: 'المسمى بالإنجليزية', nameEnPh: 'Noura Alabdullah', titleEnPh: 'Data Analyst',
   shareHead: 'انشر بطاقتك على LinkedIn', shareSub: 'ضغطة واحدة تجهّز كل شيء.', shareGo: 'انشر على LinkedIn',
   flow: ['احفظ بطاقتك أولًا من زر «حفظ الصورة فقط» (في الآيفون: اضغط مطولًا عليها ثم «إضافة إلى الصور»)', 'اضغط «انشر على LinkedIn»: يفتح المنشور والنص مكتوب فيه', 'أضف صورة البطاقة من أيقونة الصور، ثم «نشر»'], flowDone: 'فتحنا لك LinkedIn والنص جاهز فيه ومنسوخ أيضًا. أضف صورة البطاقة اللي حمّلتها، واضغط «نشر».', saveStep: '١ احفظ البطاقة في الصور', pasteToast: 'النص منسوخ، الصقه في LinkedIn', postTitle: 'نص منشورك', postSub: 'اختر الأسلوب اللي يناسبك، وعدّل عليه إن حبيت.', dlTitle: 'حمّل بطاقتك', dlSub: 'بدقة عالية، جاهزة للنشر والطباعة.', dlBtn: 'احفظ البطاقة',
+  joined: '{n} بطاقة صُنعت حتى الآن',
   nomD: 'اكتب اسم زميل أو صديق يستحق أن يُرى، ونجهّز لك رسالة باسمه.', nomPh: 'اسمه، مثال: عبدالله', nomBtn: 'أرسلها لـ{n} عبر واتساب',
   nomText: 'يا {n}، صنعت بطاقتي المهنية في مبادرة #أنا_كفاءة_سعودية، وأشوفك من الكفاءات اللي تستحق تنعرض. سوّ بطاقتك في دقيقتين:', nomAgain: 'وصلت؟ رشّح شخصًا آخر 👏',
   moreOpts: 'المزيد', allArch: 'عرض كل الهويات', declareBy: 'بالضغط على «{b}» تقرّ بأنك مواطن سعودي، وأن المعلومات في بطاقتك صحيحة وتمثّلك.',
@@ -250,6 +251,7 @@ en: {
   nameEn: 'Name in English', titleEnL: 'Title in English', nameEnPh: 'Noura Alabdullah', titleEnPh: 'Data Analyst',
   shareHead: 'Share your card on LinkedIn', shareSub: 'One tap gets everything ready.', shareGo: 'Share on LinkedIn',
   flow: ['Tap “Share on LinkedIn” and pick LinkedIn', 'A new post opens with your card attached', 'Long-press, “Paste”, then “Post”'], saveStep: '1 Save card to Photos', pasteToast: 'Text copied — paste it in LinkedIn', postTitle: 'Your post text', postSub: 'Pick the style that fits you, and edit it if you like.', dlTitle: 'Download your card', dlSub: 'High resolution, ready to post or print.', dlBtn: 'Save the card',
+  joined: '{n} cards created so far',
   nomD: 'Type the name of a colleague or friend who deserves to be seen, and we’ll prepare a message for them.', nomPh: 'Their name, e.g. Abdullah', nomBtn: 'Send to {n} on WhatsApp',
   nomText: '{n}, I just made my professional card with #IAmSaudiTalent, and you’re exactly the kind of talent people should see. Make yours in two minutes:', nomAgain: 'Sent? Nominate someone else 👏',
   moreOpts: 'More', allArch: 'Show all identities', declareBy: 'By tapping “{b}” you confirm you are a Saudi citizen and that the information on your card is accurate and represents you.',
@@ -479,7 +481,7 @@ async function sampleImg(i) { const k = i + lang; if (sampleImgs[k]) return samp
 const paths = () => `<div class="paths">${['talent', 'support', 'discover'].map((k, i) => { const n = k[0].toUpperCase() + k.slice(1); return `<a class="path" href="#${k}"><div><h3>${esc(t('t' + n))}</h3><span class="en" lang="${lang === 'ar' ? 'en' : 'ar'}">${esc(T[lang === 'ar' ? 'en' : 'ar']['t' + n])}</span><p>${esc(t('t' + n + 'D'))}</p><span class="go">${esc(t('go'))}</span></div><img data-s="${i}" alt="${esc(t('samples'))}"></a>`; }).join('')}</div>`;
 async function fillPaths(el) { for (const im of el.querySelectorAll('img[data-s]')) { const src = await sampleImg(+im.dataset.s); if (!el.isConnected) return; im.src = src; } }
 async function pageHome(el) {
-  el.innerHTML = `<section class="hero"><div class="hero-copy"><h1>${esc(t('heroTitle'))}</h1><p class="en-line" lang="${lang === 'ar' ? 'en' : 'ar'}">${esc(t('heroEn'))}</p><p class="lead">${esc(t('heroLead'))}</p>
+  el.innerHTML = `<section class="hero"><div class="hero-copy"><p class="joined" id="joined" hidden></p><h1>${esc(t('heroTitle'))}</h1><p class="en-line" lang="${lang === 'ar' ? 'en' : 'ar'}">${esc(t('heroEn'))}</p><p class="lead">${esc(t('heroLead'))}</p>
     <div class="acts"><a class="btn sand" href="#talent">${esc(t('heroCta'))}</a><a class="btn ghost" href="#directory">${esc(t('dirTitle'))}</a></div></div>
     <div class="ridge">${strataSvg()}<figure class="summit"><img id="hero-card" alt="${esc(t('samples'))}"><figcaption>${esc(t('samples'))}</figcaption></figure></div></section>
   ${paths()}
@@ -491,6 +493,8 @@ async function pageHome(el) {
   fillPaths(el); loadLive(el);
 }
 async function loadLive(el) {
+  // real counter, shown only once it is meaningful (no inflated or placeholder numbers)
+  api('public_stats', {}).then(s => { const n = +(s && s.created) || 0, j = $('#joined', el); if (n < 50 || !j) return; j.textContent = t('joined').replace('{n}', n.toLocaleString('en-US')); j.hidden = false; }).catch(() => {});
   // real people only: latest published talent cards and support messages; hidden when there are none
   try {
     const [tal, sup] = await Promise.all([api('search_cards', { p_track: 'talent', p_groups: [] }).catch(() => []), api('search_cards', { p_track: 'support', p_groups: [] }).catch(() => [])]);
@@ -547,7 +551,7 @@ const STEPS = {
 const LIMITS = { skills: 5, problems: 3, ways: 4, interests: 5 };
 const normLi = u => { let v = String(u || '').trim().replace(/\s+/g, ''); if (!v) return ''; if (!/^https?:\/\//i.test(v)) v = 'https://' + v; v = v.replace(/^http:/i, 'https:').split(/[?#]/)[0];
   const m = v.match(/^https:\/\/(?:[a-z]{2,3}\.|www\.)?linkedin\.com\/in\/([^\/]+)\/?/i); if (!m) return v; let slug = m[1]; try { slug = encodeURIComponent(decodeURIComponent(slug)); } catch (e) {} return 'https://www.linkedin.com/in/' + slug; };
-const validLi = u => /^https:\/\/www\.linkedin\.com\/in\/[A-Za-z0-9\-_%.]{2,100}$/.test(normLi(u));
+const validLi = u => /^https:\/\/www\.linkedin\.com\/in\/[A-Za-z0-9\-_%.]{2,300}$/.test(normLi(u));
 function suggestValue() {
   const ar = lang === 'ar', P = card.problems.map(p => byId(PROBLEMS, p)).filter(Boolean), S = card.skills.map(s => byId(SKILLS, s)).filter(Boolean).map(s => lbl(s)).concat(card.customSkills).slice(0, 2);
   const f = byId(FIELDS, card.field), fl = f ? lbl(f) : clean(card.fieldOther, 40);
@@ -728,13 +732,13 @@ function pageResult(el) {
   const setText = () => { st.value = shareTexts()[shareIdx % 3]; go.href = liUrl(); };
   let shareFile = null, prepT; const prep = () => { clearTimeout(prepT); prepT = setTimeout(() => cardBlob().then(b => { if (b) shareFile = new File([b], 'beyond-card.png', { type: 'image/png' }); }), 300); };
   const redraw = () => { paint(cv, card, view, .5); saveDraft(); prep(); };
-  setText(); redraw(); renderPub($('#pub', el)); trackEv('card_created', card.track);
+  setText(); redraw(); renderPub($('#pub', el)); if (!card.counted) { card.counted = true; saveDraft(); trackEv('card_created', card.track); }
   st.oninput = () => { go.href = liUrl(); };
   // personal nomination: a message addressed to one named colleague spreads far better than a generic link
   const wa = $('#wa', el), nom = $('#nom', el), waLbl = wa.lastChild.textContent;
   const setWa = () => { const n = clean(nom.value, 30); wa.href = 'https://wa.me/?text=' + encodeURIComponent((n ? t('nomText').replace('{n}', n) : t('waText')) + ' ' + CONFIG.url); wa.lastChild.textContent = n ? t('nomBtn').replace('{n}', n) : waLbl; };
   setWa(); nom.oninput = setWa; nom.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); wa.click(); } };
-  wa.onclick = () => { trackEv('share_link', card.track); setTimeout(() => { if (nom.value) { nom.value = ''; setWa(); toast(t('nomAgain')); } }, 600); };
+  wa.onclick = () => { trackEv(nom.value.trim() ? 'nominate' : 'share_link', card.track); setTimeout(() => { if (nom.value) { nom.value = ''; setWa(); toast(t('nomAgain')); } }, 600); };
   let fmt = 'png'; view.hd = true;
   el.querySelectorAll('[data-f]').forEach(b => b.onclick = () => { fmt = b.dataset.f; el.querySelectorAll('[data-f]').forEach(x => x.setAttribute('aria-pressed', x === b)); });
   el.querySelectorAll('[data-k]').forEach(b => b.onclick = () => { view[b.dataset.k] = b.dataset.v; el.querySelectorAll(`[data-k=${b.dataset.k}]`).forEach(x => x.setAttribute('aria-pressed', x === b)); if (b.dataset.k === 'clang') setText(); redraw(); });
@@ -972,9 +976,21 @@ async function pageAdmin(el) {
   }
   const r = await api('admin_overview', { p_key: adminKey }).catch(() => null); if (r && !r.error) drawAdmin(el, r);
 }
+// growth dashboard: today + 14-day totals and a daily table (aggregate counts only)
+const EVL = [['card_created', 'بطاقات صُنعت'], ['linkedin_click', 'ضغطات «انشر على LinkedIn»'], ['nominate', 'ترشيحات بالاسم'], ['share_link', 'إرسال واتساب'], ['download', 'تحميل البطاقة']];
+async function drawDaily(box, r) {
+  const d = await api('admin_daily', { p_key: adminKey }).catch(() => null); if (!d || d.error || !box.isConnected) return;
+  const sum = k => d.reduce((a, x) => a + (+x.e[k] || 0), 0), today = new Date().toISOString().slice(0, 10), td = d.find(x => x.day === today)?.e || {};
+  const pub = Object.entries(r.cards || {}).filter(([k]) => /:published$/.test(k)).reduce((a, [, n]) => a + +n, 0);
+  const tile = (n, l, s) => `<div class="tile"><b>${Number(n).toLocaleString('en-US')}</b><span>${esc(l)}</span>${s != null ? `<small>اليوم: ${esc(s)}</small>` : ''}</div>`;
+  box.innerHTML = `<h2>الانتشار، آخر 14 يومًا</h2><div class="tiles">${EVL.slice(0, 3).map(([k, l]) => tile(sum(k), l, +td[k] || 0)).join('')}${tile(pub, 'بطاقات منشورة في الدليل')}</div>
+    <div style="overflow-x:auto"><table class="daily"><tr><th>اليوم</th>${EVL.map(([, l]) => `<th>${esc(l)}</th>`).join('')}</tr>${d.map(x => `<tr><td dir="ltr">${esc(x.day.slice(5))}</td>${EVL.map(([k]) => `<td>${+x.e[k] || 0}</td>`).join('')}</tr>`).join('')}</table></div>
+    <p class="small muted">النسبة الأهم: ضغطات النشر ÷ البطاقات المصنوعة = ${sum('card_created') ? Math.round(100 * sum('linkedin_click') / sum('card_created')) : 0}٪ من صانعي البطاقات ضغطوا «انشر».</p>`;
+}
 function drawAdmin(el, r) {
   const kv = o => Object.entries(o || {}).map(([k, v]) => `<tr><td>${esc(k)}</td><td>${esc(v)}</td></tr>`).join('') || `<tr><td>${esc(p('none'))}</td></tr>`;
   el.innerHTML = `<section class="band"><div class="wrap admin"><h1>${esc(p('adminTitle'))}</h1>
+    <div id="daily"></div>
     <h2>${esc(p('settingsT'))}</h2><label class="check"><input type="checkbox" data-s="directory_enabled" ${r.settings.directory_enabled ? 'checked' : ''}><span>${esc(p('dirOn'))}</span></label><label class="check"><input type="checkbox" data-s="supporters_enabled" ${r.settings.supporters_enabled ? 'checked' : ''}><span>${esc(p('supOn'))}</span></label>
     <div class="row2"><div><h2>${esc(p('stats'))}</h2><table>${kv(r.cards)}${kv(r.events)}</table></div><div><h2>${esc(t('field'))}</h2><table>${kv(Object.fromEntries(Object.entries(r.fields).map(([k, v]) => [lbl(byId(FIELDS, k)) || k, v])))}</table></div></div>
     <h2>${esc(p('reports'))}</h2>${r.reports.map(x => `<div class="mrow"><div><b>${esc(x.kind)}</b> · <a href="#c-${esc(x.card)}">${esc(x.name || x.card)}</a> (${esc(x.status_card || '-')})<br><span class="small">${esc(x.details || '')}</span></div><div class="acts"><button class="btn" data-card="${esc(x.card)}" data-st="removed">${esc(p('hideCard'))}</button><button class="btn" data-rep="${esc(x.id)}">${esc(p('dismiss'))}</button></div></div>`).join('') || `<p class="muted">${esc(p('none'))}</p>`}
@@ -985,6 +1001,7 @@ function drawAdmin(el, r) {
     if (b.dataset.rep) await api('admin_set_report', { p_key: adminKey, p_id: b.dataset.rep, p_status: 'dismissed' }).catch(() => {});
     pageAdmin(el);
   };
+  drawDaily($('#daily', el), r);
   el.querySelectorAll('[data-s]').forEach(i => i.onchange = () => api('admin_set_setting', { p_key: adminKey, p_name: i.dataset.s, p_value: i.checked }).then(() => toast(p('done'))).catch(() => {}));
 }
 

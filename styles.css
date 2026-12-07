@@ -222,6 +222,13 @@ details.opts[open] summary{margin-bottom:6px}
   .result-wrap .stage{padding:18px 16px 56px}.result-wrap .stage .strata{height:44px}
 }
 .m-only2{display:none}
+/* real counter + admin growth dashboard */
+.joined{display:inline-flex;align-items:center;gap:8px;margin:0 0 18px;padding:6px 14px;border-radius:99px;background:rgba(200,164,106,.14);color:var(--sand);font-weight:700;font-size:15px}
+.joined::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--sand);box-shadow:0 0 0 4px rgba(200,164,106,.25)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:12px 0 18px}
+.tile{background:var(--sage);border-radius:14px;padding:16px;display:grid;gap:4px}
+.tile b{font-family:Display,sans-serif;font-size:34px;line-height:1;color:var(--night)}.tile span{font-size:14px;color:var(--mute)}.tile small{color:var(--accent);font-weight:700}
+.daily{width:100%;border-collapse:collapse;font-size:14px;min-width:560px}.daily th,.daily td{padding:8px;border-bottom:1px solid var(--line);text-align:center}.daily th{font-weight:700;font-size:13px}
 /* smoothness: instant taps, press feedback, soft page arrival */
 html{-webkit-tap-highlight-color:transparent}
 a,button,summary,label,select{touch-action:manipulation}
