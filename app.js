@@ -162,6 +162,8 @@ ar: {
   nameEn: 'الاسم بالإنجليزية', titleEnL: 'المسمى بالإنجليزية', nameEnPh: 'Noura Alabdullah', titleEnPh: 'Data Analyst',
   shareHead: 'انشر بطاقتك على LinkedIn', shareSub: 'ضغطة واحدة تجهّز كل شيء.', shareGo: 'انشر على LinkedIn',
   flow: ['احفظ بطاقتك أولًا من زر «حفظ الصورة فقط» (في الآيفون: اضغط مطولًا عليها ثم «إضافة إلى الصور»)', 'اضغط «انشر على LinkedIn»: يفتح المنشور والنص مكتوب فيه', 'أضف صورة البطاقة من أيقونة الصور، ثم «نشر»'], flowDone: 'فتحنا لك LinkedIn والنص جاهز فيه ومنسوخ أيضًا. أضف صورة البطاقة اللي حمّلتها، واضغط «نشر».', saveStep: '١ احفظ البطاقة في الصور', pasteToast: 'النص منسوخ، الصقه في LinkedIn', postTitle: 'نص منشورك', postSub: 'اختر الأسلوب اللي يناسبك، وعدّل عليه إن حبيت.', dlTitle: 'حمّل بطاقتك', dlSub: 'بدقة عالية، جاهزة للنشر والطباعة.', dlBtn: 'احفظ البطاقة',
+  nomD: 'اكتب اسم زميل أو صديق يستحق أن يُرى، ونجهّز لك رسالة باسمه.', nomPh: 'اسمه، مثال: عبدالله', nomBtn: 'أرسلها لـ{n} عبر واتساب',
+  nomText: 'يا {n}، صنعت بطاقتي المهنية في مبادرة #أنا_كفاءة_سعودية، وأشوفك من الكفاءات اللي تستحق تنعرض. سوّ بطاقتك في دقيقتين:', nomAgain: 'وصلت؟ رشّح شخصًا آخر 👏',
   moreOpts: 'المزيد', allArch: 'عرض كل الهويات', declareBy: 'بالضغط على «{b}» تقرّ بأنك مواطن سعودي، وأن المعلومات في بطاقتك صحيحة وتمثّلك.',
   liveTitle: 'كفاءات وداعمون انضموا بالفعل', liveAll: 'تصفّح الدليل', faqTitle: 'أسئلة قبل أن تبدأ',
   faq: [['هل مشاركتي تعني أني أبحث عن وظيفة؟', 'لا. البطاقة إعلان اعتزاز بقدراتك وبما تقدمه في مكانك اليوم. حالة «الاستعداد للفرص» اختيارية ومخفية افتراضيًا، ولا تظهر إلا إذا اخترتها بنفسك.'],
@@ -248,6 +250,8 @@ en: {
   nameEn: 'Name in English', titleEnL: 'Title in English', nameEnPh: 'Noura Alabdullah', titleEnPh: 'Data Analyst',
   shareHead: 'Share your card on LinkedIn', shareSub: 'One tap gets everything ready.', shareGo: 'Share on LinkedIn',
   flow: ['Tap “Share on LinkedIn” and pick LinkedIn', 'A new post opens with your card attached', 'Long-press, “Paste”, then “Post”'], saveStep: '1 Save card to Photos', pasteToast: 'Text copied — paste it in LinkedIn', postTitle: 'Your post text', postSub: 'Pick the style that fits you, and edit it if you like.', dlTitle: 'Download your card', dlSub: 'High resolution, ready to post or print.', dlBtn: 'Save the card',
+  nomD: 'Type the name of a colleague or friend who deserves to be seen, and we’ll prepare a message for them.', nomPh: 'Their name, e.g. Abdullah', nomBtn: 'Send to {n} on WhatsApp',
+  nomText: '{n}, I just made my professional card with #IAmSaudiTalent, and you’re exactly the kind of talent people should see. Make yours in two minutes:', nomAgain: 'Sent? Nominate someone else 👏',
   moreOpts: 'More', allArch: 'Show all identities', declareBy: 'By tapping “{b}” you confirm you are a Saudi citizen and that the information on your card is accurate and represents you.',
   liveTitle: 'Talents and supporters who already joined', liveAll: 'Browse the directory', faqTitle: 'Questions before you start',
   faq: [['Does taking part mean I’m job hunting?', 'No. Your card shows pride in your abilities and what you bring where you are today. “Openness to opportunities” is optional and hidden by default.'],
@@ -476,7 +480,7 @@ const paths = () => `<div class="paths">${['talent', 'support', 'discover'].map(
 async function fillPaths(el) { for (const im of el.querySelectorAll('img[data-s]')) { const src = await sampleImg(+im.dataset.s); if (!el.isConnected) return; im.src = src; } }
 async function pageHome(el) {
   el.innerHTML = `<section class="hero"><div class="hero-copy"><h1>${esc(t('heroTitle'))}</h1><p class="en-line" lang="${lang === 'ar' ? 'en' : 'ar'}">${esc(t('heroEn'))}</p><p class="lead">${esc(t('heroLead'))}</p>
-    <div class="acts"><a class="btn sand" href="#start">${esc(t('heroCta'))}</a><a class="btn ghost" href="#directory">${esc(t('dirTitle'))}</a></div></div>
+    <div class="acts"><a class="btn sand" href="#talent">${esc(t('heroCta'))}</a><a class="btn ghost" href="#directory">${esc(t('dirTitle'))}</a></div></div>
     <div class="ridge">${strataSvg()}<figure class="summit"><img id="hero-card" alt="${esc(t('samples'))}"><figcaption>${esc(t('samples'))}</figcaption></figure></div></section>
   ${paths()}
   <section class="band" id="how"><div class="wrap"><h2 class="sec-title">${esc(t('howTitle'))}</h2><div class="steps">${t('how').map(([a, b]) => `<div><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join('')}</div></div></section>
@@ -712,7 +716,8 @@ function pageResult(el) {
         <li><h3>${esc(t('st3'))}</h3><p>${esc(t('st3d'))}</p>
           <a class="btn li big" id="go" href="#" target="_blank" rel="noopener">${liIcon}${esc(t('shareGo'))}</a>
           <p class="small muted" id="fd" hidden style="margin:0"></p></li>
-        <li><h3>${esc(t('st4'))}</h3><p>${esc(t('st4d'))}</p>
+        <li><h3>${esc(t('st4'))}</h3><p>${esc(t('nomD'))}</p>
+          <input class="inp" id="nom" maxlength="30" autocomplete="off" enterkeyhint="send" placeholder="${esc(t('nomPh'))}" aria-label="${esc(t('nomPh'))}">
           <a class="btn wa big" id="wa" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.4-.3Z"/></svg>${esc(t('waBtn'))}</a></li>
       </ol>
       <div class="pub-card" id="pub"></div>
@@ -725,8 +730,11 @@ function pageResult(el) {
   const redraw = () => { paint(cv, card, view, .5); saveDraft(); prep(); };
   setText(); redraw(); renderPub($('#pub', el)); trackEv('card_created', card.track);
   st.oninput = () => { go.href = liUrl(); };
-  $('#wa', el).href = 'https://wa.me/?text=' + encodeURIComponent(t('waText') + ' ' + CONFIG.url);
-  $('#wa', el).onclick = () => trackEv('share_link', card.track);
+  // personal nomination: a message addressed to one named colleague spreads far better than a generic link
+  const wa = $('#wa', el), nom = $('#nom', el), waLbl = wa.lastChild.textContent;
+  const setWa = () => { const n = clean(nom.value, 30); wa.href = 'https://wa.me/?text=' + encodeURIComponent((n ? t('nomText').replace('{n}', n) : t('waText')) + ' ' + CONFIG.url); wa.lastChild.textContent = n ? t('nomBtn').replace('{n}', n) : waLbl; };
+  setWa(); nom.oninput = setWa; nom.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); wa.click(); } };
+  wa.onclick = () => { trackEv('share_link', card.track); setTimeout(() => { if (nom.value) { nom.value = ''; setWa(); toast(t('nomAgain')); } }, 600); };
   let fmt = 'png'; view.hd = true;
   el.querySelectorAll('[data-f]').forEach(b => b.onclick = () => { fmt = b.dataset.f; el.querySelectorAll('[data-f]').forEach(x => x.setAttribute('aria-pressed', x === b)); });
   el.querySelectorAll('[data-k]').forEach(b => b.onclick = () => { view[b.dataset.k] = b.dataset.v; el.querySelectorAll(`[data-k=${b.dataset.k}]`).forEach(x => x.setAttribute('aria-pressed', x === b)); if (b.dataset.k === 'clang') setText(); redraw(); });

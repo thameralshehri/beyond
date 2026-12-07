@@ -222,6 +222,23 @@ details.opts[open] summary{margin-bottom:6px}
   .result-wrap .stage{padding:18px 16px 56px}.result-wrap .stage .strata{height:44px}
 }
 .m-only2{display:none}
+/* smoothness: instant taps, press feedback, soft page arrival */
+html{-webkit-tap-highlight-color:transparent}
+a,button,summary,label,select{touch-action:manipulation}
+.btn,.chip,.lang-opt,.arch button,.seg button{transition:transform .12s ease,background-color .2s,border-color .2s,color .2s}
+.btn:active,.chip:active,.lang-opt:active,.arch button:active,.seg button:active,.path:active .go{transform:scale(.97)}
+#app>:not(.studio-wrap):not(.result-wrap),.studio-form,.result-side{animation:arrive .32s cubic-bezier(.2,.8,.2,1) both}
+@keyframes arrive{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){#app>*,.studio-form,.result-side{animation:none!important}.btn:active,.chip:active{transform:none}}
+#nom{margin-bottom:10px}
+/* mobile home: compact path rows instead of three repeated full-width cards */
+@media(max-width:760px){
+  .path{grid-template-columns:minmax(0,1fr) 116px;gap:16px;padding:22px var(--gut)}
+  .path img{order:0;border-radius:8px;box-shadow:0 10px 20px -10px rgba(10,46,36,.5)}
+  .path h3{font-size:23px}.path .en{font-size:14px;margin-bottom:6px}.path p{font-size:15px;margin-bottom:12px}
+  .path .go{min-height:42px;padding:0 18px;font-size:15px}
+  .summit{margin-bottom:128px}.summit figcaption{font-size:12px;display:table;margin:12px auto 0;padding:3px 12px;border-radius:99px;background:rgba(10,46,36,.88);position:relative;z-index:3}
+}
 /* wizard ease: counters, "more", jump-to-missing, implicit declaration */
 .cnt{display:inline-block;font-family:Body,sans-serif;font-size:13px;font-weight:500;color:var(--mute);background:var(--sage);border-radius:99px;padding:1px 10px;margin-inline-start:6px;vertical-align:middle}
 .chip.more{border-style:dashed;color:var(--accent);background:transparent}
