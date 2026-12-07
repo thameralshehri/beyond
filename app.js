@@ -162,7 +162,7 @@ ar: {
   nameEn: 'الاسم بالإنجليزية', titleEnL: 'المسمى بالإنجليزية', nameEnPh: 'Noura Alabdullah', titleEnPh: 'Data Analyst',
   shareHead: 'انشر بطاقتك على LinkedIn', shareSub: 'ضغطة واحدة تجهّز كل شيء.', shareGo: 'انشر على LinkedIn',
   flow: ['احفظ بطاقتك أولًا من زر «حفظ الصورة فقط» (في الآيفون: اضغط مطولًا عليها ثم «إضافة إلى الصور»)', 'اضغط «انشر على LinkedIn»: يفتح المنشور والنص مكتوب فيه', 'أضف صورة البطاقة من أيقونة الصور، ثم «نشر»'], flowDone: 'فتحنا لك LinkedIn والنص جاهز فيه ومنسوخ أيضًا. أضف صورة البطاقة اللي حمّلتها، واضغط «نشر».', saveStep: '١ احفظ البطاقة في الصور', pasteToast: 'النص منسوخ، الصقه في LinkedIn', postTitle: 'نص منشورك', postSub: 'اختر الأسلوب اللي يناسبك، وعدّل عليه إن حبيت.', dlTitle: 'حمّل بطاقتك', dlSub: 'بدقة عالية، جاهزة للنشر والطباعة.', dlBtn: 'احفظ البطاقة',
-  joined: '{n} بطاقة صُنعت حتى الآن', introGo: 'ادخل إلى المبادرة',
+  joined: '{n} بطاقة صُنعت حتى الآن', introGo: 'ادخل إلى المبادرة', introKick: 'من كلمات سمو ولي العهد',
   nomD: 'اكتب اسم زميل أو صديق يستحق أن يُرى، ونجهّز لك رسالة باسمه.', nomPh: 'اسمه، مثال: عبدالله', nomBtn: 'أرسلها لـ{n} عبر واتساب',
   nomText: 'يا {n}، صنعت بطاقتي المهنية في مبادرة #أنا_كفاءة_سعودية، وأشوفك من الكفاءات اللي تستحق تنعرض. سوّ بطاقتك في دقيقتين:', nomAgain: 'وصلت؟ رشّح شخصًا آخر 👏',
   moreOpts: 'المزيد', allArch: 'عرض كل الهويات', declareBy: 'بالضغط على «{b}» تقرّ بأنك مواطن سعودي، وأن المعلومات في بطاقتك صحيحة وتمثّلك.',
@@ -251,7 +251,7 @@ en: {
   nameEn: 'Name in English', titleEnL: 'Title in English', nameEnPh: 'Noura Alabdullah', titleEnPh: 'Data Analyst',
   shareHead: 'Share your card on LinkedIn', shareSub: 'One tap gets everything ready.', shareGo: 'Share on LinkedIn',
   flow: ['Tap “Share on LinkedIn” and pick LinkedIn', 'A new post opens with your card attached', 'Long-press, “Paste”, then “Post”'], saveStep: '1 Save card to Photos', pasteToast: 'Text copied — paste it in LinkedIn', postTitle: 'Your post text', postSub: 'Pick the style that fits you, and edit it if you like.', dlTitle: 'Download your card', dlSub: 'High resolution, ready to post or print.', dlBtn: 'Save the card',
-  joined: '{n} cards created so far', introGo: 'Enter the initiative',
+  joined: '{n} cards created so far', introGo: 'Enter the initiative', introKick: 'In the words of HRH the Crown Prince',
   nomD: 'Type the name of a colleague or friend who deserves to be seen, and we’ll prepare a message for them.', nomPh: 'Their name, e.g. Abdullah', nomBtn: 'Send to {n} on WhatsApp',
   nomText: '{n}, I just made my professional card with #IAmSaudiTalent, and you’re exactly the kind of talent people should see. Make yours in two minutes:', nomAgain: 'Sent? Nominate someone else 👏',
   moreOpts: 'More', allArch: 'Show all identities', declareBy: 'By tapping “{b}” you confirm you are a Saudi citizen and that the information on your card is accurate and represents you.',
@@ -1043,14 +1043,18 @@ addEventListener('hashchange', route);
 route();
 // Opening quote (preview only via ?intro until approved): protocol-style, symmetric, skippable, auto-continues
 function showIntro() {
-  const o = document.createElement('div'); o.className = 'intro'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-label', t('quoteBy'));
-  o.innerHTML = `<figure class="intro-photo" hidden><img src="crown.jpg?v=2" alt="${esc(t('quoteBy'))}"><figcaption>${lang === 'en' ? 'Photo: SPA' : 'الصورة: واس'}</figcaption></figure>${strataSvg('', 200)}<i class="facet f1"></i><i class="facet f2"></i><i class="facet f3"></i><div class="intro-in crystal"><svg class="mk" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="32" r="15" fill="#C8A46A"/><path d="${MARK.body}" fill="#f4efe4"/><path d="${MARK.s1}" stroke="#0A2E24" stroke-width="4" fill="none" stroke-linecap="round"/><path d="${MARK.s2}" stroke="#0A2E24" stroke-width="4" fill="none" stroke-linecap="round"/><path d="${MARK.cliff}" stroke="#C8A46A" stroke-width="6"/></svg>
-    <i class="rule"></i><blockquote><p>«${esc(t('quote'))}»</p></blockquote><i class="rule"></i><p class="by">${esc(t('quoteBy'))}</p><p class="src">${esc(t('quoteSrc'))}</p>
-    <button class="btn sand" type="button">${esc(t('introGo'))}</button></div><span class="bar" aria-hidden="true"></span>`;
-  const close = () => { if (!o.isConnected) return; o.classList.add('out'); setTimeout(() => o.remove(), 500); };
-  { const im = $('.intro-photo img', o); im.onload = () => { im.parentNode.hidden = false; o.classList.add('has-photo'); }; im.onerror = () => im.parentNode.remove(); }
-  $('button', o).onclick = close; o.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
-  document.body.append(o); $('button', o).focus({ preventScroll: true }); setTimeout(close, 7000);
+  const o = document.createElement('div'); o.className = 'royal'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-modal', 'true'); o.setAttribute('aria-label', t('quoteBy'));
+  const [who, role] = t('quoteBy').split(/\s*[،,]\s*/);
+  o.innerHTML = `<figure class="royal-photo"><img src="crown.jpg?v=2" alt="${esc(t('quoteBy'))}"><figcaption>${lang === 'en' ? 'Photo: SPA' : 'الصورة: واس'}</figcaption></figure>
+    <div class="royal-text"><svg class="mk st" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="32" r="15" fill="#C8A46A"/><path d="${MARK.body}" fill="#f4efe4"/><path d="${MARK.s1}" stroke="#0A2E24" stroke-width="4" fill="none" stroke-linecap="round"/><path d="${MARK.s2}" stroke="#0A2E24" stroke-width="4" fill="none" stroke-linecap="round"/><path d="${MARK.cliff}" stroke="#C8A46A" stroke-width="6"/></svg>
+    <p class="kicker st s1">${esc(t('introKick'))}</p><blockquote class="st s2"><p>«${esc(t('quote'))}»</p></blockquote>
+    <p class="who st s3"><b>${esc(who)}</b>${role ? `<span>${esc(role)}</span>` : ''}<small>${esc(t('quoteSrc'))}</small></p>
+    <button class="go st s4" type="button">${esc(t('introGo'))}</button></div><span class="bar" aria-hidden="true"></span>`;
+  const close = () => { if (!o.isConnected) return; o.classList.add('out'); document.documentElement.style.overflow = ''; setTimeout(() => o.remove(), 600); };
+  $('img', o).onerror = () => $('.royal-photo', o).remove();
+  document.documentElement.style.overflow = 'hidden';
+  $('.go', o).onclick = close; o.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+  document.body.append(o); $('.go', o).focus({ preventScroll: true }); setTimeout(close, 9000);
 }
 if (/[?&]intro\b/.test(location.search)) showIntro();
 }
