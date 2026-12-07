@@ -163,6 +163,7 @@ ar: {
   shareHead: 'انشر بطاقتك على LinkedIn', shareSub: 'ضغطة واحدة تجهّز كل شيء.', shareGo: 'انشر على LinkedIn',
   flow: ['احفظ بطاقتك أولًا من زر «حفظ الصورة فقط» (في الآيفون: اضغط مطولًا عليها ثم «إضافة إلى الصور»)', 'اضغط «انشر على LinkedIn»: يفتح المنشور والنص مكتوب فيه', 'أضف صورة البطاقة من أيقونة الصور، ثم «نشر»'], flowDone: 'فتحنا لك LinkedIn والنص جاهز فيه ومنسوخ أيضًا. أضف صورة البطاقة اللي حمّلتها، واضغط «نشر».', saveStep: '١ احفظ البطاقة في الصور', pasteToast: 'النص منسوخ، الصقه في LinkedIn', postTitle: 'نص منشورك', postSub: 'اختر الأسلوب اللي يناسبك، وعدّل عليه إن حبيت.', dlTitle: 'حمّل بطاقتك', dlSub: 'بدقة عالية، جاهزة للنشر والطباعة.', dlBtn: 'احفظ البطاقة',
   joined: '{n} بطاقة صُنعت حتى الآن', introGo: 'ادخل إلى المبادرة', introKick: 'من كلمات سمو ولي العهد',
+  liSupHint: 'اختياري، ويظهر زر «افتح ملف LinkedIn» في بطاقتك ليتواصل معك الشباب والخريجون.',
   gainTitle: 'ماذا تضيف لك بطاقتك؟',
   gains: [['حضور مهني في ثوانٍ', 'بطاقة بتصميم احترافي تلخّص من أنت وما تقدمه، جاهزة للنشر على LinkedIn والطباعة، وبرمز QR يوصل لصفحتك.'],
     ['فرصة أن تُكتشف', 'بموافقتك تظهر في دليل الكفاءات السعودية، حيث يبحث مختصو الاستقطاب بالمجال والمدينة ويتواصلون معك مباشرة عبر LinkedIn.'],
@@ -257,6 +258,7 @@ en: {
   shareHead: 'Share your card on LinkedIn', shareSub: 'One tap gets everything ready.', shareGo: 'Share on LinkedIn',
   flow: ['Tap “Share on LinkedIn” and pick LinkedIn', 'A new post opens with your card attached', 'Long-press, “Paste”, then “Post”'], saveStep: '1 Save card to Photos', pasteToast: 'Text copied — paste it in LinkedIn', postTitle: 'Your post text', postSub: 'Pick the style that fits you, and edit it if you like.', dlTitle: 'Download your card', dlSub: 'High resolution, ready to post or print.', dlBtn: 'Save the card',
   joined: '{n} cards created so far', introGo: 'Enter the initiative', introKick: 'In the words of HRH the Crown Prince',
+  liSupHint: 'Optional. Adds an “Open LinkedIn profile” button to your card so young talent and graduates can reach you.',
   gainTitle: 'What does your card give you?',
   gains: [['A professional presence in seconds', 'A beautifully designed card that sums up who you are and what you bring, ready for LinkedIn and print, with a QR code to your page.'],
     ['A chance to be discovered', 'With your consent you appear in the Saudi talent directory, where recruiters search by field and city and reach you directly on LinkedIn.'],
@@ -548,7 +550,8 @@ const STEPS = {
   ],
   support: [
     LANG_STEP,
-    { h: 'sp1', q: 'sp1q', body: () => txt('name', t('name'), card.name, t('namePh'), 48) + enName() + txt('title', t('titleOpt'), card.title, t('titlePh'), 70, true) + enTitle() + `<div class="fld"><label for="field">${esc(t('fieldOpt'))} <span class="muted small">(${esc(t('optional'))})</span></label>${fieldSelect('field', card.field, FIELDS, t('none'))}</div>` + photoField(), ok: () => clean(card.name, 48).length >= 2 || 'eName' },
+    { h: 'sp1', q: 'sp1q', body: () => txt('name', t('name'), card.name, t('namePh'), 48) + enName() + txt('title', t('titleOpt'), card.title, t('titlePh'), 70, true) + enTitle() + `<div class="fld"><label for="field">${esc(t('fieldOpt'))} <span class="muted small">(${esc(t('optional'))})</span></label>${fieldSelect('field', card.field, FIELDS, t('none'))}</div>` + `<div class="fld"><label for="linkedin">${esc(t('linkedin'))} <span class="muted small">(${esc(t('optional'))})</span></label><input class="inp" id="linkedin" type="url" inputmode="url" dir="ltr" maxlength="400" value="${esc(card.linkedin)}" placeholder="https://www.linkedin.com/in/..."><span class="hint">${esc(t('liSupHint'))}</span></div>` + photoField(),
+      ok: () => clean(card.name, 48).length < 2 ? 'eName' : (card.linkedin && !validLi(card.linkedin)) ? 'eLi' : true },
     { h: 'sp2', q: 'sp2q', body: () => `<div class="chips">${chipBtns(WAYS, card.ways, 'ways')}</div>`, ok: () => card.ways.length > 0 || 'eWays' },
     { h: 'sp3', q: 'sp3q', body: () => msgPicker(t('supportMsgs')), ok: () => (card.msgIdx !== -1 || clean(card.msgOwn, 220).length >= 10) || 'eMsg' }
   ],
@@ -863,7 +866,7 @@ function renderPub(box) {
     card.track === 'talent' ? card.skills.map(i => lbl(byId(SKILLS, i))).concat(card.customSkills).join('، ') : '', card.track === 'talent' ? card.value : '', card.linkedin].filter(Boolean);
   box.innerHTML = `<b class="ph">${esc(p(card.track === 'talent' ? 'pubTalent' : card.track === 'support' ? 'pubSupport' : 'pubDiscover'))}</b>
     <p class="small muted" style="margin:0">${esc(p('pubWhat'))}</p><ul class="publ">${rows.map(r => `<li>${esc(r)}</li>`).join('')}</ul><p class="small muted" style="margin:0">${esc(p('pubNoPhoto'))}</p>
-    ${card.track === 'talent' && !card.linkedin ? `<input class="inp" id="pli" dir="ltr" type="url" placeholder="https://www.linkedin.com/in/..." aria-label="${esc(t('linkedin'))}">` : ''}
+    ${!card.linkedin ? `<input class="inp" id="pli" dir="ltr" type="url" inputmode="url" placeholder="https://www.linkedin.com/in/..." aria-label="${esc(t('linkedin'))}">${card.track !== 'talent' ? `<span class="small muted">${esc(t('liSupHint'))}</span>` : ''}` : ''}
     ${card.track === 'talent' && card.city ? `<label class="check"><input type="checkbox" id="pcity"><span>${esc(p('showCity'))}</span></label>` : ''}
     ${card.track === 'talent' && card.readiness ? `<label class="check"><input type="checkbox" id="pready" checked><span>${esc(p('showReady'))}</span></label>` : ''}
     <label class="check"><input type="checkbox" id="pcons"><span>${esc(p('consent'))}</span></label><p class="err" id="perr" role="alert"></p><button class="btn pri" id="pgo">${esc(p('pubBtn'))}</button>`;
@@ -884,7 +887,7 @@ function renderPub(box) {
 const pubGrid = list => list.map(x => {
   const c = fromPub(x), L = lang === 'en' ? 'en' : 'ar', nm = L === 'en' && c.nameEn ? c.nameEn : c.name, tt = L === 'en' && c.titleEn ? c.titleEn : c.title;
   if (x.track === 'support') { const msgs = T[x.clang === 'en' ? 'en' : 'ar'].supportMsgs, m = c.msgIdx === -1 ? c.msgOwn : msgs[c.msgIdx] || msgs[0];
-    return `<article class="pc"><p class="q">«${esc(m)}»</p><h3>${esc(nm)}</h3>${tt ? `<span class="t">${esc(tt)}</span>` : ''}<div class="tags">${c.ways.map(i => `<span>${esc(lbl(byId(WAYS, i)))}</span>`).join('')}</div></article>`; }
+    return `<article class="pc"><p class="q">«${esc(m)}»</p><h3>${esc(nm)}</h3>${tt ? `<span class="t">${esc(tt)}</span>` : ''}<div class="tags">${c.ways.map(i => `<span>${esc(lbl(byId(WAYS, i)))}</span>`).join('')}</div>${validLi(c.linkedin) ? `<span class="li"><a class="btn li-s" target="_blank" rel="noopener nofollow" href="${esc(c.linkedin)}">${liIcon} ${esc(t('liOpen'))}</a></span>` : ''}</article>`; }
   const sk = c.skills.map(i => lbl(byId(SKILLS, i))).concat(c.customSkills), r = byId(READY, c.readiness), ar = ARCH_ALL.find(a => a.id === c.archetype);
   return `<article class="pc"><h3><a href="#c-${esc(x.id)}">${esc(nm)}</a></h3><span class="t">${esc(tt)}</span><span class="small muted">${esc([lbl(byId(FIELDS, c.field)) || c.fieldOther, lbl(byId(STAGES, c.stage)), lbl(byId(CITIES, c.city))].filter(Boolean).join(lang === 'en' ? ', ' : '، '))}</span>
     ${ar ? `<b class="small" style="color:var(--sand);font-family:Display">${esc(lbl(ar))}</b>` : ''}<p style="margin:4px 0">${esc(c.value)}</p><div class="tags">${sk.map(s => `<span>${esc(s)}</span>`).join('')}</div>${r ? `<span class="small" style="color:var(--accent)">${esc(lbl(r))}</span>` : ''}
